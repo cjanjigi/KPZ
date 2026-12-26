@@ -97,14 +97,15 @@
     {
       "id": "1.1",
       "label": "1.1",
-      "title": "Jointly stationary and time-ergodic pinned KPZ law",
+      "title": "Stationary and ergodic pinned KPZ law",
+      "summary": "Jointly stationary and ergodic pinned KPZ law",
       "coverage": {
-        "status": "supporting",
-        "scope": "For white noise with its normalized Green field and a nonempty strictly ordered drift tuple, Lean constructs a measurable common-noise evolution and its unique jointly stationary and time-ergodic law in the prescribed slope class. The initial tuple is independent of the forcing. The law has the Brownian simplex representation and the stated Brownian marginals.",
+        "status": "certified",
+        "scope": "Formalized. Given white noise and its normalized Green field at positive inverse temperature, constructs a common evolution for a nonempty strictly ordered drift tuple. The unique law that is jointly stationary and time-ergodic in the pinned slope class has the Brownian simplex representation and Brownian marginals of variance rate one. Stationarity uses the product of the forcing law and the initial law.",
         "links": [
           {
-            "label": "KPZHorizon.busedrift_invariant_height_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/InvariantHeight/BusedriftInvariantHeightLaw.lean#L29"
+            "label": "KPZHorizon.Horizon.Reading.exists_unique_invariant_height_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L39"
           }
         ]
       }
@@ -112,30 +113,19 @@
     {
       "id": "1.2",
       "label": "1.2",
-      "title": "horizon difference law, positive temperature",
+      "title": "Horizon difference laws at positive temperature",
+      "summary": "Horizon difference law at positive temperature",
       "coverage": {
-        "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "status": "certified",
+        "scope": "Formalized. For two ordered drifts, gives the full-line law as the log of a ratio of Brownian tail integrals divided by inverse temperature. On the nonnegative half-line it gives the representation using a Gamma variable independent of the entire Brownian integral path.",
         "links": [
           {
-            "label": "KPZHorizon.horizon_difference_full_line_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/DifferenceLaw/HorizonDifferenceFullLineLaw.lean#L22"
+            "label": "KPZHorizon.Horizon.Reading.horizon_difference_full_line_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L69"
           },
           {
-            "label": "KPZHorizon.horizon_difference_half_line_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/DifferenceLaw/HorizonDifferenceHalfLineLaw.lean#L24"
-          },
-          {
-            "label": "KPZHorizon.differenceDrift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/DifferenceLaw/DifferenceDrift.lean#L9"
-          },
-          {
-            "label": "KPZHorizon.differenceWeight",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/DifferenceLaw/DifferenceWeight.lean#L14"
-          },
-          {
-            "label": "KPZHorizon.PositiveTailIntegralPath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/DifferenceLaw/PositiveTailIntegralPath.lean#L10"
+            "label": "KPZHorizon.Horizon.Reading.horizon_difference_half_line_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L82"
           }
         ]
       }
@@ -143,30 +133,15 @@
     {
       "id": "1.3",
       "label": "1.3",
-      "title": "Dense drift jumps of the KPZ horizon",
+      "title": "Dense drift discontinuities of the KPZ horizon",
+      "summary": "Dense drift jumps of the KPZ horizon",
       "coverage": {
-        "status": "supporting",
-        "scope": "One measurable full event under the positive-temperature horizon law gives a shared countably infinite dense discontinuity set for all nonzero spatial edges.",
+        "status": "certified",
+        "scope": "Formalized. One measurable full event under the positive-temperature horizon law gives a shared countably infinite dense discontinuity set for all pairs of distinct spatial points.",
         "links": [
           {
-            "label": "KPZHorizon.horizon_jumps_every_edge",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonJumps/HorizonJumpsEveryEdge.lean#L14"
-          },
-          {
-            "label": "PathLaws.Monotone.mem_jumpSet_iff_rational_jump_crossing",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/MemJumpSetIffRationalJumpCrossing.lean#L18"
-          },
-          {
-            "label": "PathLaws.Monotone.rational_jump_crossing_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/RationalJumpCrossingUnique.lean#L17"
-          },
-          {
-            "label": "PathLaws.Monotone.exists_measurable_rational_jump_code",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/ExistsMeasurableRationalJumpCode.lean#L18"
-          },
-          {
-            "label": "PathLaws.Monotone.countable_jumpSet",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/CountableJumpSet.lean#L17"
+            "label": "KPZHorizon.Horizon.Reading.horizon_jumps_every_edge",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L99"
           }
         ]
       }
@@ -174,14 +149,15 @@
     {
       "id": "1.4",
       "label": "1.4",
-      "title": "SHE Busemann exceptional directions",
+      "title": "Dense exceptional directions of the SHE Busemann cocycle",
+      "summary": "SHE Busemann exceptional directions",
       "coverage": {
         "status": "supporting",
-        "scope": "On the completed canonical noise space with its normalized Green field, the exceptional directions of the scaled cocycle are almost surely countable and dense for each original-noise representative.",
+        "scope": "On the completed canonical noise space with its normalized Green field, the exceptional directions of the scaled cocycle are almost surely countable and dense for each original-noise Busemann representative.",
         "links": [
           {
-            "label": "KPZHorizon.she_busemann_dense_jumps",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonJumps/SheBusemannDenseJumps.lean#L23"
+            "label": "KPZHorizon.Horizon.Reading.she_busemann_dense_jumps",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
           }
         ]
       }
@@ -189,30 +165,19 @@
     {
       "id": "1.5",
       "label": "1.5",
-      "title": "High- and zero-temperature limits",
+      "title": "High-temperature limit of the KPZ horizon law",
+      "summary": "High- and zero-temperature limits",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The high-temperature limit and the associated rescaled-law limit are formalized for finite ordered drifts. The zero-temperature stationary-horizon limit was deferred.",
+        "scope": "Restricted. Both high-temperature limits hold weakly for finite strictly ordered drifts in the compact-open topology, with a single Brownian path shared across coordinates. The zero-temperature stationary-horizon limit is deferred.",
         "links": [
           {
-            "label": "KPZHorizon.horizon_high_temperature_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HighTemperatureLimit/HorizonHighTemperatureLimit.lean#L25"
+            "label": "KPZHorizon.Horizon.Reading.horizon_high_temperature_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L128"
           },
           {
-            "label": "KPZHorizon.horizon_rescaled_high_temperature_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HighTemperatureLimit/HorizonRescaledHighTemperatureLimit.lean#L25"
-          },
-          {
-            "label": "KPZHorizon.horizonTemperatureProfiles",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HighTemperatureLimit/HorizonTemperatureProfiles.lean#L20"
-          },
-          {
-            "label": "KPZHorizon.horizonRescaledProfiles",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HighTemperatureLimit/HorizonRescaledProfiles.lean#L22"
-          },
-          {
-            "label": "KPZHorizon.brownianAffineProfiles",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HighTemperatureLimit/BrownianAffineProfiles.lean#L20"
+            "label": "KPZHorizon.Horizon.Reading.horizon_rescaled_high_temperature_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L143"
           }
         ]
       }
@@ -220,40 +185,29 @@
     {
       "id": "1.6",
       "label": "1.6",
-      "title": "KPZ fixed point and directed-landscape Busemann fields (with KPZstep, DLstep)",
+      "title": "KPZ fixed-point and directed-landscape Busemann limits",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. The two process limits to the KPZ fixed point and the directed-landscape Busemann field are outside this formalization.",
         "links": []
       }
     },
     {
       "id": "2.1",
       "label": "2.1",
-      "title": "queue maps (milestone 1)",
+      "title": "Simplex formulas for queue maps",
+      "summary": "Ordered-simplex and residual formulas",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Gives the ordered-simplex integral formula for the iterated departure on its domain with integrable simplex weights, and the exponential formula for the two-input residual.",
         "links": [
           {
             "label": "PathLaws.Queues.d_iterate_simplex_formula",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/DIterateSimplexFormula.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Queues/DIterateSimplexFormula.lean#L23"
           },
           {
             "label": "PathLaws.Queues.r_exponential_formula",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/RExponentialFormula.lean#L15"
-          },
-          {
-            "label": "PathLaws.Queues.simplex_integrals_of_left_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/SimplexIntegralsOfLeftSlopes.lean#L16"
-          },
-          {
-            "label": "PathLaws.Queues.orderedSimplex",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/OrderedSimplex.lean#L10"
-          },
-          {
-            "label": "PathLaws.Queues.simplexWeight",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/SimplexWeight.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Queues/RExponentialFormula.lean#L15"
           }
         ]
       }
@@ -261,14 +215,15 @@
     {
       "id": "2.2",
       "label": "2.2",
-      "title": "queue maps (milestone 1)",
+      "title": "Queue-map preservation of left slopes",
+      "summary": "Preservation of left asymptotic slopes",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Strictly ordered left slopes give queue-domain membership. The residual keeps the smaller slope and the departure keeps the larger slope.",
         "links": [
           {
             "label": "PathLaws.Queues.queue_preserves_left_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/QueuePreservesLeftSlopes.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Queues/QueuePreservesLeftSlopes.lean#L19"
           }
         ]
       }
@@ -276,14 +231,15 @@
     {
       "id": "2.3",
       "label": "2.3",
-      "title": "queue maps (milestone 1)",
+      "title": "Preservation of increment order under queue maps",
+      "summary": "Preservation of spatial increment order",
       "coverage": {
-        "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "status": "restricted",
+        "scope": "Restricted. The departure strictly dominates the common driver in increment order and preserves weak and strict order between the two inputs. The Lean theorem assumes left asymptotic slopes with the driver slope strictly below both input slopes.",
         "links": [
           {
             "label": "PathLaws.Queues.d_preserves_increment_order",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Queues/DPreservesIncrementOrder.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Queues/DPreservesIncrementOrder.lean#L19"
           }
         ]
       }
@@ -291,14 +247,19 @@
     {
       "id": "2.4",
       "label": "2.4",
-      "title": "queue maps (milestone 1)",
+      "title": "State-space membership of the queue transform",
+      "summary": "State space of the iterated queue map",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For a pinned tuple with ordered left slopes in a prescribed set, the iterated queue map is well defined. Its output keeps the input left slopes and has strictly ordered spatial increments.",
         "links": [
           {
+            "label": "KPZHorizon.script_d_exists_unique",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/StateSpace/ScriptDExistsUnique.lean#L17"
+          },
+          {
             "label": "KPZHorizon.script_d_mem_xSpace",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/StateSpace/ScriptDMemXSpace.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/StateSpace/ScriptDMemXSpace.lean#L18"
           }
         ]
       }
@@ -306,30 +267,14 @@
     {
       "id": "2.5",
       "label": "2.5",
-      "title": "finite-drift laws, weak continuity in drift and β > 0",
+      "title": "Weak continuity of finite-drift laws",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "At positive inverse temperature and strictly ordered limiting drifts, converging sequences of parameters are eventually admissible and the corresponding finite laws converge weakly in the compact-open topology.",
         "links": [
           {
-            "label": "PathLaws.WholeLine.continuous_restrictToWindow",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/WholeLineProducts/ContinuousRestrictToWindow.lean#L14"
-          },
-          {
-            "label": "PathLaws.WholeLine.continuous_bundleProfiles",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/WholeLineProducts/ContinuousBundleProfiles.lean#L14"
-          },
-          {
-            "label": "PathLaws.WholeLine.continuous_unbundleProfiles",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/WholeLineProducts/ContinuousUnbundleProfiles.lean#L14"
-          },
-          {
-            "label": "PathLaws.WholeLine.isTightMeasureSet_iff_window_restrictions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/WholeLineProducts/IsTightMeasureSetIffWindowRestrictions.lean#L18"
-          },
-          {
-            "label": "PathLaws.WholeLine.tendsto_of_window_restrictions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/WholeLineProducts/TendstoOfWindowRestrictions.lean#L18"
+            "label": "KPZHorizon.Horizon.Reading.horizonMarginal_tendsto",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L37"
           }
         ]
       }
@@ -337,30 +282,27 @@
     {
       "id": "2.6",
       "label": "2.6",
-      "title": "queue scaling (milestone 1)",
+      "title": "Brownian queue-map scaling",
+      "summary": "Queue and finite-law scaling",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "The space and height transformation with scale $\\gamma$ and common drift shift $\\alpha$ takes the departure iterate and residual from inverse temperature $\\beta$ to $\\beta\\gamma$. It takes the finite law at drifts $\\lambda_i$ to the law at drifts $\\gamma\\lambda_i+\\alpha$.",
         "links": [
           {
-            "label": "PathLaws.is_two_sided_brownian_with_drift_rescale",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianWithDriftRescale.lean#L16"
-          },
-          {
-            "label": "PathLaws.is_two_sided_brownian_with_drift_reanchor",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianWithDriftReanchor.lean#L16"
-          },
-          {
-            "label": "PathLaws.Queues.queue_domain_tTransform",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/QueueScaling/QueueDomainTTransform.lean#L15"
-          },
-          {
-            "label": "PathLaws.Queues.is_d_tTransform",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/QueueScaling/IsDTTransform.lean#L16"
-          },
-          {
             "label": "PathLaws.Queues.is_d_iterate_tTransform",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/QueueScaling/IsDIterateTTransform.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/QueueScaling/IsDIterateTTransform.lean#L17"
+          },
+          {
+            "label": "PathLaws.Queues.is_r_tTransform",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/QueueScaling/IsRTTransform.lean#L16"
+          },
+          {
+            "label": "KPZHorizon.mu_tTransform",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/FiniteLaw/MuTTransform.lean#L20"
+          },
+          {
+            "label": "KPZHorizon.mu_unit_temperature",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/FiniteLaw/MuUnitTemperature.lean#L20"
           }
         ]
       }
@@ -368,14 +310,15 @@
     {
       "id": "2.7",
       "label": "2.7",
-      "title": "intertwining (milestone 1)",
+      "title": "Intertwining of the queue maps",
+      "summary": "Three-input queue intertwining",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Equates the departure of the two sequential queue outputs with the three-input departure iterate when the indicated queue operations are well defined.",
         "links": [
           {
             "label": "PathLaws.Queues.d_intertwining",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Intertwining/DIntertwining.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Intertwining/DIntertwining.lean#L16"
           }
         ]
       }
@@ -383,30 +326,15 @@
     {
       "id": "2.8",
       "label": "2.8",
-      "title": "consistency (milestone 1)",
+      "title": "Consistency under deletion of drift coordinates",
+      "summary": "Consistency under ordered subvector projection",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Projecting the law for one ordered drift list onto any ordered sublist gives the finite law for that sublist.",
         "links": [
           {
             "label": "KPZHorizon.mu_subvector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Consistency/MuSubvector.lean#L19"
-          },
-          {
-            "label": "KPZHorizon.nu_deletion_update",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Consistency/NuDeletionUpdate.lean#L20"
-          },
-          {
-            "label": "KPZHorizon.mu_delete_coordinate",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Consistency/MuDeleteCoordinate.lean#L19"
-          },
-          {
-            "label": "KPZHorizon.pathSubvector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Consistency/PathSubvector.lean#L13"
-          },
-          {
-            "label": "KPZHorizon.subvectorDrifts",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Consistency/SubvectorDrifts.lean#L10"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Consistency/MuSubvector.lean#L19"
           }
         ]
       }
@@ -414,30 +342,19 @@
     {
       "id": "2.9",
       "label": "2.9",
-      "title": "OCY invariance (milestone 1)",
+      "title": "Invariant law of the queue evolution",
+      "summary": "Invariance under the common Brownian queue update",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For strictly positive ordered drifts, the stated queue kernel on the chain state space has an invariant measure projecting to the finite horizon law. The common driver is a zero-drift two-sided Brownian motion.",
         "links": [
           {
-            "label": "KPZHorizon.standard_driver_law_exists_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/QueueChain/StandardDriverLawExistsUnique.lean#L14"
-          },
-          {
-            "label": "KPZHorizon.queue_update_well_defined",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/QueueChain/QueueUpdateWellDefined.lean#L19"
-          },
-          {
-            "label": "KPZHorizon.queue_update_measurable",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/QueueChain/QueueUpdateMeasurable.lean#L16"
+            "label": "KPZHorizon.Horizon.Reading.horizonMarginal_queue_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L55"
           },
           {
             "label": "KPZHorizon.queue_kernel_exists_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/QueueChain/QueueKernelExistsUnique.lean#L15"
-          },
-          {
-            "label": "KPZHorizon.queue_kernel_markov",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/QueueChain/QueueKernelMarkov.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/QueueChain/QueueKernelExistsUnique.lean#L15"
           }
         ]
       }
@@ -445,30 +362,19 @@
     {
       "id": "2.10",
       "label": "2.10",
-      "title": "KPZ horizon law (milestone 1)",
+      "title": "Measurable law of the KPZ horizon",
+      "summary": "Existence and uniqueness of the càdlàg horizon law",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For each positive inverse temperature there is exactly one probability on the càdlàg path space with the given finite queue laws. Each fixed profile is Brownian with its specified drift. On one measurable full event all profiles are pinned and strictly ordered by spatial increments.",
         "links": [
           {
-            "label": "PathLaws.Cadlag.measurable_eval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/MeasurableEval.lean#L16"
+            "label": "KPZHorizon.Horizon.Reading.exists_unique_horizon_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L65"
           },
           {
-            "label": "PathLaws.Cadlag.measurable_iff_eval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/MeasurableIffEval.lean#L17"
-          },
-          {
-            "label": "PathLaws.Cadlag.measurable_profileProjection",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/MeasurableProfileProjection.lean#L16"
-          },
-          {
-            "label": "PathLaws.Cadlag.measurableSpace_eq_iSup_profileProjection",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/MeasurableSpaceEqISupProfileProjection.lean#L19"
-          },
-          {
-            "label": "PathLaws.Cadlag.measurableSpace_eq_comap_denseRestriction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/MeasurableSpaceEqComapDenseRestriction.lean#L17"
+            "label": "KPZHorizon.Horizon.Reading.horizon_law_characterization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L72"
           }
         ]
       }
@@ -476,30 +382,27 @@
     {
       "id": "2.11",
       "label": "2.11",
-      "title": "Horizon symmetries",
+      "title": "Translation, scaling, drift-stationarity, and reflection symmetries",
+      "summary": "Horizon symmetries",
       "coverage": {
         "status": "supporting",
-        "scope": "Spatial reanchoring, scaling, drift-increment stationarity and reflection invariance. Reflection reverses the spatial coordinate and uses the left limit at the reversed drift.",
+        "scope": "Gives spatial reanchoring, scaling, drift-increment stationarity and reflection invariance. Reflection reverses the spatial coordinate and uses the left limit at the reversed drift.",
         "links": [
           {
-            "label": "KPZHorizon.horizon_translation_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonTranslationInvariance.lean#L23"
+            "label": "KPZHorizon.Horizon.Reading.horizon_translation_invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L85"
           },
           {
-            "label": "KPZHorizon.horizon_scaling_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonScalingInvariance.lean#L25"
+            "label": "KPZHorizon.Horizon.Reading.horizon_scaling_invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L93"
           },
           {
-            "label": "KPZHorizon.horizon_drift_increment_stationarity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonDriftIncrementStationarity.lean#L24"
+            "label": "KPZHorizon.Horizon.Reading.horizon_drift_increment_stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L102"
           },
           {
-            "label": "KPZHorizon.horizon_reflection_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonReflection/HorizonReflectionInvariance.lean#L14"
-          },
-          {
-            "label": "KPZHorizon.horizonReanchorFamily",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonReanchorFamily.lean#L20"
+            "label": "KPZHorizon.Horizon.Reading.horizon_reflection_invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L112"
           }
         ]
       }
@@ -507,26 +410,15 @@
     {
       "id": "2.12",
       "label": "2.12",
-      "title": "monotone process lemma",
+      "title": "Vanishing probability of large scaled increments",
+      "summary": "Increment tail bound for monotone continuous processes",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For a process with almost surely continuous monotone paths, stationary increments and an integrable unit increment, the probability of an increment above a positive threshold over an interval of length $1/n$, multiplied by $n$, tends to zero.",
         "links": [
           {
-            "label": "PathLaws.Monotone.scaled_increment_probability_tendsto_zero",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MonotoneIncrementCounts/ScaledIncrementProbabilityTendstoZero.lean#L18"
-          },
-          {
-            "label": "PathLaws.Monotone.has_stationary_increments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MonotoneIncrementCounts/HasStationaryIncrements.lean#L13"
-          },
-          {
-            "label": "PathLaws.Monotone.incrementExceedanceEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MonotoneIncrementCounts/IncrementExceedanceEvent.lean#L11"
-          },
-          {
-            "label": "PathLaws.Monotone.meshIncrementCount",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MonotoneIncrementCounts/MeshIncrementCount.lean#L13"
+            "label": "KPZHorizon.Horizon.Reading.scaled_increment_probability_tendsto_zero",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L120"
           }
         ]
       }
@@ -534,22 +426,15 @@
     {
       "id": "2.13",
       "label": "2.13",
-      "title": "positive-temperature discontinuity (KH-E erratum at y = 0)",
+      "title": "Positive-temperature discontinuity in the drift parameter",
+      "summary": "Positive-temperature drift discontinuity",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "In the corrected statement, at every fixed nonzero spatial coordinate the probability of continuity as a function of drift is strictly less than one. At the origin all profiles are pinned to zero.",
         "links": [
           {
-            "label": "KPZHorizon.horizon_drift_continuity_probability_lt_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/NoncontinuousDrift/HorizonDriftContinuityProbabilityLtOne.lean#L14"
-          },
-          {
-            "label": "KPZHorizon.horizonDriftProcess",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/NoncontinuousDrift/HorizonDriftProcess.lean#L9"
-          },
-          {
-            "label": "KPZHorizon.horizonDriftContinuityEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/NoncontinuousDrift/HorizonDriftContinuityEvent.lean#L9"
+            "label": "KPZHorizon.Horizon.Reading.horizon_drift_continuity_probability_lt_one",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L135"
           }
         ]
       }
@@ -557,30 +442,27 @@
     {
       "id": "3.1",
       "label": "3.1",
-      "title": "continuous Green field (SHE)",
+      "title": "Symmetries and second-moment bound for the SHE Green field",
+      "summary": "SHE Green-field symmetries and second moment",
       "coverage": {
-        "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "status": "restricted",
+        "scope": "Restricted. The continuous Green field satisfies the three distributional symmetries in parts (i)–(iii). The second-moment bound in part (iv) uses a constant depending on inverse temperature and a finite upper bound on the time increment.",
         "links": [
           {
-            "label": "KPZHorizon.she_green_shift_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/Green/SheGreenShiftInvariant.lean#L18"
+            "label": "KPZHorizon.Horizon.Reading.she_green_shift_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L34"
           },
           {
-            "label": "KPZHorizon.she_green_reflection_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/Green/SheGreenReflectionInvariant.lean#L18"
+            "label": "KPZHorizon.Horizon.Reading.she_green_reflection_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L42"
           },
           {
-            "label": "KPZHorizon.she_green_scaling_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/Green/SheGreenScalingInvariant.lean#L18"
+            "label": "KPZHorizon.Horizon.Reading.she_green_scaling_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L50"
           },
           {
-            "label": "KPZHorizon.she_green_second_moment_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/Green/SheGreenSecondMomentLe.lean#L16"
-          },
-          {
-            "label": "KPZHorizon.sheShiftedGreen",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/Green/SheShiftedGreen.lean#L11"
+            "label": "KPZHorizon.Horizon.Reading.exists_green_second_moment_bound",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L58"
           }
         ]
       }
@@ -588,14 +470,15 @@
     {
       "id": "3.2",
       "label": "3.2",
-      "title": "SHE Busemann process",
+      "title": "Construction of the SHE Busemann process",
+      "summary": "SHE Busemann process",
       "coverage": {
         "status": "supporting",
-        "scope": "Given canonical white noise and its normalized Green field, provides the signed family at positive inverse temperature, with Green reconstruction, deterministic-cut past measurability and the point and static ratio limit statements.",
+        "scope": "Given canonical white noise and its normalized Green field, constructs a signed family at positive inverse temperature. The statement includes joint scaling with the Green field, reconstruction, past measurability and future independence at deterministic cuts, fixed-direction point limits and a common event for point and static ratio limits at all nonexceptional directions.",
         "links": [
           {
-            "label": "KPZHorizon.exists_she_busemann_process",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/Busemann/ExistsSheBusemannProcess.lean#L46"
+            "label": "KPZHorizon.Horizon.Reading.exists_she_busemann_process",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L70"
           }
         ]
       }
@@ -606,11 +489,11 @@
       "title": "Uniqueness of the invariant SHE density law",
       "coverage": {
         "status": "supporting",
-        "scope": "For a jointly measurable positive tuple pinned to one at zero and in the static slope class, assuming joint invariance and independence of the entire tuple from the common future noise, produces a measurable continuous realization with the exponentiated Busemann law on the canonical reference space.",
+        "scope": "For a jointly measurable positive tuple pinned to one at zero in the prescribed static slope classes, assumes joint invariance and independence of the entire tuple from common future noise. The slopes may repeat. It gives a measurable continuous realization with the joint exponentiated Busemann law on the canonical reference space.",
         "links": [
           {
-            "label": "KPZHorizon.she_invariant_law_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/InvariantLaw/SheInvariantLawUnique.lean#L28"
+            "label": "KPZHorizon.Horizon.Reading.she_invariant_law_unique",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Green.lean#L151"
           }
         ]
       }
@@ -618,30 +501,19 @@
     {
       "id": "3.4",
       "label": "3.4",
-      "title": "Poisson transition bound (OCY → SHE)",
+      "title": "Poisson transition-kernel bound",
+      "summary": "Poisson product bound and simplex integral",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "One constant gives the exponential-in-order bound on products of squared Poisson transitions by the simplex majorant, including repeated levels. The majorant has the stated explicit integral.",
         "links": [
           {
-            "label": "PathLaws.Poisson.inv_factorial_sq_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/PoissonSimplex/InvFactorialSqLe.lean#L12"
+            "label": "KPZHorizon.Horizon.Reading.exists_poisson_product_bound",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L38"
           },
           {
-            "label": "PathLaws.Simplex.orderedSimplex_self",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/PoissonSimplex/OrderedSimplexSelf.lean#L12"
-          },
-          {
-            "label": "KPZHorizon.poisson_sq_product_bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/PoissonProduct/PoissonSqProductBound.lean#L15"
-          },
-          {
-            "label": "KPZHorizon.poisson_g_integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/PoissonProduct/PoissonGIntegral.lean#L18"
-          },
-          {
-            "label": "KPZHorizon.poisson_sq_product_zero_order",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/PoissonProduct/PoissonSqProductZeroOrder.lean#L15"
+            "label": "KPZHorizon.Horizon.Reading.poisson_majorant_integral",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L47"
           }
         ]
       }
@@ -649,30 +521,15 @@
     {
       "id": "3.5",
       "label": "3.5",
-      "title": "semi-discrete mild equation",
+      "title": "The semi-discrete mild equation",
+      "summary": "Restarted semi-discrete mild equation",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Gives a mild equation for the normalized kernel on a finite forward window after any restart in that window, using the Itô integral on the predictable elementary domain.",
         "links": [
           {
-            "label": "PathLaws.StochasticIntegral.isBrownianVectorOn_forwardWindow",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StochasticForwardWindow/IsBrownianVectorOnForwardWindow.lean#L18"
-          },
-          {
-            "label": "PathLaws.StochasticIntegral.brownianExponential_integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StochasticForwardWindow/BrownianExponentialIntegral.lean#L15"
-          },
-          {
-            "label": "PathLaws.StochasticIntegral.deterministic_kernel_stochastic_fubini",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StochasticDeterministicKernel/DeterministicKernelStochasticFubini.lean#L17"
-          },
-          {
-            "label": "KPZHorizon.ySd_l2_bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/Mild/YSdL2Bound.lean#L16"
-          },
-          {
-            "label": "KPZHorizon.ySd_restarted_mild",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/Mild/YSdRestartedMild.lean#L27"
+            "label": "KPZHorizon.Horizon.Reading.exists_restarted_mild_solution",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L61"
           }
         ]
       }
@@ -680,30 +537,19 @@
     {
       "id": "3.6",
       "label": "3.6",
-      "title": "semi-discrete chaos expansion",
+      "title": "The semi-discrete chaos expansion",
+      "summary": "Semi-discrete chaos expansion",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Gives the normalized kernel’s $L^2$ chaos expansion, orthogonality and second-moment identity, with a factorial remainder bound. The displayed uniform chaos-term variance bound is for positive order, level gap and duration.",
         "links": [
           {
-            "label": "PathLaws.StochasticIntegral.deterministic_kernel_stochastic_fubini",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StochasticDeterministicKernel/DeterministicKernelStochasticFubini.lean#L17"
+            "label": "KPZHorizon.Horizon.Reading.exists_polymer_chaos_expansion",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L101"
           },
           {
-            "label": "KPZHorizon.sdChaosKernel_memLp",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/Chaos/SdChaosKernelMemLp.lean#L16"
-          },
-          {
-            "label": "KPZHorizon.sdChaosKernel_sq_integral_eq",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/Chaos/SdChaosKernelSqIntegralEq.lean#L17"
-          },
-          {
-            "label": "KPZHorizon.exists_sd_chaos_expansion",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/Chaos/ExistsSdChaosExpansion.lean#L22"
-          },
-          {
-            "label": "PathLaws.StochasticIntegral.deterministic_kernel_l2",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StochasticDeterministicKernel/DeterministicKernelL2.lean#L15"
+            "label": "KPZHorizon.Horizon.Reading.exists_chaos_variance_bound",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L167"
           }
         ]
       }
@@ -711,18 +557,15 @@
     {
       "id": "3.7",
       "label": "3.7",
-      "title": "strip white-noise coupling",
+      "title": "Coupling strip noise with white noise",
+      "summary": "Coupling Brownian rows to white noise",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Constructs independent two-sided Brownian rows from strip evaluations of the given white noise. A strip isometry carries the kernels into the white-noise chaos expansion of the normalized polymer.",
         "links": [
           {
-            "label": "KPZHorizon.exists_strip_coupling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/StripCoupling/ExistsStripCoupling.lean#L20"
-          },
-          {
-            "label": "KPZHorizon.stripChaosKernel",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/StripCoupling/StripChaosKernel.lean#L11"
+            "label": "KPZHorizon.Horizon.Reading.exists_strip_coupling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L190"
           }
         ]
       }
@@ -730,18 +573,19 @@
     {
       "id": "3.8",
       "label": "3.8",
-      "title": "Poisson-to-heat kernel limits",
+      "title": "Poisson-to-heat kernel convergence",
+      "summary": "Poisson-to-heat kernel limits",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Proves the pointwise scaled Poisson-to-heat limit for strictly ordered endpoint times, and convergence of the exponentially weighted integrals of positive integer powers.",
         "links": [
           {
-            "label": "KPZHorizon.pN_tendsto_heat",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/PoissonHeat/PNTendstoHeat.lean#L15"
+            "label": "KPZHorizon.Horizon.Reading.scaledPoisson_tendsto_heat",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L224"
           },
           {
-            "label": "KPZHorizon.integral_exp_abs_mul_pN_pow_tendsto",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/PoissonHeat/IntegralExpAbsMulPNPowTendsto.lean#L15"
+            "label": "KPZHorizon.Horizon.Reading.weighted_kernel_integral_tendsto",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Kernels.lean#L232"
           }
         ]
       }
@@ -749,14 +593,15 @@
     {
       "id": "3.9",
       "label": "3.9",
-      "title": "OCY → SHE convergence",
+      "title": "Convergence from the semi-discrete model to the SHE",
+      "summary": "Intermediate-disorder polymer-to-SHE convergence",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Under the scaling $N^{1/4}\\beta_N \\to \\beta>0$, constructs the coupling on the given white-noise space. For each fixed pair of strictly time-ordered endpoints it gives $L^2$ convergence of the rescaled kernel and each chaos order, and convergence in distribution of the kernel.",
         "links": [
           {
-            "label": "KPZHorizon.exists_ocy_scaling_coupling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/ScalingLimit/ExistsOcyScalingCoupling.lean#L22"
+            "label": "KPZHorizon.Horizon.Reading.exists_polymer_scaling_coupling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Limit.lean#L33"
           }
         ]
       }
@@ -764,18 +609,14 @@
     {
       "id": "3.10",
       "label": "3.10",
-      "title": "boundary integral convergence",
+      "title": "Convergence of boundary integrals",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Positive jointly measurable boundary profiles with exponential mean growth give $L^1$ convergence at each fixed positive time and position under the stated independence from each kernel. For a finite family of profiles and positions at the fixed time, the convergence is joint.",
         "links": [
           {
-            "label": "KPZHorizon.exists_ocy_boundary_coupling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/BoundaryLimit/ExistsOcyBoundaryCoupling.lean#L23"
-          },
-          {
-            "label": "KPZHorizon.boundary_mean_growth",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/OCY/BoundaryLimit/BoundaryMeanGrowth.lean#L11"
+            "label": "KPZHorizon.Horizon.Reading.exists_polymer_boundary_coupling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Limit.lean#L90"
           }
         ]
       }
@@ -783,30 +624,15 @@
     {
       "id": "3.11",
       "label": "3.11",
-      "title": "discretized simplex integral limit",
+      "title": "Discretized simplex-integral limit",
+      "summary": "Floored simplex integral limit",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For positive chaos order and positive duration, gives integrability and convergence of the floored simplex integrals to the continuous simplex integral.",
         "links": [
           {
-            "label": "PathLaws.FlooredSimplex.interior_density_tendsto_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/FlooredSimplexLimit/InteriorDensityTendstoAe.lean#L18"
-          },
-          {
-            "label": "PathLaws.FlooredSimplex.interior_density_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/FlooredSimplexLimit/InteriorDensityLe.lean#L18"
-          },
-          {
-            "label": "PathLaws.FlooredSimplex.interior_integral_tendsto",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/FlooredSimplexLimit/InteriorIntegralTendsto.lean#L18"
-          },
-          {
-            "label": "PathLaws.FlooredSimplex.all_small_cell_eventually_empty",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/FlooredSimplexLimit/AllSmallCellEventuallyEmpty.lean#L15"
-          },
-          {
-            "label": "PathLaws.FlooredSimplex.boundary_case_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/FlooredSimplexLimit/BoundaryCaseOne.lean#L18"
+            "label": "KPZHorizon.Horizon.Reading.grid_integral_tendsto",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Limit.lean#L148"
           }
         ]
       }
@@ -814,30 +640,15 @@
     {
       "id": "4.1",
       "label": "4.1",
-      "title": "semi-discrete invariance (milestone 1)",
+      "title": "Invariance of the semi-discrete horizon law",
+      "summary": "Semi-discrete horizon invariance",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Independent Brownian rows drive the semi-discrete polymer simultaneously for all profiles in a finite positive ordered drift tuple. At each nonnegative level, dividing each evolved exponential profile by its own value at zero preserves the joint law.",
         "links": [
           {
-            "label": "KPZHorizon.zBoundary_zero_exp",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SemiDiscrete/ZBoundaryZeroExp.lean#L24"
-          },
-          {
-            "label": "KPZHorizon.normalized_sd_boundary_zero_queue",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SemiDiscrete/NormalizedSdBoundaryZeroQueue.lean#L26"
-          },
-          {
-            "label": "KPZHorizon.zBoundary_succ_exp",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SemiDiscrete/ZBoundarySuccExp.lean#L25"
-          },
-          {
-            "label": "KPZHorizon.normalized_sd_boundary_succ_queue",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SemiDiscrete/NormalizedSdBoundarySuccQueue.lean#L26"
-          },
-          {
-            "label": "KPZHorizon.normalized_sd_boundary_common_driver",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SemiDiscrete/NormalizedSdBoundaryCommonDriver.lean#L26"
+            "label": "KPZHorizon.Horizon.Reading.semi_discrete_horizon_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L33"
           }
         ]
       }
@@ -845,30 +656,15 @@
     {
       "id": "4.2",
       "label": "4.2",
-      "title": "SHE joint invariance",
+      "title": "Joint invariance of the SHE horizon",
+      "summary": "SHE joint invariance of exponential horizon profiles",
       "coverage": {
-        "status": "supporting",
-        "scope": "Given a measurable horizon sample independent of the Green field at the stated inverse temperature, constructs a measurable normalized boundary output on a full-measure subtype. Its finite-projection law agrees with the horizon projection at each fixed positive time.",
+        "status": "certified",
+        "scope": "Formalized. One independent normalized SHE Green field evolves the entire finite ordered drift tuple. At each fixed positive time, dividing each evolved profile by its own value at zero preserves the joint law of the exponential profiles. The continuous output is measurable on a full-measure subtype.",
         "links": [
           {
-            "label": "KPZHorizon.she_horizon_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheHorizonInvariant.lean#L19"
-          },
-          {
-            "label": "KPZHorizon.she_invar_rescaled_boundary_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarRescaledBoundaryLaw.lean#L22"
-          },
-          {
-            "label": "KPZHorizon.sheInvarTemperature",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarTemperature.lean#L12"
-          },
-          {
-            "label": "KPZHorizon.sheInvarDrift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarDrift.lean#L12"
-          },
-          {
-            "label": "KPZHorizon.is_normalized_she_boundary",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/IsNormalizedSheBoundary.lean#L13"
+            "label": "KPZHorizon.Horizon.Reading.she_horizon_invariant",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L56"
           }
         ]
       }
@@ -876,14 +672,15 @@
     {
       "id": "4.3",
       "label": "4.3",
-      "title": "SHE Busemann and KPZ horizon process law",
+      "title": "SHE Busemann process and KPZ horizon law",
+      "summary": "SHE Busemann and KPZ horizon process law",
       "coverage": {
-        "status": "supporting",
-        "scope": "On the completed canonical noise space with its normalized Green field, gives a measurable càdlàg version for each original-noise representative. The version has the law of $\\beta$ times the given horizon and agrees on one full event with the Busemann spatial profiles at directions $\\beta\\lambda$.",
+        "status": "certified",
+        "scope": "Formalized. For each original-noise Busemann representative on the completed canonical noise space, constructs a measurable càdlàg version of the scaled cocycle’s time-zero plus profiles at directions $\\beta\\lambda$. On one full event the version equals the entire spatial profile family. Its law for the coordinate sigma-algebra is that of $\\beta$ times the horizon.",
         "links": [
           {
-            "label": "KPZHorizon.she_busemann_horizon_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/BusemannHorizon/SheBusemannHorizonLaw.lean#L28"
+            "label": "KPZHorizon.Horizon.Reading.she_busemann_horizon_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75"
           }
         ]
       }
@@ -891,31 +688,19 @@
     {
       "id": "a.1",
       "label": "A.1",
-      "title": "",
-      "summary": "Brownian Burke pair law (milestone 1); cut clause O1 in scope but not milestone 1",
+      "title": "Brownian Burke pair law",
+      "summary": "Brownian Burke product law and cut independence",
       "coverage": {
-        "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "status": "restricted",
+        "scope": "Restricted for the printed cut clause. The residual and departure jointly have the Brownian input product law. At every deterministic cut, the past output increments measured from the cut are independent of the entire future workload.",
         "links": [
           {
-            "label": "PathLaws.isTwoSidedBrownianReal_glue",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianRealGlue.lean#L16"
+            "label": "KPZHorizon.Horizon.Reading.burke_product_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Queues.lean#L30"
           },
           {
-            "label": "PathLaws.isTwoSidedBrownianReal_iff_drift_one_zero",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianRealIffDriftOneZero.lean#L16"
-          },
-          {
-            "label": "PathLaws.is_two_sided_brownian_with_drift_affine",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianWithDriftAffine.lean#L17"
-          },
-          {
-            "label": "PathLaws.existsUnique_two_sided_brownian_with_drift_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/ExistsUniqueTwoSidedBrownianWithDriftLaw.lean#L15"
-          },
-          {
-            "label": "PathLaws.is_two_sided_brownian_with_drift_aemeasurable_zero",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianWithDriftAemeasurableZero.lean#L15"
+            "label": "KPZHorizon.Horizon.Reading.burke_cut_independence",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Queues.lean#L45"
           }
         ]
       }
@@ -923,30 +708,15 @@
     {
       "id": "a.2",
       "label": "A.2",
-      "title": "Dufresne Gamma law (milestone 1)",
+      "title": "Dufresne identity and Gamma law",
+      "summary": "Gamma law of the reciprocal exponential functional",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "The reciprocal Brownian tail integral has the stated Gamma distribution for positive inverse temperature and positive drift gap.",
         "links": [
           {
-            "label": "PathLaws.is_two_sided_brownian_with_drift_reflect",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/BrownianTools/IsTwoSidedBrownianWithDriftReflect.lean#L16"
-          },
-          {
-            "label": "PathLaws.map_gammaMeasure_mul",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/ScalarLaws/MapGammaMeasureMul.lean#L14"
-          },
-          {
-            "label": "PathLaws.hasLaw_gammaMeasure_mul",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/ScalarLaws/HasLawGammaMeasureMul.lean#L14"
-          },
-          {
             "label": "KPZHorizon.reciprocal_exponential_functional_gamma",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Inputs/ReciprocalExponentialFunctionalGamma.lean#L19"
-          },
-          {
-            "label": "PathLaws.StationaryOCY.reciprocal_exponential_functional_gamma_of_full",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/StationaryOCYBurke/ReciprocalExponentialFunctionalGammaOfFull.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Inputs/ReciprocalExponentialFunctionalGamma.lean#L19"
           }
         ]
       }
@@ -954,26 +724,15 @@
     {
       "id": "a.3",
       "label": "A.3",
-      "title": "extended intertwining (milestone 1)",
+      "title": "Extended queue-map intertwining",
+      "summary": "Extended queue intertwining",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "The iterated departure can be expressed through the sequential departures up to a split index and the remaining tail iterate.",
         "links": [
           {
             "label": "PathLaws.Queues.d_iterate_extended_intertwining",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Intertwining/DIterateExtendedIntertwining.lean#L17"
-          },
-          {
-            "label": "PathLaws.Queues.d_iterate_intertwining",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Intertwining/DIterateIntertwining.lean#L16"
-          },
-          {
-            "label": "PathLaws.Queues.is_residual_chain",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Intertwining/IsResidualChain.lean#L12"
-          },
-          {
-            "label": "PathLaws.Queues.pathTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Intertwining/PathTail.lean#L11"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/Intertwining/DIterateExtendedIntertwining.lean#L17"
           }
         ]
       }
@@ -981,14 +740,15 @@
     {
       "id": "a.4",
       "label": "A.4",
-      "title": "multiline map (milestone 1)",
+      "title": "Multiline queue update",
+      "summary": "Well-defined multiline update",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "A driver with the prescribed lower left slope gives a unique multiline update on the state space of pinned tuples with greater ordered left slopes. The residual drivers keep the driving slope and the output tuple stays in the state space.",
         "links": [
           {
             "label": "KPZHorizon.multiline_update_well_defined",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Multiline/MultilineUpdateWellDefined.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Multiline/MultilineUpdateWellDefined.lean#L18"
           }
         ]
       }
@@ -996,14 +756,15 @@
     {
       "id": "a.5",
       "label": "A.5",
-      "title": "multiline invariance (milestone 1)",
+      "title": "Invariant distribution of the multiline process",
+      "summary": "Multiline Brownian product-law invariance",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "For a positive strictly ordered drift tuple and an independent Brownian driver with strictly smaller drift, the multiline update preserves the Brownian input product law.",
         "links": [
           {
-            "label": "KPZHorizon.multiline_invariant_distribution",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Multiline/MultilineInvariantDistribution.lean#L22"
+            "label": "KPZHorizon.Horizon.Reading.multiline_invariant_distribution",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Queues.lean#L63"
           }
         ]
       }
@@ -1011,50 +772,54 @@
     {
       "id": "b.1",
       "label": "B.1",
-      "title": "stationary horizon (zero temperature)",
+      "title": "Stationary KPZ horizon at zero temperature",
+      "summary": "Zero-temperature stationary horizon",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. This appendix’s stationary-horizon law is outside the horizon formalization.",
         "links": []
       }
     },
     {
       "id": "b.2",
       "label": "B.2",
-      "title": "stationary-horizon scaling",
+      "title": "Scaling limit of the stationary horizon",
+      "summary": "Stationary-horizon scaling",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. The stationary-horizon scaling law is outside the horizon formalization.",
         "links": []
       }
     },
     {
       "id": "b.3",
       "label": "B.3",
-      "title": "zero-temperature queue representation",
+      "title": "Queue representation at zero temperature",
+      "summary": "Zero-temperature queue representation",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. The iterated max-plus queue representation is outside the horizon formalization.",
         "links": []
       }
     },
     {
       "id": "b.4",
       "label": "B.4",
-      "title": "directed-landscape Busemann family",
+      "title": "Directed-landscape Busemann family",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. The directed-landscape Busemann process and its stationary-horizon marginals are outside the horizon formalization.",
         "links": []
       }
     },
     {
       "id": "b.5",
       "label": "B.5",
-      "title": "directed-landscape time reversal",
+      "title": "Time reversal of the directed landscape",
+      "summary": "Directed-landscape time reversal",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Deferred scope.",
+        "scope": "Deferred. The directed-landscape time-reversal law is outside the horizon formalization.",
         "links": []
       }
     }

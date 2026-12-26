@@ -52,18 +52,18 @@
     {
       "id": "theorem-2.1",
       "label": "Theorem 2.1",
-      "title": "White-noise invariance and pinned Brownian heights",
+      "title": "Brownian spatial white-noise invariance for the KPZ flow",
       "coverage": {
         "status": "restricted",
-        "scope": "For independent two-sided standard Brownian initial height and white-noise forcing on a complete probability space with the corresponding normalized Green field, the slope pairings of a measurable positive output agreeing almost surely with the SHE superposition at fixed $s<t$ are jointly centered Gaussian. Their covariance is the spatial $L^2$ inner product of the test functions. Lean also constructs a measurable positive output and proves its pinned-height law.  ·",
+        "scope": "For independent two-sided standard Brownian initial height and white-noise forcing on a complete probability space with the corresponding normalized Green field, the slope pairings of any measurable positive continuous output agreeing almost surely with the SHE superposition at fixed $s<t$ are jointly centered Gaussian. Their covariance is the spatial $L^2$ inner product of the test functions. The zero-drift companion theorem constructs a measurable positive output and gives both its pinned-log and normalized-profile laws.  ·",
         "links": [
           {
             "label": "Gaussian test pairings",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K16aSlope/SlopePairingFinFamilyGaussian.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L51"
           },
           {
-            "label": "Pinned-height law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K16bPinnedHeight/ExistsBrownianPinnedHeightProfileLaw.lean#L13"
+            "label": "Pinned height and profile",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L74"
           }
         ]
       }
@@ -71,14 +71,14 @@
     {
       "id": "proposition-2.2",
       "label": "Proposition 2.2",
-      "title": "Integration by parts for KPZ",
+      "title": "Approximate Stein identity for the mollified KPZ flow",
       "coverage": {
         "status": "supporting",
-        "scope": "The proof uses the matched-mollifier approximate Stein identity and takes the limit on the pinned-height pairing. The full standalone white-noise identity for the paper's smooth initial-data class has not been separately matched.",
+        "scope": "The proof uses the matched-mollifier approximate Stein identity and takes the limit on the pinned-height pairing. The full standalone white-noise identity for the paper’s smooth initial-data class remains to be matched.",
         "links": [
           {
             "label": "Approximate Stein identity",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K7BApproximateStein"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K7BApproximateStein/ExistsApproximateSteinIdentity.lean#L13"
           }
         ]
       }
@@ -86,14 +86,18 @@
     {
       "id": "proposition-2.3",
       "label": "Proposition 2.3",
-      "title": "Initial-noise integration by parts",
+      "title": "Gaussian initial-slope integration-by-parts identity",
       "coverage": {
         "status": "supporting",
-        "scope": "Gaussian integration by parts in the initial noise is represented by the initial-slope identity and normalization cancellation for the mollified model.",
+        "scope": "Gaussian integration by parts in the initial noise is represented by the initial-slope identity and normalization cancellation for the mollified model. The drift extension constructs normalized outputs and relates their laws by shear and reanchoring.  ·",
         "links": [
           {
             "label": "Initial-slope identity",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K6InitialSlope"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K6InitialSlope/ExistsInitialSlopeIdentity.lean#L13"
+          },
+          {
+            "label": "Drift shear law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L102"
           }
         ]
       }
@@ -101,7 +105,7 @@
     {
       "id": "remark-2.4",
       "label": "Remark 2.4",
-      "title": "",
+      "title": "Integration-by-parts identity for a perturbed equilibrium profile",
       "coverage": {
         "status": "not_assessed",
         "scope": "The identity for an equilibrium solution perturbed by a smooth deterministic profile has not been assessed as a standalone target.",
@@ -111,7 +115,7 @@
     {
       "id": "remark-2.5",
       "label": "Remark 2.5",
-      "title": "",
+      "title": "Two-replica explanation of the covariance computation",
       "coverage": {
         "status": "not_assessed",
         "scope": "The two-replica explanation motivates the covariance computation. The formal proof uses the exact Gaussian integration-by-parts operations recorded in the guide.",
@@ -121,14 +125,14 @@
     {
       "id": "proposition-3.1",
       "label": "Proposition 3.1",
-      "title": "Integration by parts for mollified forcing",
+      "title": "Forcing integration-by-parts identity for the mollified KPZ flow",
       "coverage": {
         "status": "supporting",
         "scope": "Forcing integration by parts is available with the path sections and measurable weight hypotheses of the mollified model.",
         "links": [
           {
             "label": "Forcing identity",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K5Forcing"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K5Forcing/ForcingIbp.lean#L13"
           }
         ]
       }
@@ -136,14 +140,14 @@
     {
       "id": "proposition-3.2",
       "label": "Proposition 3.2",
-      "title": "Normalized first-meeting error",
+      "title": "Normalized two-path first-meeting error bound",
       "coverage": {
-        "status": "supporting",
-        "scope": "The normalized two-path first-meeting error bound is available with the formal envelope and cutoff conditions. The exact correspondence of constants and mollifier conventions remains to be checked against the public proposition.",
+        "status": "restricted",
+        "scope": "Restricted. For Brownian initial data and the stated mollifier, Lean bounds the expected absolute quenched first-meeting error by $C e^{C(\\lvert x_1\\rvert+\\lvert x_2\\rvert)}\\sqrt{\\varepsilon}$ for $0\\lt\\varepsilon\\le 1$. The paper’s deterministic initial-profile statement has a different scope.",
         "links": [
           {
             "label": "Normalized error bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K13NormalizedError/NormalizedErrorBound.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K13NormalizedError/NormalizedErrorBound.lean#L15"
           }
         ]
       }
@@ -151,14 +155,18 @@
     {
       "id": "lemma-4.1",
       "label": "Lemma 4.1",
-      "title": "Inverse moments",
+      "title": "Inverse-moment bounds for superposition normalizations",
       "coverage": {
         "status": "supporting",
-        "scope": "Inverse-moment and bridge-disintegration estimates supply control of the two random normalization factors used in the normalized error proof.",
+        "scope": "Inverse-moment and bridge-disintegration estimates supply control of the two random normalization factors used in the normalized error proof.  ·",
         "links": [
           {
             "label": "Inverse moments",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K12CSuperpositionInverse"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K12CSuperpositionInverse/MollifiedPartitionUniformInverseMoments.lean#L15"
+          },
+          {
+            "label": "Bridge disintegration",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K12CSuperpositionInverse/MollifiedPartitionBridgeDisintegration.lean#L15"
           }
         ]
       }
@@ -166,14 +174,14 @@
     {
       "id": "lemma-4.2",
       "label": "Lemma 4.2",
-      "title": "Four-path second moment",
+      "title": "Four-path representation of the squared error numerator",
       "coverage": {
         "status": "supporting",
         "scope": "The four-path representation of the squared error numerator is available under the formal path-weight integrability hypotheses.",
         "links": [
           {
             "label": "Second moment",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K9BSecondMoment"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K9BSecondMoment/FourPathSecondMoment.lean#L13"
           }
         ]
       }
@@ -181,14 +189,18 @@
     {
       "id": "lemma-4.3",
       "label": "Lemma 4.3",
-      "title": "Gibbs path identity",
+      "title": "Gibbs path identity and occupation bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "The stopped-product identity and occupation bounds implement the Gibbs path step of the repaired argument. The full scope of the source lemma remains to be compared with these interfaces.",
+        "scope": "The stopped-product identity and occupation bounds implement the Gibbs path step of the repaired argument. The correspondence with the full source lemma remains to be checked.  ·",
         "links": [
           {
-            "label": "Gibbs path identity",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K10Gibbs"
+            "label": "Stopped-product identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K10Gibbs/FourPathGibbsStoppedProduct.lean#L13"
+          },
+          {
+            "label": "Occupation moments",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K13NormalizedError/FourPathGibbsOccupationMoments.lean#L15"
           }
         ]
       }
@@ -196,14 +208,18 @@
     {
       "id": "lemma-4.4",
       "label": "Lemma 4.4",
-      "title": "Heat-potential and drift estimates",
+      "title": "Heat-potential gradient and drift bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "The finite-horizon heat-potential gradient control and uniform drift bound are available. Their cutoff and growth assumptions are stated in the Lean declarations.",
+        "scope": "The finite-horizon heat-potential gradient control and uniform drift bound are available under the cutoff and growth assumptions in the Lean declarations.  ·",
         "links": [
           {
-            "label": "Drift estimates",
-            "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K11BDriftUniform"
+            "label": "Heat-potential gradient",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K11BDriftUniform/FourPathHeatPotentialGradientTimeBound.lean#L13"
+          },
+          {
+            "label": "Uniform drift bound",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K11BDriftUniform/FourPathUniformDriftBound.lean#L13"
           }
         ]
       }
@@ -211,18 +227,18 @@
     {
       "id": "drifted-profile-and-future-noise",
       "label": "Drifted profile and future noise",
-      "title": "",
+      "title": "Drifted Brownian profile invariance and independence of future noise",
       "coverage": {
         "status": "supporting",
-        "scope": "For fixed $s<t$ and drift $\\lambda$ under the same noise and Green-field hypotheses, a measurable continuous version of the normalized SHE superposition has the law of $\\exp(B(x)+\\lambda x)$. The slice construction supplies measurable input and output versions and the product law of output and future noise.  ·",
+        "scope": "For fixed $s<t$ and drift $\\lambda$ under the same noise and Green-field hypotheses, any measurable continuous version of the normalized SHE superposition has the law of $\\exp(B(x)+\\lambda x)$. Lean constructs measurable slice versions with equal laws and proves the product law of the output and future noise both on the slice and on continuous paths.  ·",
         "links": [
           {
             "label": "Normalized profile law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K18MainTheorem/BrownianNormalizedSuperpositionIdentDistrib.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L119"
           },
           {
             "label": "Joint-law construction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K18MainTheorem/ExistsBrownianInvariantJointVersions.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L221"
           }
         ]
       }

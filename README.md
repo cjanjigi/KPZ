@@ -1,5 +1,8 @@
 # KPZ formalization in Lean
 
+[![Lean kernel](https://github.com/cjanjigi/KPZ/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/cjanjigi/KPZ/actions/workflows/lean.yml)
+[![con-leche](https://github.com/cjanjigi/KPZ/actions/workflows/con-leche.yml/badge.svg?branch=main&event=push)](https://github.com/cjanjigi/KPZ/actions/workflows/con-leche.yml)
+
 This repository collects Lean 4 formalizations of results on the Kardar–Parisi–Zhang equation, directed polymers, and the directed landscape. The libraries include Brownian path and bridge laws in [PathLaws](PathLaws/) and Gaussian and white-noise foundations in [GaussianAnalysis](GaussianAnalysis/) and [HermiteSobolev](HermiteSobolev/).
 
 Choose a paper below to read its main results in Lean, compare them with the paper in the formalization guide, or follow their dependencies in the interactive graph. The guides explain the scope of the formalized results and identify open work.
@@ -40,8 +43,12 @@ import PathLaws.DirectedLandscape.Reading.Theorems
 #print axioms PathLaws.DirectedLandscape.Reading.exists_unique_directed_landscape
 ```
 
+The **Lean kernel** workflow runs `lake check` on Linux with `bubblewrap`. It builds and replays the Lake package's default targets and checks their axiom dependencies. The **con-leche** workflow uses the checker bundled with the pinned Lean toolchain to verify the exported proofs and transitive dependencies of the listed theorems. Its script checks that every requested theorem was exported and permits only `propext`, `Classical.choice` and `Quot.sound` in those exports. [Theorems checked by con-leche](scripts/con-leche-targets.json)
+
+To run a con-leche group in your checkout, use `node scripts/check-con-leche.mjs green-function`. The other groups are `kpz-evolution` and `landscape-and-path-laws`. See the workflow logs for the verdict on a particular commit.
+
 ## Snapshot provenance
 
-The current Lean sources are from development snapshot `8436b871f`. The first public snapshot is available at [`83ea996`](https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f).
+The current Lean sources are from development snapshot `8436b871f`.
 
 The [third-party notices](docs/third-party.md) identify upstream code adaptations and their licenses.

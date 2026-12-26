@@ -29,68 +29,68 @@ flowchart LR
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-2.1-2.4"></a>§§2.1–2.4 | **Not assessed**<br>Core definitions for barycentres, convex classes, extreme points, simplexes and measure-class field equivalence. For the all-probabilities examples, the point-mass and simplex direction uses countable generation, with more general zero–one probability statements available separately. | — |
+| <a name="result-2.1-2.4"></a>§§2.1–2.4 · Convex classes, extreme points, and sufficient fields | **Supporting Lean**<br>Core definitions for barycentres, convex classes, extreme points, simplexes and measure-class field equivalence. For the all-probabilities examples, the point-mass and simplex direction uses countable generation, with more general zero–one probability statements available separately.  ·<br>[Reading definitions](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean)<br>[Simplex of all probabilities](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/Held/AllProbabilitiesIsSimplex.lean) | — |
 
 ## H-sufficiency
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-theorem-3.1"></a>Theorem 3.1 | **Formalized**<br>H-sufficient decomposition with extreme support, uniqueness and a criterion for extremality.<br>[Decomposition of H-sufficient laws](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/Decomposition/DecompositionOfHsufficient.lean) | — |
-| <a name="result-theorem-3.2"></a>Theorem 3.2 | **Formalized**<br>Equivalence with the field of events that are zero–one under all extreme laws, given H-sufficiency.<br>[Characterization of the H-sufficient field](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientIffEquivalentExtremeZeroOneField.lean) | [Theorem 3.1](#result-theorem-3.1) |
-| <a name="result-lemma-3.1"></a>Lemma 3.1 | **Formalized**<br>The invariant-field pullout and conditional-expectation identities.<br>[Invariant-field conditional expectations](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/KernelInvariance/InvariantFieldPreservesConditionalExpectations.lean) | — |
-| <a name="result-theorem-3.3"></a>Theorem 3.3 | **Restricted**<br>The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.<br>[Lean statement](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/Held/ExistsAveragingHsufficientStatistic.lean#L20) | — |
-| <a name="result-theorem-3.4"></a>Theorem 3.4 | **Not in this snapshot**<br>Finite and countable kernel families and measurable real-parameter Markov semigroups and groups. The general group remark was outside the campaign. | [Lemma 3.1](#result-lemma-3.1) |
-| <a name="result-3.5"></a>§3.5 | **Not in this snapshot**<br>General composition of sufficient statistics deferred. | — |
+| <a name="result-theorem-3.1"></a>Theorem 3.1 · Unique decomposition into extreme H-sufficient laws | **Formalized**<br>For a separable class with an H-sufficient field, the extreme laws form a measurable set and each law has a unique representing probability supported there. Convexity gives a simplex. Extremality is equivalent to triviality on the H-sufficient field.  ·  ·<br>[Unique representation](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L230)<br>[Representation by the kernel](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L242)<br>[Extremality criterion](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L261) | — |
+| <a name="result-theorem-3.2"></a>Theorem 3.2 · Characterization of the H-sufficient field by extreme laws | **Formalized**<br>For a separable class admitting an H-sufficient field, a subfield is H-sufficient exactly when it is equivalent, for that class, to the field of events that are zero–one under every extreme law.<br>[Characterization of the H-sufficient field](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientIffEquivalentExtremeZeroOneField.lean#L18) | [Theorem 3.1](#result-theorem-3.1) |
+| <a name="result-lemma-3.1"></a>Lemma 3.1 · Conditional-expectation identities for invariant fields | **Formalized**<br>The invariant-field pullout and conditional-expectation identities.<br>[Invariant-field conditional expectations](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/KernelInvariance/InvariantFieldPreservesConditionalExpectations.lean#L19) | — |
+| <a name="result-theorem-3.3"></a>Theorem 3.3 · Averaging H-sufficient statistics | **Restricted**<br>The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.<br>[Lean statement](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/Held/ExistsAveragingHsufficientStatistic.lean#L20) | — |
+| <a name="result-theorem-3.4"></a>Theorem 3.4 · Sufficient statistics and Markov semigroups | **Supporting Lean**<br>H-sufficiency for countable invariant kernel families and measurable real-parameter Markov semigroups and groups under the stated sufficiency and preservation hypotheses.  ·  ·<br>[Countable families](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientOfCountableInvariantFamily.lean#L19)<br>[Measurable semigroups](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientOfMeasurableMarkovSemigroup.lean)<br>[Measurable groups](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientOfMeasurableMarkovGroup.lean) | [Lemma 3.1](#result-lemma-3.1) |
+| <a name="result-3.5"></a>§3.5 · Composition of sufficient statistics | **Not in this snapshot**<br>General composition of sufficient statistics deferred. | — |
 
 ## Limits of kernels
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-4.1-4.4-and-lemma-4.1"></a>§§4.1–4.4 and Lemma 4.1 | **Not assessed**<br>Support systems, asymptotic sufficiency and sufficient limit kernel. A standard Borel specialization supplies support systems for the applications. | — |
-| <a name="result-lemma-4.2-and-its-corollary"></a>Lemma 4.2 and its corollary | **Not in this snapshot**<br>The general alternating-conditional-expectation argument and countable intersection were deferred. | — |
+| <a name="result-4.1-4.4-and-lemma-4.1"></a>§§4.1–4.4 and Lemma 4.1 · Asymptotic sufficiency and limiting kernels | **Supporting Lean**<br>Support systems, asymptotic sufficiency and a sufficient limit kernel. A standard Borel specialization supplies support systems for the applications.  ·<br>[Standard Borel support system](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/SupportSystem/IsBSpaceOfStandardBorelSpace.lean)<br>[Sufficient limit kernel](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/AsymptoticSufficiency/ExistsSufficientKernelOfConditionalLimits.lean) | — |
+| <a name="result-lemma-4.2-and-its-corollary"></a>Lemma 4.2 and its corollary · Alternating conditional expectations and field intersections | **Not in this snapshot**<br>The general alternating-conditional-expectation argument and countable intersection were deferred. | — |
 
 ## Gibbs states
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-theorem-5.1"></a>Theorem 5.1 | **Not assessed**<br>Tail H-sufficiency and asymptotic cutoff kernels for specifications with a countable cofinal family. Unique extremal Gibbs mixtures and the tail-triviality criterion are companion results. | [§§4.1–4.4 and Lemma 4.1](#result-4.1-4.4-and-lemma-4.1), [Theorem 3.4](#result-theorem-3.4) |
+| <a name="result-theorem-5.1"></a>Theorem 5.1 · Tail sufficiency and decomposition of Gibbs measures | **Supporting Lean**<br>The tail of a specification on a B-space is H-sufficient when the index set has a countable cofinal family. The kernels are asymptotically H-sufficient along each increasing cofinal sequence. Companion results give unique extremal Gibbs mixtures and characterize extremality by tail triviality.  ·  ·<br>[Tail H-sufficiency](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L271)<br>[Gibbs mixture](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L113)<br>[Tail-triviality criterion](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L105) | [§§4.1–4.4 and Lemma 4.1](#result-4.1-4.4-and-lemma-4.1), [Theorem 3.4](#result-theorem-3.4) |
 
 ## Shift laws
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-lemma-6.1-and-its-corollary"></a>Lemma 6.1 and its corollary | **Not assessed**<br>Cesàro orbit kernels for one shift, with sufficient-field and invariant-law decomposition applications. | [§§4.1–4.4 and Lemma 4.1](#result-4.1-4.4-and-lemma-4.1), [Theorem 3.4](#result-theorem-3.4) |
-| <a name="result-theorem-6.1-and-the-group-remark"></a>Theorem 6.1 and the group remark | **Not in this snapshot**<br>Countable-group and locally compact group extensions are outside the finished scope. | [Lemma 6.1 and its corollary](#result-lemma-6.1-and-its-corollary), [Lemma 4.2 and its corollary](#result-lemma-4.2-and-its-corollary) |
-| <a name="result-theorems-6.2-6.3"></a>Theorems 6.2–6.3 | **Not in this snapshot**<br>Weighted shifts and cone fixed points are outside the selected scope. | — |
+| <a name="result-lemma-6.1-and-its-corollary"></a>Lemma 6.1 and its corollary · Cesàro averages and invariant-law decomposition | **Supporting Lean**<br>For one measurable shift on a B-space, the Cesàro kernels converge almost surely under each invariant law to a common H-sufficient kernel. The kernel gives the unique ergodic decomposition.  ·<br>[Cesàro limit](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L283)<br>[Decomposition kernel](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L73) | [§§4.1–4.4 and Lemma 4.1](#result-4.1-4.4-and-lemma-4.1), [Theorem 3.4](#result-theorem-3.4) |
+| <a name="result-theorem-6.1-and-the-group-remark"></a>Theorem 6.1 and the group remark · Invariant measures under group actions | **Not in this snapshot**<br>Countable-group and locally compact group extensions are outside the finished scope. | [Lemma 6.1 and its corollary](#result-lemma-6.1-and-its-corollary), [Lemma 4.2 and its corollary](#result-lemma-4.2-and-its-corollary) |
+| <a name="result-theorems-6.2-6.3"></a>Theorems 6.2–6.3 · Weighted shifts and cone fixed points | **Not in this snapshot**<br>Weighted shifts and cone fixed points are outside the selected scope. | — |
 
 ## Symmetric laws
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-7-and-theorem-7.1"></a>§7 and Theorem 7.1 | **Not in this snapshot**<br>Symmetric laws and their exchangeable decompositions were deferred. | — |
+| <a name="result-7-and-theorem-7.1"></a>§7 and Theorem 7.1 · Exchangeable laws and their decomposition | **Not in this snapshot**<br>Symmetric laws and their exchangeable decompositions were deferred. | — |
 
 ## Further results
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-8"></a>§8 | **Not in this snapshot**<br>Stochastic fields and interaction potentials were deferred. | — |
-| <a name="result-10"></a>§10 | **Not in this snapshot**<br>Entrance and exit law theory is outside the selected scope. | — |
+| <a name="result-8"></a>§8 · Stochastic fields and interaction potentials | **Not in this snapshot**<br>Stochastic fields and interaction potentials were deferred. | — |
+| <a name="result-10"></a>§10 · Entrance and exit laws | **Not in this snapshot**<br>Entrance and exit law theory is outside the selected scope. | — |
 
 ## Markov laws
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-theorem-9.1"></a>Theorem 9.1 | **Not in this snapshot**<br>Countable-index Markov law and initial-germ results. Arbitrary-index extensions were deferred. | [Theorem 5.1](#result-theorem-5.1) |
+| <a name="result-theorem-9.1"></a>Theorem 9.1 · Markov laws on countable index sets | **Supporting Lean**<br>For a countable time order with standard Borel state spaces, the least-time coordinate generates an H-sufficient field when there is a least time. For a nonempty order without a least time, the past tail is H-sufficient and the splicing kernels along decreasing coinitial sequences are asymptotically H-sufficient.  ·<br>[Least time](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L159)<br>[Past tail](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L175) | [Theorem 5.1](#result-theorem-5.1) |
 
 ## Excessive measures
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-11-and-theorem-11.1"></a>§11 and Theorem 11.1 | **Not in this snapshot**<br>Excessive measures, random birth and death, and their decomposition are outside the selected scope. | — |
+| <a name="result-11-and-theorem-11.1"></a>§11 and Theorem 11.1 · Excessive measures and birth–death processes | **Not in this snapshot**<br>Excessive measures, random birth and death, and their decomposition are outside the selected scope. | — |
 
 ## Stationary laws
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-theorem-12.1-and-12.2"></a>Theorem 12.1 and §12.2 | **Not assessed**<br>Discrete-time stationary Markov decomposition, and real-time and continuous-path forms via the rational skeleton. See the guide for exact source and Lean assumptions. | [Theorem 9.1](#result-theorem-9.1), [Lemma 6.1 and its corollary](#result-lemma-6.1-and-its-corollary) |
-| <a name="result-12.3-and-theorems-12.2-12.3"></a>§12.3 and Theorems 12.2–12.3 | **Not in this snapshot**<br>Stationary excessive functions are outside the selected scope. | — |
+| <a name="result-theorem-12.1-and-12.2"></a>Theorem 12.1 and §12.2 · Stationary Markov laws and ergodic decomposition | **Supporting Lean**<br>Lean proves H-sufficiency of the invariant past tail in integer and real time. For real-time stationary Markov laws on standard Borel states, rational restriction gives a convex measurable isomorphism. With Polish state space and a continuous realization, extremality of the stationary distribution is equivalent to ergodicity of the continuous shift.  ·  ·  ·<br>[Integer-time tail](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L187)<br>[Real-time tail](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L298)<br>[Rational restriction](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L322)<br>[Continuous flow](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L414) | [Theorem 9.1](#result-theorem-9.1), [Lemma 6.1 and its corollary](#result-lemma-6.1-and-its-corollary) |
+| <a name="result-12.3-and-theorems-12.2-12.3"></a>§12.3 and Theorems 12.2–12.3 · Stationary excessive functions | **Not in this snapshot**<br>Stationary excessive functions are outside the selected scope. | — |

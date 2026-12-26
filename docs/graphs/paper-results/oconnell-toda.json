@@ -70,22 +70,23 @@
     {
       "id": "2",
       "label": "§2",
-      "title": "Whittaker integral, Toda ground state, and Plancherel",
+      "title": "Whittaker functions, the Toda ground state, and Plancherel theory",
+      "summary": "Whittaker integral, Toda ground state, and Plancherel",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. Smooth positive zero-drift Whittaker function and ground-state equation. The Whittaker transform is an isometry onto the permutation-invariant spectral subspace.",
+        "scope": "Supporting Lean. The zero-drift Whittaker integral defines a smooth positive ground state with eigenvalue zero. On the imaginary spectrum the Whittaker transform is an isometry onto the permutation-invariant subspace of Sklyanin $L^2$.",
         "links": [
           {
             "label": "Whittaker integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaWhittaker.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaWhittaker.lean#L66"
           },
           {
             "label": "Ground state",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaGroundState.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaGroundState.lean#L497"
           },
           {
             "label": "Whittaker Plancherel",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Whittaker/ForwardRange.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Whittaker/ForwardRange.lean#L278"
           }
         ]
       }
@@ -93,18 +94,19 @@
     {
       "id": "3-path-transform",
       "label": "§3, path transform",
-      "title": "O’Connell path transform on continuous paths",
+      "title": "The O’Connell path transform",
+      "summary": "O’Connell path transform on continuous paths",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. Existence, uniqueness and measurability of the stated transform.",
+        "scope": "Supporting Lean. Existence, uniqueness and measurability for the specified finite word on input paths continuous on $[0,\\infty)$, with output paths on $(0,\\infty)$. The statement is deterministic.",
         "links": [
           {
-            "label": "Existence and uniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/ExistsUniqueOcyTransform.lean"
+            "label": "0,\\infty)$, with output paths on $(0,\\infty)$. The statement is deterministic. [Existence and uniqueness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/ExistsUniqueOcyTransform.lean#L16"
           },
           {
             "label": "Measurability",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/MeasurableOcyTransform.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/MeasurableOcyTransform.lean#L14"
           }
         ]
       }
@@ -112,14 +114,23 @@
     {
       "id": "theorem-3.1-1",
       "label": "Theorem 3.1(1)",
-      "title": "Markov property and Toda generator",
+      "title": "Markov diffusion and Toda generator",
+      "summary": "Markov property and Toda generator",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The all-finite-rank, zero-drift theorem gives the conservative semigroup, transition law given the whole past, and generator on smooth compactly supported tests. The arbitrary-drift form remains open.",
+        "scope": "Restricted. Given a transform satisfying the path specification and independent standard Brownian rows, Lean proves the conservative semigroup in each positive dimension. For every fixed positive observation time and nonnegative increment, the transition kernel gives the conditional law almost surely given the whole transformed past. The generator is the right derivative at zero on smooth compactly supported tests. The general-drift statement remains outside the current coverage.",
         "links": [
           {
             "label": "Markov theorem",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean#L19"
+          },
+          {
+            "label": "Conditional law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/HasTransitionKernels.lean#L20"
+          },
+          {
+            "label": "Generator statement",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/HasTodaGenerator.lean#L16"
           }
         ]
       }
@@ -127,18 +138,19 @@
     {
       "id": "theorem-3.1-2",
       "label": "Theorem 3.1(2)",
-      "title": "Hidden triangle conditioned on the transformed history",
+      "title": "Conditional law of the hidden triangular array",
+      "summary": "Hidden triangle conditioned on the transformed history",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. The finite-start triangle law is available. The conditional triangle law for the entrance process remains open.",
+        "scope": "Supporting Lean. For a finite starting state, the initial triangle is sampled from its normalized zero-drift Whittaker law independently of the Brownian drivers. Lean identifies the law of the terminal hidden triangle given the full finite-start observed path. The conditional law for the entrance process remains outside the current coverage, including at zero drift.",
         "links": [
           {
             "label": "Finite-start hidden history",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaFiniteStartObservedHistory.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaFiniteStartObservedHistory.lean#L249"
           },
           {
-            "label": "Finite-start triangle law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean"
+            "label": "Finite-start conditional triangle law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean#L192"
           }
         ]
       }
@@ -146,14 +158,19 @@
     {
       "id": "theorem-3.1-3",
       "label": "Theorem 3.1(3)",
-      "title": "Conditional law of the Brownian endpoint and Whittaker transform ratio",
+      "title": "Conditional Brownian endpoint law and Whittaker ratio",
+      "summary": "Conditional law of the Brownian endpoint and Whittaker transform ratio",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. The normalized zero-drift triangle law gives the Whittaker ratio on purely imaginary arguments. The conditional Brownian endpoint law given the entrance history remains open.",
+        "scope": "Supporting Lean. For a fixed final row, the normalized zero-drift triangle law gives the Whittaker ratio at imaginary spectral parameters as the characteristic function of its row-sum differences. Lean also computes the Whittaker transform of the finite-start endpoint density after dividing out the ground-state factor. The Brownian endpoint law given the whole entrance history and the formula for general complex parameters remain outside the current coverage.",
         "links": [
           {
-            "label": "entranceLaw_whittaker_characteristic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean"
+            "label": "Triangle characteristic function",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean#L317"
+          },
+          {
+            "label": "Finite-start endpoint transform",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/FiniteStartSpectralDomain.lean#L473"
           }
         ]
       }
@@ -161,14 +178,19 @@
     {
       "id": "theorem-3.1-4",
       "label": "Theorem 3.1(4)",
-      "title": "Spectral formula for the one-time entrance density",
+      "title": "Spectral formula for the entrance density",
+      "summary": "Spectral formula for the one-time entrance density",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. For every finite rank and positive time, the zero-drift marginal has density $\\psi_0\\vartheta_t$. The theorem uses sign-reversed Brownian input with the same law by Brownian symmetry.",
+        "scope": "Restricted. In every positive dimension and at every positive time, the transformed standard Wiener rows have zero-drift density $\\psi_0\\vartheta_t$. The theorem states the density for negated input rows, and a separate declaration proves equality of the one-time laws for either sign. The general-drift formula remains outside the current coverage.",
         "links": [
           {
-            "label": "ocy_zero_drift_spectral_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean"
+            "label": "Spectral entrance law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean#L148"
+          },
+          {
+            "label": "Brownian sign symmetry",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntranceAux.lean#L542"
           }
         ]
       }
@@ -176,14 +198,15 @@
     {
       "id": "4-first-coordinate-identity",
       "label": "§4, first-coordinate identity",
-      "title": "Unit-temperature polymer partition function",
+      "title": "Polymer partition function as the first transformed coordinate",
+      "summary": "Unit-temperature polymer partition function",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. With reversed rows, the first transformed coordinate equals the log of the positive partition function at each positive time.",
+        "scope": "Supporting Lean. For deterministic continuous polymer rows that vanish at time zero, the partition function is positive and its logarithm equals the first coordinate of the transform on the reversed rows at each positive time.",
         "links": [
           {
             "label": "First-coordinate identity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean#L18"
           }
         ]
       }
@@ -191,22 +214,23 @@
     {
       "id": "corollary-4.1",
       "label": "Corollary 4.1",
-      "title": "Partition function as a coordinate of the Toda diffusion",
+      "title": "Semi-discrete polymer partition function and Toda diffusion",
+      "summary": "Partition function as a coordinate of the Toda diffusion",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. Separate declarations give the first-coordinate identity, the zero-drift Markov law and Toda generator, and the explicit entrance density.",
+        "scope": "Supporting Lean. The pathwise first-coordinate identity, zero-drift Markov law and generator, and one-time entrance density are proved in separate declarations. The spectral theorem also recovers the partition function at a fixed positive time as the exponential of minus the last coordinate for negated input rows.",
         "links": [
           {
             "label": "First-coordinate identity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean#L18"
           },
           {
             "label": "Markov theorem",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean#L19"
           },
           {
-            "label": "Spectral density",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean"
+            "label": "Spectral density and reflected readout",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean#L148"
           }
         ]
       }
@@ -214,20 +238,22 @@
     {
       "id": "corollary-4.2",
       "label": "Corollary 4.2",
-      "title": "Laplace transform as a multiple integral along shifted vertical contours",
+      "title": "Multiple-contour formula for the Laplace transform",
+      "summary": "Laplace transform as a multiple integral along shifted vertical contours",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot.",
+        "scope": "Not in this snapshot. The  describe the available Borodin–Corwin–Ferrari result for the same zero-drift Laplace transform.",
         "links": []
       }
     },
     {
       "id": "theorem-5.1",
       "label": "Theorem 5.1",
-      "title": "Two-dimensional Matsumoto–Yor specialization",
+      "title": "Two-dimensional Matsumoto–Yor identity",
+      "summary": "Two-dimensional Matsumoto–Yor specialization",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed as a standalone source correspondence.",
+        "scope": "Not assessed as a standalone source correspondence. The all-rank zero-drift Toda theorem includes dimension two. The stated one-dimensional formulas with drift and modified Bessel functions are outside this comparison.",
         "links": []
       }
     },
@@ -236,26 +262,32 @@
       "label": "Theorem 6.1",
       "title": "Brownian path transform and Dyson Brownian motion",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed here. See the  for Brownian melon and chamber laws.",
-        "links": []
+        "status": "supporting",
+        "scope": "Supporting Lean. For part (1), the reversed Brownian melon has the coalesced chamber Doob law on every compact window with positive left endpoint. The conditional array and Brownian endpoint laws in parts (2) and (3) remain outside the current coverage.",
+        "links": [
+          {
+            "label": "Brownian melon chamber entrance law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonEntranceLaw.lean#L466"
+          }
+        ]
       }
     },
     {
       "id": "7",
       "label": "§7",
-      "title": "Generator intertwining",
+      "title": "Intertwining of the Toda semigroup and generator",
+      "summary": "Generator intertwining",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. Operator identities for the Toda link and the shared-noise zero-drift row lift.",
+        "scope": "Supporting Lean. On smooth compactly supported tests, the scalar-parameter Toda link intertwines adjacent-rank Toda operators for each real link parameter. The joint-row operator identity for the shared-noise lift is at zero drift.",
         "links": [
           {
             "label": "Toda link",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaIntertwining.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaIntertwining.lean#L357"
           },
           {
             "label": "Joint row lift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaJointIntertwining.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaJointIntertwining.lean#L168"
           }
         ]
       }
@@ -263,14 +295,23 @@
     {
       "id": "8",
       "label": "§8",
-      "title": "Finite-start Markov law and entrance limit",
+      "title": "Finite-start Markov process and entrance law",
+      "summary": "Finite-start Markov law and entrance limit",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. The entrance Markov law on positive compact windows feeds the zero-drift theorem.",
+        "scope": "Supporting Lean. With zero-drift Brownian drivers, the finite-start laws converge weakly on compact windows with positive left endpoint. On those windows the entrance process uses the same normalized Whittaker–Doob transition kernel.",
         "links": [
           {
-            "label": "Entrance law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaEntranceCompactMarkov.lean"
+            "label": "Finite-start Markov law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaDoobCompactMarkov.lean#L99"
+          },
+          {
+            "label": "Weak entrance limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaEntranceCompactWeakLimit.lean#L225"
+          },
+          {
+            "label": "Entrance Markov law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaEntranceCompactMarkov.lean#L17"
           }
         ]
       }

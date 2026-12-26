@@ -2,7 +2,7 @@
 
 Tom Alberts, Christopher Janjigian, Firas Rassoul-Agha, and Timo Seppäläinen, [The Green’s function of the parabolic Anderson model and the continuum directed polymer](https://arxiv.org/html/2208.11255v3).
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp) · [Static dependence map](../graphs/paper-results/greens-cdrp.md) · [Paper coverage](../coverage/greens-cdrp.md) · [Frozen declarations](../coverage/greens-cdrp-declarations.md) · [Notation](../notation.md)
+[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp) · [Static dependence map](../graphs/paper-results/greens-cdrp.md) · [Paper coverage](../coverage/greens-cdrp.md) · [Notation](../notation.md)
 
 ## Main results
 

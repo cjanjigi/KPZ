@@ -1,6 +1,6 @@
 # Finite-slice proof notes
 
-This is a working mathematical specification for DOV §11.2. It records the route used to develop the finite-slice estimates. See the [work index](directed-landscape-index.md) for the corresponding Lean source. Labels and line numbers refer to the TeX source of [arXiv:1812.00309v7](https://arxiv.org/abs/1812.00309v7).
+This is a working mathematical specification for DOV §11.2. It records the route used to develop the finite-slice estimates. See the [directed landscape guide](directed-landscape.md#where-to-resume) for current coverage. Labels and line numbers refer to the TeX source of [arXiv:1812.00309v7](https://arxiv.org/abs/1812.00309v7).
 
 ## Coordinates and exact one-sided decomposition
 

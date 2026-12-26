@@ -32,7 +32,8 @@
     {
       "id": "theorem-2.15",
       "label": "Theorem 2.15",
-      "title": "Infinite KPZ line ensemble and Gibbs property",
+      "title": "Existence and Brownian Gibbs property of the KPZ line ensemble",
+      "summary": "Infinite KPZ line ensemble and Gibbs property",
       "coverage": {
         "status": "not_in_release",
         "scope": "Not in this snapshot.",
@@ -42,7 +43,8 @@
     {
       "id": "proposition-3.2",
       "label": "Proposition 3.2",
-      "title": "Finite Toda diffusion input",
+      "title": "Toda diffusion representation of the finite polymer ensemble",
+      "summary": "Finite Toda diffusion input",
       "coverage": {
         "status": "supporting",
         "scope": "Supporting Lean. All-finite-rank zero-drift Markov theorem and Whittaker generator. See  for the precise scope.",
@@ -57,7 +59,8 @@
     {
       "id": "proposition-3.4",
       "label": "Proposition 3.4",
-      "title": "Finite-ensemble exponential Brownian Gibbs resampling",
+      "title": "Brownian Gibbs resampling for the finite polymer ensemble",
+      "summary": "Finite-ensemble exponential Brownian Gibbs resampling",
       "coverage": {
         "status": "supporting",
         "scope": "For the zero-drift O’Connell–Yor ensemble, the kernel covers arbitrary finite sets of rows on a fixed interval at positive times, using the full exterior and the normalized tilt by the incident Toda bonds.",
@@ -72,7 +75,8 @@
     {
       "id": "proposition-3.7",
       "label": "Proposition 3.7",
-      "title": "Top-curve convergence to the narrow-wedge solution",
+      "title": "Top-curve convergence to the narrow-wedge KPZ solution",
+      "summary": "Top-curve convergence to the narrow-wedge solution",
       "coverage": {
         "status": "supporting",
         "scope": "Supporting Lean. Fixed-endpoint common-noise $L^2$ convergence and convergence of one-point narrow-wedge Laplace tests are proved. Weak convergence of the spatial top-curve law on compact intervals remains open.",

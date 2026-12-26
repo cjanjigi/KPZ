@@ -167,7 +167,7 @@
     {
       "id": "1.1",
       "label": "1.1",
-      "title": "",
+      "title": "Uniform convergence of rescaled Brownian LPP paths",
       "summary": "Centered and rescaled unit Brownian LPP paths have a coupled almost-sure uniform limit.",
       "coverage": {
         "status": "not_in_release",
@@ -178,15 +178,15 @@
     {
       "id": "1.2",
       "label": "1.2",
-      "title": "",
+      "title": "Definition of the diagonally stationary Airy sheet",
       "summary": "Defines the diagonally stationary sheet by its Airy top row and eventual rational last-passage differences.",
       "coverage": {
         "status": "supporting",
         "scope": "Definition available as IsAirySheet.",
         "links": [
           {
-            "label": "Definitions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean"
+            "label": "IsAirySheet",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean#L179"
           }
         ]
       }
@@ -194,15 +194,15 @@
     {
       "id": "1.3",
       "label": "1.3",
-      "title": "",
+      "title": "Airy sheet existence, uniqueness, and Brownian LPP coupling",
       "summary": "The Airy sheet exists uniquely in law and couples to Brownian LPP with compact exponential error control.",
       "coverage": {
         "status": "certified",
-        "scope": "Proved as exists_unique_airy_sheet_and_coupling. The compact error moments are eventually integrable.",
+        "scope": "Proved by one coupling of the sheet and all Brownian environments. The compact $3/2$-exponential error moments are eventually integrable and tend to one.",
         "links": [
           {
-            "label": "Theorems",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean"
+            "label": "exists_unique_airy_sheet_and_coupling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean#L33"
           }
         ]
       }
@@ -210,15 +210,15 @@
     {
       "id": "1.4",
       "label": "1.4",
-      "title": "",
+      "title": "Definition of the directed landscape",
       "summary": "Defines the continuous landscape by attained composition and independent scaled sheet increments.",
       "coverage": {
         "status": "supporting",
         "scope": "Definition available as IsDirectedLandscapeLaw.",
         "links": [
           {
-            "label": "Definitions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean"
+            "label": "IsDirectedLandscapeLaw",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean#L283"
           }
         ]
       }
@@ -226,27 +226,19 @@
     {
       "id": "1.5",
       "label": "1.5",
-      "title": "",
+      "title": "Brownian LPP convergence to the directed landscape",
       "summary": "Rescaled Brownian LPP fields couple to the landscape with compact exponential error control.",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The four-parameter Brownian approximations have subsequential limits. The full coupling and error moment of Theorem 11.1 remain incomplete.",
+        "scope": "Restricted. The four-parameter Brownian approximations have subsequential limits with attained composition and independence on disjoint slabs. The whole-sequence coupling and error moment remain open in Lean.",
         "links": [
           {
-            "label": "BrownianTemporalGridGlobalLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridGlobalLimit.lean"
+            "label": "Subsequential limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridGlobalLimit.lean#L173"
           },
           {
-            "label": "BrownianTemporalGridContinuumUniform",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridContinuumUniform.lean"
-          },
-          {
-            "label": "BrownianUnitSheetSlabNormalization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianUnitSheetSlabNormalization.lean"
-          },
-          {
-            "label": "BrownianContinuumFixedSlabLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumFixedSlabLimit.lean"
+            "label": "Slab independence and composition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumLimitMetricComposition.lean#L216"
           }
         ]
       }
@@ -254,7 +246,7 @@
     {
       "id": "1.6",
       "label": "1.6",
-      "title": "",
+      "title": "Compact spatial and temporal moduli of the landscape",
       "summary": "The centered landscape has log-corrected spatial $1/2$ and temporal $1/3$ moduli on compacts.",
       "coverage": {
         "status": "restricted",
@@ -274,7 +266,7 @@
     {
       "id": "1.7",
       "label": "1.7",
-      "title": "",
+      "title": "Unique geodesics and their scaling and regularity",
       "summary": "A fixed endpoint pair has an almost-sure unique geodesic, with a scaling law and $2/3$-scale modulus.",
       "coverage": {
         "status": "not_in_release",
@@ -285,7 +277,7 @@
     {
       "id": "1.8",
       "label": "1.8",
-      "title": "",
+      "title": "Convergence of LPP paths to landscape geodesics",
       "summary": "Rescaled LPP paths converge for every pair with a unique landscape geodesic on a common event.",
       "coverage": {
         "status": "not_in_release",
@@ -296,7 +288,7 @@
     {
       "id": "2.1",
       "label": "2.1",
-      "title": "Airy line ensemble convergence",
+      "title": "Brownian melon convergence to the parabolic Airy ensemble",
       "summary": "Rescaled Brownian melon lines converge locally uniformly in product law to the strictly ordered parabolic Airy ensemble.",
       "coverage": {
         "status": "supporting",
@@ -312,15 +304,15 @@
     {
       "id": "2.2",
       "label": "2.2",
-      "title": "",
+      "title": "Absolute continuity of Airy line increments",
       "summary": "Compact increments of finitely many top Airy lines are absolutely continuous to independent variance-two Brownian motions.",
       "coverage": {
         "status": "supporting",
-        "scope": "Proved absolute continuity of the centered top-row segments of the strictly ordered Airy limit to independent variance-two Wiener segments.",
+        "scope": "Proved absolute continuity of the increments of any finite block of top Airy rows on a compact interval with respect to independent variance-two Wiener paths.",
         "links": [
           {
-            "label": "AiryBrownianSliceAbsoluteContinuity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryBrownianSliceAbsoluteContinuity.lean"
+            "label": "Airy row increments",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryBrownianSliceAbsoluteContinuity.lean#L347"
           }
         ]
       }
@@ -328,7 +320,7 @@
     {
       "id": "2.3",
       "label": "2.3",
-      "title": "",
+      "title": "Tracy–Widom law and tail bounds for the top Airy line",
       "summary": "The stationary top marginal is GUE Tracy–Widom, with $3/2$ upper-tail and cubic lower-tail exponents.",
       "coverage": {
         "status": "restricted",
@@ -344,7 +336,8 @@
     {
       "id": "2.4",
       "label": "2.4",
-      "title": "The centered top Airy line has Gaussian increment tails at square-root scale.",
+      "title": "Gaussian increment tails for the top Airy line",
+      "summary": "The centered top Airy line has Gaussian increment tails at square-root scale.",
       "coverage": {
         "status": "supporting",
         "scope": "Proved Gaussian increment tails for the parabolically corrected top row at the square-root scale.",
@@ -359,15 +352,15 @@
     {
       "id": "2.5",
       "label": "2.5",
-      "title": "Brownian edge tails",
+      "title": "One-point tails for the finite-melon top value",
       "summary": "The finite-melon top value has uniform $3/2$-exponential tails at its centered $n^{-1/6}$ edge scale.",
       "coverage": {
         "status": "supporting",
-        "scope": "Two-sided Brownian bulk tails at the three-halves exponent. The Lean theorem is expressed in Brownian bulk readouts.",
+        "scope": "Proved the two-sided $3/2$-exponential tail for Brownian bulk readouts at every positive time, with fluctuation scale $\\sqrt{t}n^{-1/6}$.",
         "links": [
           {
-            "label": "BrownianGeneralOnePointTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianGeneralOnePointTail.lean"
+            "label": "Brownian bulk one-point tail",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianGeneralOnePointTail.lean#L82"
           }
         ]
       }
@@ -375,15 +368,15 @@
     {
       "id": "2.6",
       "label": "2.6",
-      "title": "",
+      "title": "Increment tails for the finite-melon top line",
       "summary": "Short, drift-centered increments of the finite-melon top line have $3/2$-exponential tails.",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. Drift-centered strict tail estimates on Brownian bulk increments.",
+        "status": "supporting",
+        "scope": "Proved the strict $3/2$-exponential tail for Brownian bulk increments in later-minus-earlier order, with the deterministic drift subtracted.",
         "links": [
           {
-            "label": "BrownianGeneralIncrementTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianGeneralIncrementTail.lean"
+            "label": "Brownian bulk increment tail",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianGeneralIncrementTail.lean#L119"
           }
         ]
       }
@@ -391,15 +384,15 @@
     {
       "id": "2.7",
       "label": "2.7",
-      "title": "",
+      "title": "Logarithmic upper barrier for the top melon",
       "summary": "A uniform upper barrier for the top melon has a logarithmic correction and a stretched-exponential exceptional probability.",
       "coverage": {
         "status": "supporting",
-        "scope": "Brownian bulk logarithmic barrier proved. Full source comparison remains to be checked.",
+        "scope": "Proved the global log-time upper barrier for Brownian bulk readouts with logarithmic power $2/3$ and tail exponent $3/2$.",
         "links": [
           {
-            "label": "BrownianGlobalLogTimeBarrier",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianGlobalLogTimeBarrier.lean"
+            "label": "Log-time barrier",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianGlobalLogTimeBarrier.lean#L321"
           }
         ]
       }
@@ -407,15 +400,19 @@
     {
       "id": "2.8",
       "label": "2.8",
-      "title": "",
+      "title": "Logarithmic modulus from coordinatewise increment tails",
       "summary": "Coordinatewise increment tails give a logarithmic modulus with a stretched-exponential random constant.",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting chaining estimates. Full source comparison remains to be checked.",
+        "scope": "A real-valued rectangle chaining theorem gives a logarithmic modulus and a stretched-exponential tail from coordinatewise tails. A Brownian application gives local oscillation estimates for long slices.",
         "links": [
           {
-            "label": "BrownianPublicLongModulusEstimates",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianPublicLongModulusEstimates.lean"
+            "label": "Rectangle chaining",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/RectangleChainingTail.lean#L26"
+          },
+          {
+            "label": "Long-slice modulus",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianPublicLongModulus.lean#L15"
           }
         ]
       }
@@ -423,7 +420,8 @@
     {
       "id": "3.1",
       "label": "3.1",
-      "title": "A maximizing path also maximizes between points along it.",
+      "title": "Optimality between points along a maximizing path",
+      "summary": "A maximizing path also maximizes between points along it.",
       "coverage": {
         "status": "supporting",
         "scope": "The finite value splits at a point occupied by an optimizer.",
@@ -438,19 +436,19 @@
     {
       "id": "3.2",
       "label": "3.2",
-      "title": "Finite metric composition",
+      "title": "Last-passage composition across a level interface",
       "summary": "LPP composes across a level or an adjacent-level jump.",
       "coverage": {
         "status": "certified",
-        "scope": "Certified finite composition with both row-cut conventions.",
+        "scope": "Proved finite composition using either a common row or two adjacent rows.",
         "links": [
           {
-            "label": "LastPassageCompCommonRow",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/DL/FiniteComposition/LastPassageCompCommonRow.lean"
+            "label": "Common row",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/DL/FiniteComposition/LastPassageCompCommonRow.lean#L15"
           },
           {
-            "label": "LastPassageCompAdjacentRows",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/DL/FiniteComposition/LastPassageCompAdjacentRows.lean"
+            "label": "Adjacent rows",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/DL/FiniteComposition/LastPassageCompAdjacentRows.lean#L15"
           }
         ]
       }
@@ -458,29 +456,39 @@
     {
       "id": "3.3",
       "label": "3.3",
-      "title": "",
+      "title": "Monotonicity of interface-centered split costs",
       "summary": "Subtracting or adding the interface line makes the two split costs monotone in opposite directions.",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "After subtracting the interface row from the prefix cost and adding it to the suffix cost, the prefix is nondecreasing and the suffix is nonincreasing in the split time. The supremum of their sum recovers the full last-passage value.",
+        "links": [
+          {
+            "label": "Split monotonicity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteCompositionMonotonicity.lean#L14"
+          }
+        ]
       }
     },
     {
       "id": "3.4",
       "label": "3.4",
-      "title": "The optimizer set is closed in jump-time coordinates.",
+      "title": "Closedness of the optimizer set",
+      "summary": "The optimizer set is closed in jump-time coordinates.",
       "coverage": {
         "status": "supporting",
-        "scope": "Finite attainment and compact jump tuples available.",
+        "scope": "Proved closedness of the graph of optimizing jump tuples for fixed endpoints. The finite jump simplex is compact, and the last-passage value is attained.",
         "links": [
           {
-            "label": "FiniteExtrema",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/FiniteExtrema.lean"
+            "label": "Closed optimizer graph",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesicMeasurable.lean#L26"
           },
           {
-            "label": "FiniteSimplex",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/FiniteSimplex.lean"
+            "label": "Finite attainment",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtrema.lean#L46"
+          },
+          {
+            "label": "Compact simplex",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteSimplex.lean#L14"
           }
         ]
       }
@@ -488,7 +496,8 @@
     {
       "id": "3.5",
       "label": "3.5",
-      "title": "Leftmost and rightmost maximizing paths exist.",
+      "title": "Existence of leftmost and rightmost maximizing paths",
+      "summary": "Leftmost and rightmost maximizing paths exist.",
       "coverage": {
         "status": "supporting",
         "scope": "Proved existence of the least and greatest optimizers in jump-time coordinates.",
@@ -503,7 +512,7 @@
     {
       "id": "3.6",
       "label": "3.6",
-      "title": "",
+      "title": "Monotonicity and one-sided continuity of extremal paths",
       "summary": "Extremal maximizing paths are monotone in the endpoints and continuous from the respective sides.",
       "coverage": {
         "status": "supporting",
@@ -519,7 +528,7 @@
     {
       "id": "3.7",
       "label": "3.7",
-      "title": "",
+      "title": "Coalescence of ordered extremal paths",
       "summary": "Same-sided extremal paths with ordered endpoints agree on an interval when they meet.",
       "coverage": {
         "status": "supporting",
@@ -535,14 +544,15 @@
     {
       "id": "3.8",
       "label": "3.8",
-      "title": "Ordered endpoints satisfy the LPP quadrangle inequality.",
+      "title": "The last-passage quadrangle inequality",
+      "summary": "Ordered endpoints satisfy the LPP quadrangle inequality.",
       "coverage": {
         "status": "supporting",
         "scope": "Proved the finite last-passage quadrangle inequality.",
         "links": [
           {
-            "label": "AirySheetQuadrangleLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetQuadrangleLimit.lean"
+            "label": "Finite quadrangle inequality",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetQuadrangleLimit.lean#L46"
           }
         ]
       }
@@ -550,19 +560,19 @@
     {
       "id": "4.1",
       "label": "4.1",
-      "title": "Melon invariance",
+      "title": "Reduced-word melon invariance of joint last-passage values",
       "summary": "The reduced-word melon transform preserves joint bottom-to-top LPP values.",
       "coverage": {
         "status": "supporting",
-        "scope": "Finite Greene and melon invariance components. Full source comparison remains to be checked.",
+        "scope": "The canonical melon action preserves the value over admissible disjoint bottom-to-top path families with nonnegative starts. The same invariance holds for each finite word of adjacent updates.",
         "links": [
           {
-            "label": "PitmanGreeneEndpoint",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/PitmanGreeneEndpoint.lean"
+            "label": "Multipath invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/PitmanCanonicalMultipath.lean#L12"
           },
           {
-            "label": "AdjacentPitmanManyRowMultipath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/AdjacentPitmanManyRowMultipath.lean"
+            "label": "Reduced-word independence",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/PitmanRootWordChoice.lean#L454"
           }
         ]
       }
@@ -570,24 +580,31 @@
     {
       "id": "4.2",
       "label": "4.2",
-      "title": "The two-line transform preserves single-path bottom-to-top LPP.",
+      "title": "Two-line preservation of single-path last passage",
+      "summary": "The two-line transform preserves single-path bottom-to-top LPP.",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved two-row single-path invariance under the adjacent Pitman transform for ordered endpoints with nonnegative start.",
+        "links": [
+          {
+            "label": "Two-row last passage",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AdjacentPitmanTwoRowLPP.lean#L173"
+          }
+        ]
       }
     },
     {
       "id": "4.3",
       "label": "4.3",
-      "title": "Two-line preservation extends to disjoint multipaths.",
+      "title": "Two-line preservation of disjoint multipaths",
+      "summary": "Two-line preservation extends to disjoint multipaths.",
       "coverage": {
         "status": "supporting",
-        "scope": "Two-row multipath transform available. Full source comparison remains to be checked.",
+        "scope": "Proved invariance of the two-row path-family value for ordered endpoints with nonnegative starts admitting a disjoint family.",
         "links": [
           {
-            "label": "AdjacentPitmanTwoRowMultipath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/AdjacentPitmanTwoRowMultipath.lean"
+            "label": "Two-row multipath invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AdjacentPitmanTwoRowMultipath.lean#L323"
           }
         ]
       }
@@ -595,18 +612,15 @@
     {
       "id": "4.4",
       "label": "4.4",
-      "title": "Multipath LPP splits at a level interface along ordered crossing times.",
+      "title": "Multipath composition across a level interface",
+      "summary": "Multipath LPP splits at a level interface along ordered crossing times.",
       "coverage": {
         "status": "supporting",
-        "scope": "Finite disjoint-family splitting available. Full source comparison remains to be checked.",
+        "scope": "Proved that a disjoint-family last-passage value is the supremum of the sum of the two restricted family values over admissible ordered crossing times at an adjacent-row cut.",
         "links": [
           {
-            "label": "FiniteDisjointFamilyRowSplit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/FiniteDisjointFamilyRowSplit.lean"
-          },
-          {
-            "label": "FiniteDisjointFamilyVariationalSplit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/FiniteDisjointFamilyVariationalSplit.lean"
+            "label": "Multipath splitting",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteDisjointFamilyVariationalSplit.lean#L179"
           }
         ]
       }
@@ -614,7 +628,8 @@
     {
       "id": "4.5",
       "label": "4.5",
-      "title": "Melonization preserves disjointness of the selected opposite extremal paths.",
+      "title": "Disjointness of opposite extremal paths after melonization",
+      "summary": "Melonization preserves disjointness of the selected opposite extremal paths.",
       "coverage": {
         "status": "supporting",
         "scope": "The finite canonical melon preserves disjointness of opposite extremal optimizers under the hypotheses in the linked declaration.",
@@ -629,7 +644,7 @@
     {
       "id": "5.1",
       "label": "5.1",
-      "title": "",
+      "title": "Ordered maximizing paths occupy the top lines",
       "summary": "In ordered lines that start together, jointly maximizing paths with zero starts can occupy the top lines in order up to the earliest endpoint.",
       "coverage": {
         "status": "supporting",
@@ -645,7 +660,7 @@
     {
       "id": "5.2",
       "label": "5.2",
-      "title": "",
+      "title": "Time and level reversal under melonization",
       "summary": "Reversing time and level indices and then melonizing preserves the indicated multipath value.",
       "coverage": {
         "status": "supporting",
@@ -665,7 +680,7 @@
     {
       "id": "5.3",
       "label": "5.3",
-      "title": "",
+      "title": "The reverse-melon first-passage formula",
       "summary": "LPP to melon line $k$ is that line’s value minus a reverse-melon first-passage cost.",
       "coverage": {
         "status": "supporting",
@@ -685,18 +700,27 @@
     {
       "id": "6.1",
       "label": "6.1",
-      "title": "",
+      "title": "Asymptotics of centered melon values",
       "summary": "A centered melon value is $2\\sqrt{2kx}+2z_kx$ up to a summable $o(\\sqrt{k})$ error in the iterated limit.",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "For any positive start parameter and sequence of endpoint coordinates, the centered Brownian prefix readout has summable limsup tail probabilities at each positive multiple of $\\sqrt{k}$. Lean subtracts the terminal-coordinate term $2z_kx$ from the readout.",
+        "links": [
+          {
+            "label": "Summable prefix tails",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonLongBoundWired.lean#L15"
+          },
+          {
+            "label": "Centering identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonLongBoundPortmanteau.lean#L18"
+          }
+        ]
       }
     },
     {
       "id": "6.2",
       "label": "6.2",
-      "title": "",
+      "title": "Airy last passage as a fixed-rank melon limit",
       "summary": "At fixed $k$, the shifted melon value converges in law to Airy LPP from line $k$ to line 1.",
       "coverage": {
         "status": "restricted",
@@ -712,7 +736,7 @@
     {
       "id": "6.3",
       "label": "6.3",
-      "title": "Airy last-passage asymptotics",
+      "title": "Summable error bounds for Airy last passage",
       "summary": "Airy LPP over duration $x$ has center $2\\sqrt{2kx}$ and summable errors at a log-corrected $k^{3/7}$ scale.",
       "coverage": {
         "status": "supporting",
@@ -728,7 +752,8 @@
     {
       "id": "6.4",
       "label": "6.4",
-      "title": "Connects adjacent lines when a grid endpoint gap is below the threshold.",
+      "title": "The close-gap Airy bridge graph",
+      "summary": "Connects adjacent lines when a grid endpoint gap is below the threshold.",
       "coverage": {
         "status": "supporting",
         "scope": "The close-gap adjacency and incidence events are defined on the observed grid.",
@@ -743,7 +768,7 @@
     {
       "id": "6.5",
       "label": "6.5",
-      "title": "",
+      "title": "Conditioned variance-two bridge concatenation",
       "summary": "Concatenates variance-two bridges conditioned to avoid one another within each graph component.",
       "coverage": {
         "status": "supporting",
@@ -763,7 +788,7 @@
     {
       "id": "6.6",
       "label": "6.6",
-      "title": "",
+      "title": "Total variation approximation by Airy bridges",
       "summary": "The bridge construction approximates the top $k$ Airy lines in total variation.",
       "coverage": {
         "status": "supporting",
@@ -779,7 +804,7 @@
     {
       "id": "6.7",
       "label": "6.7",
-      "title": "",
+      "title": "Incidence tails for close-gap edges",
       "summary": "The number of vertices incident to close-gap edges in a line block has an exponential upper tail.",
       "coverage": {
         "status": "restricted",
@@ -795,7 +820,7 @@
     {
       "id": "6.8",
       "label": "6.8",
-      "title": "",
+      "title": "Summable Brownian-scale modulus for Airy lines",
       "summary": "Airy lines have a Brownian-scale log modulus with failures summable over the line index.",
       "coverage": {
         "status": "restricted",
@@ -811,7 +836,7 @@
     {
       "id": "6.9",
       "label": "6.9",
-      "title": "",
+      "title": "Upper and lower bounds for last passage of a sum",
       "summary": "Last passage of a sum is bounded by the sum of last passages above and by last plus first passage below.",
       "coverage": {
         "status": "supporting",
@@ -827,7 +852,7 @@
     {
       "id": "7.1",
       "label": "7.1",
-      "title": "Jump localization",
+      "title": "Localization and tightness of scaled melon jump times",
       "summary": "Scaled jump times are $-\\sqrt{k/(2x)}+o(\\sqrt{k})$ uniformly on compacts and tight at fixed $k$.",
       "coverage": {
         "status": "supporting",
@@ -847,7 +872,7 @@
     {
       "id": "7.2",
       "label": "7.2",
-      "title": "Path intersection",
+      "title": "Intersection of nearby-start melon paths",
       "summary": "Nearby-start melon paths to ordered endpoints intersect with probability tending to one in an iterated limit.",
       "coverage": {
         "status": "supporting",
@@ -863,15 +888,15 @@
     {
       "id": "8.1",
       "label": "8.1",
-      "title": "",
+      "title": "Definition of the diagonally stationary Airy sheet",
       "summary": "Defines the diagonally stationary sheet with top Airy row and eventual rational LPP differences.",
       "coverage": {
         "status": "supporting",
         "scope": "Definition available as IsAirySheet, including one coupling for the top row and all rational differences.",
         "links": [
           {
-            "label": "Definitions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean"
+            "label": "IsAirySheet",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean#L179"
           }
         ]
       }
@@ -879,15 +904,15 @@
     {
       "id": "8.2",
       "label": "8.2",
-      "title": "Uniqueness of the Airy sheet",
+      "title": "Uniqueness of the Airy sheet law by ergodic averaging",
       "summary": "The LPP differences fix the sheet law by ergodic averaging.",
       "coverage": {
         "status": "certified",
         "scope": "Proved uniqueness for sheets coupled to the prescribed Airy line law, using ergodicity of the top row to determine the additive constant.",
         "links": [
           {
-            "label": "AirySheetLawUniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetLawUniqueness.lean"
+            "label": "Airy sheet law uniqueness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetLawUniqueness.lean#L91"
           }
         ]
       }
@@ -895,19 +920,19 @@
     {
       "id": "8.3",
       "label": "8.3",
-      "title": "Existence of the Airy sheet",
+      "title": "Airy sheet existence and quantitative Brownian LPP coupling",
       "summary": "The sheet exists and couples to rescaled Brownian LPP with a compact exponential error moment tending to one.",
       "coverage": {
         "status": "certified",
-        "scope": "Proved existence and the compact exponential error moment under a common Brownian coupling, with eventual integrability.",
+        "scope": "Proved existence with one common Brownian coupling. For every compact set a $3/2$-exponential error moment is eventually integrable and tends to one.",
         "links": [
           {
-            "label": "Theorems",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean"
+            "label": "Airy sheet and Brownian coupling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean#L33"
           },
           {
-            "label": "AirySheetActualExistenceQuantitativeWired",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetActualExistenceQuantitativeWired.lean"
+            "label": "Error moment",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean#L228"
           }
         ]
       }
@@ -915,7 +940,7 @@
     {
       "id": "8.4",
       "label": "8.4",
-      "title": "Tightness of sheet approximations",
+      "title": "Tightness and coupled limits of preliminary sheets",
       "summary": "Preliminary sheets are tight and coupled subsequences have the same exponential moment convergence.",
       "coverage": {
         "status": "supporting",
@@ -931,7 +956,7 @@
     {
       "id": "8.5",
       "label": "8.5",
-      "title": "Airy difference identity",
+      "title": "Rational Airy LPP differences in coupled sheet limits",
       "summary": "Coupled subsequential limits satisfy the eventual rational Airy LPP difference identity.",
       "coverage": {
         "status": "supporting",
@@ -947,7 +972,7 @@
     {
       "id": "9.1",
       "label": "9.1",
-      "title": "",
+      "title": "Airy sheet symmetries and the quadrangle inequality",
       "summary": "The sheet has reflection and corrected shift symmetries and satisfies the quadrangle inequality.",
       "coverage": {
         "status": "supporting",
@@ -967,19 +992,19 @@
     {
       "id": "9.2",
       "label": "9.2",
-      "title": "Composition of Airy sheets",
+      "title": "Airy sheet composition and monotone extremal optimizers",
       "summary": "Independent sheets compose to the cube-sum scale, with monotone extreme optimizers.",
       "coverage": {
         "status": "certified",
         "scope": "Proved the attained composition law at cube-sum scale and monotonicity of the extremal maximizers.",
         "links": [
           {
-            "label": "Theorems",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean"
+            "label": "Metric composition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean#L51"
           },
           {
-            "label": "AirySheetActualMetricLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetActualMetricLaw.lean"
+            "label": "Monotone extreme maximizers",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetActualMetricLaw.lean#L140"
           }
         ]
       }
@@ -987,19 +1012,19 @@
     {
       "id": "9.3",
       "label": "9.3",
-      "title": "",
+      "title": "Localization of two-melon maximizing locations",
       "summary": "The maximizers of a two-melon sum have uniform stretched-exponential localization around the split.",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting finite Brownian seam localization.",
+        "scope": "Lean bounds the probability that any maximizer of the finite Brownian prefix–suffix sum lies outside the window at the $3/4$ tail exponent. It also gives bounds for the greatest cut in normalized Brownian readouts.",
         "links": [
           {
-            "label": "BrownianSliceLocalization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianSliceLocalization.lean"
+            "label": "Brownian slice localization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianSliceLocalization.lean#L200"
           },
           {
-            "label": "BrownianPublicSeamTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianPublicSeamTail.lean"
+            "label": "Greatest-cut localization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianPublicSeamTail.lean#L192"
           }
         ]
       }
@@ -1007,19 +1032,19 @@
     {
       "id": "9.4",
       "label": "9.4",
-      "title": "",
+      "title": "Square-root shape deficit away from the split",
       "summary": "Loss in the deterministic square-root shape dominates the upper-envelope errors away from the split.",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting deterministic square-root deficit estimate.",
+        "scope": "The normalized square-root shape deficit and logarithmic barriers give strict separation away from the split under the displayed parameter bounds.",
         "links": [
           {
-            "label": "BrownianSliceDeficit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianSliceDeficit.lean"
+            "label": "Shape deficit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianSliceDeficit.lean#L69"
           },
           {
-            "label": "BrownianSliceSeparation",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianSliceSeparation.lean"
+            "label": "Strict separation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianSliceSeparation.lean#L95"
           }
         ]
       }
@@ -1027,7 +1052,7 @@
     {
       "id": "9.5",
       "label": "9.5",
-      "title": "",
+      "title": "Unique maximizer of two parabolic Airy processes",
       "summary": "Two independent parabolic Airy processes have a unique sum maximizer, with location and excess-height tails.",
       "coverage": {
         "status": "restricted",
@@ -1043,15 +1068,15 @@
     {
       "id": "10.1",
       "label": "10.1",
-      "title": "Definition of the directed landscape",
+      "title": "Definition of the continuous directed landscape",
       "summary": "Defines the continuous random landscape with scaled sheet marginals, independent increments and simultaneous attained composition.",
       "coverage": {
         "status": "supporting",
         "scope": "Definition available as IsDirectedLandscapeLaw. The existence and uniqueness theorem is listed in 10.9.",
         "links": [
           {
-            "label": "Definitions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean"
+            "label": "IsDirectedLandscapeLaw",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Definitions.lean#L283"
           }
         ]
       }
@@ -1059,7 +1084,8 @@
     {
       "id": "10.2",
       "label": "10.2",
-      "title": "Uniqueness gives translation, flip, shear and scaling symmetries.",
+      "title": "Symmetries of the dyadic landscape law",
+      "summary": "Uniqueness gives translation, flip, shear and scaling symmetries.",
       "coverage": {
         "status": "restricted",
         "scope": "Restricted. The centered dyadic law is invariant under time and space translations, flip, and shear. This result treats the dyadic restriction.",
@@ -1074,7 +1100,7 @@
     {
       "id": "10.3",
       "label": "10.3",
-      "title": "Dyadic landscape",
+      "title": "Existence and uniqueness of the dyadic landscape",
       "summary": "The dyadic-time landscape exists uniquely in law.",
       "coverage": {
         "status": "supporting",
@@ -1094,7 +1120,7 @@
     {
       "id": "10.4",
       "label": "10.4",
-      "title": "",
+      "title": "Spatial and temporal tails of centered dyadic increments",
       "summary": "Centered dyadic increments have temporal $1/3$-scale and spatial $1/2$-scale tails in shear-aligned coordinates.",
       "coverage": {
         "status": "restricted",
@@ -1114,7 +1140,8 @@
     {
       "id": "10.5",
       "label": "10.5",
-      "title": "Compact moduli have logarithmic corrections and controlled random constants.",
+      "title": "Compact moduli of the landscape",
+      "summary": "Compact moduli have logarithmic corrections and controlled random constants.",
       "coverage": {
         "status": "restricted",
         "scope": "Restricted. The dyadic edge controls give a nearby log-corrected modulus for the continuous extension.",
@@ -1133,7 +1160,8 @@
     {
       "id": "10.6",
       "label": "10.6",
-      "title": "The centered landscape decays uniformly at short durations on bounded sets.",
+      "title": "Short-duration decay of the centered landscape",
+      "summary": "The centered landscape decays uniformly at short durations on bounded sets.",
       "coverage": {
         "status": "supporting",
         "scope": "Proved short-duration decay of the centered field on bounded sets for the constructed extension from the dyadic law and its edge bounds.",
@@ -1148,7 +1176,8 @@
     {
       "id": "10.7",
       "label": "10.7",
-      "title": "A box exhaustion gives a global bound on the centered landscape.",
+      "title": "Global parabolic bound for the landscape",
+      "summary": "A box exhaustion gives a global bound on the centered landscape.",
       "coverage": {
         "status": "supporting",
         "scope": "A global parabolic bound follows from the centered estimates on a box exhaustion. The distant-seam consequence is used in the landscape proof.",
@@ -1167,7 +1196,7 @@
     {
       "id": "10.8",
       "label": "10.8",
-      "title": "All-time metric composition",
+      "title": "Real-time composition and compact bounds on maximizing locations",
       "summary": "Composition extends to all endpoints and splits, with every maximizing location uniformly bounded over compact endpoint sets.",
       "coverage": {
         "status": "supporting",
@@ -1187,15 +1216,15 @@
     {
       "id": "10.9",
       "label": "10.9",
-      "title": "Existence and uniqueness of the landscape",
+      "title": "Existence and uniqueness of the directed landscape",
       "summary": "The directed landscape exists and is unique in law.",
       "coverage": {
         "status": "certified",
         "scope": "Proved as exists_unique_directed_landscape with scaled Airy sheet marginals, independence on disjoint slabs, and simultaneous attained composition.",
         "links": [
           {
-            "label": "Theorems",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean"
+            "label": "exists_unique_directed_landscape",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/DirectedLandscape/Reading/Theorems.lean#L67"
           }
         ]
       }
@@ -1203,27 +1232,27 @@
     {
       "id": "11.1",
       "label": "11.1",
-      "title": "Brownian LPP convergence",
+      "title": "Coupled convergence of Brownian LPP fields",
       "summary": "Brownian LPP fields converge under a coupling with an exponential compact error moment tending to one.",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. Global subsequential convergence, the compact unit-slab comparison and a fixed-slab identification lemma are available. Full space-time convergence to the landscape and a common coupling with the compact $3/4$-exponential error moment remain incomplete.",
+        "scope": "Restricted. Lean gives a global subsequential limit with attained composition and slab independence. The compact unit-slab comparison and the fixed-slab theorem identify the limiting slab laws given convergence of the preliminary sheet laws. Full space-time convergence, a whole-sequence coupling, and the compact $3/4$-exponential error moment remain open in Lean.",
         "links": [
           {
-            "label": "BrownianTemporalGridGlobalLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridGlobalLimit.lean"
+            "label": "Global subsequential limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridGlobalLimit.lean#L173"
           },
           {
-            "label": "BrownianTemporalGridContinuumUniform",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridContinuumUniform.lean"
+            "label": "Continuum comparison",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianTemporalGridContinuumUniform.lean#L443"
           },
           {
-            "label": "BrownianUnitSheetSlabNormalization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianUnitSheetSlabNormalization.lean"
+            "label": "Slab independence and composition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumLimitMetricComposition.lean#L216"
           },
           {
-            "label": "BrownianContinuumFixedSlabLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumFixedSlabLimit.lean"
+            "label": "Compact unit-slab comparison",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianUnitSheetSlabNormalization.lean#L128"
           },
           {
             "label": "Fixed-slab marginal",
@@ -1235,19 +1264,19 @@
     {
       "id": "11.2",
       "label": "11.2",
-      "title": "Grid time-increment bound",
+      "title": "Compact time-grid increment tails for rescaled LPP",
       "summary": "Time-grid increments of rescaled LPP have $1/6$-scale, $3/4$-exponential tails on compacts.",
       "coverage": {
         "status": "supporting",
-        "scope": "Finite-grid estimates available. The formal route uses the eventual domain and strict event described in the guide.",
+        "scope": "Proved the two-time grid bound for fixed spatial endpoints, with duration bounded away from zero and mesh fine enough for the compact. The tail event is strict, including when both time displacements vanish.",
         "links": [
           {
-            "label": "BrownianPublicTimeTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianPublicTimeTail.lean"
+            "label": "Terminal-time increment tail",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianPublicTimeTail.lean#L62"
           },
           {
-            "label": "BrownianPublicTwoTimeTail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianPublicTwoTimeTail.lean"
+            "label": "Two-time grid increment tail",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianPublicTwoTimeTail.lean#L418"
           }
         ]
       }
@@ -1255,7 +1284,8 @@
     {
       "id": "12.1",
       "label": "12.1",
-      "title": "Each fixed pair has an almost-sure unique directed geodesic.",
+      "title": "Almost-sure uniqueness of directed geodesics",
+      "summary": "Each fixed pair has an almost-sure unique directed geodesic.",
       "coverage": {
         "status": "not_in_release",
         "scope": "Not in this snapshot.",
@@ -1265,7 +1295,7 @@
     {
       "id": "12.2",
       "label": "12.2",
-      "title": "",
+      "title": "Cubic-exponential tails for midpoint deviations",
       "summary": "Midpoint optimizer deviations over an endpoint box have cubic-exponential tails.",
       "coverage": {
         "status": "not_in_release",
@@ -1276,7 +1306,7 @@
     {
       "id": "12.3",
       "label": "12.3",
-      "title": "",
+      "title": "Logarithmic two-thirds modulus of the unit geodesic",
       "summary": "The unit geodesic has a log-corrected $2/3$ modulus with a cubic-exponential random constant.",
       "coverage": {
         "status": "not_in_release",
@@ -1287,7 +1317,7 @@
     {
       "id": "13.1",
       "label": "13.1",
-      "title": "",
+      "title": "Graph convergence of geodesics under landscape convergence",
       "summary": "Local uniform landscape convergence implies graph convergence for geodesics with converging endpoints and a unique limiting geodesic.",
       "coverage": {
         "status": "not_in_release",
@@ -1298,7 +1328,7 @@
     {
       "id": "13.2",
       "label": "13.2",
-      "title": "",
+      "title": "Extremal geodesics in a proper landscape",
       "summary": "Every endpoint pair in a proper landscape has leftmost and rightmost geodesics.",
       "coverage": {
         "status": "not_in_release",
@@ -1309,7 +1339,7 @@
     {
       "id": "13.3",
       "label": "13.3",
-      "title": "",
+      "title": "Local upper bounds near the time diagonal",
       "summary": "Approximating landscapes have uniform local upper bounds near the time diagonal.",
       "coverage": {
         "status": "not_in_release",
@@ -1320,7 +1350,7 @@
     {
       "id": "13.4",
       "label": "13.4",
-      "title": "",
+      "title": "Uniform convergence from inverse-smoothed graph convergence",
       "summary": "Graph convergence of inverse-smoothed paths gives uniform convergence of the original rescaled paths.",
       "coverage": {
         "status": "not_in_release",
@@ -1331,7 +1361,7 @@
     {
       "id": "13.5",
       "label": "13.5",
-      "title": "",
+      "title": "Convergence of Brownian LPP paths under a common coupling",
       "summary": "Under a common almost-sure landscape coupling, every choice of Brownian LPP paths converges wherever the limiting geodesic is unique.",
       "coverage": {
         "status": "not_in_release",

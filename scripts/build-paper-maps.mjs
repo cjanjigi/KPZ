@@ -9,7 +9,6 @@ const papers = {
     authors: ['Duncan Dauvergne', 'Janosch Ortmann', 'Bálint Virág'],
     columns: ['label', 'topic', 'scope', 'links'],
     sections: ['Main results', 'Brownian melon and Airy inputs', 'Finite last-passage paths', 'Melon transform', 'Reversal and multipaths', 'Airy last passage', 'Path localization', 'The Airy sheet', 'Sheet composition', 'Landscape law', 'Brownian convergence', 'Landscape geodesics', 'Geodesic convergence'],
-    topics: {'2.1': 'Airy line ensemble convergence', '2.5': 'Brownian edge tails', '3.2': 'Finite metric composition', '4.1': 'Melon invariance', '6.3': 'Airy last-passage asymptotics', '7.1': 'Jump localization', '7.2': 'Path intersection', '8.2': 'Uniqueness of the Airy sheet', '8.3': 'Existence of the Airy sheet', '8.4': 'Tightness of sheet approximations', '8.5': 'Airy difference identity', '9.2': 'Composition of Airy sheets', '10.1': 'Definition of the directed landscape', '10.3': 'Dyadic landscape', '10.8': 'All-time metric composition', '10.9': 'Existence and uniqueness of the landscape', '11.1': 'Brownian LPP convergence', '11.2': 'Grid time-increment bound'},
     dependencies: {
       '1.3': '8.2 8.3', '1.5': '11.1', '1.7': '12.1 12.3', '1.8': '11.1 13.5',
       '3.2': '3.1', '3.3': '3.2', '3.5': '3.4', '3.6': '3.5', '3.7': '3.1 3.5 3.6',
@@ -30,14 +29,6 @@ const papers = {
     authors: ['Tom Alberts', 'Christopher Janjigian', 'Firas Rassoul-Agha', 'Timo Seppäläinen'],
     columns: ['label', 'scope', 'links'],
     sections: ['Introduction', 'Setting and results', 'Green-field estimates', 'Polymer construction', 'Regularity and strict positivity'],
-    topics: {
-      '2.1': 'The regular normalized Green field', '2.2': 'Noise covariance', '2.3': 'Shear and stationarity',
-      '2.5': 'Admissible initial conditions', '2.8': 'Joint solution continuity', '2.9': 'Continuity of the KPZ height',
-      '2.10': 'Whole-field uniqueness', '2.11': 'Feller continuity', '2.12': 'Conservation of asymptotic slopes',
-      '2.13': 'Point-to-point polymer laws', '2.14': 'Measure-to-measure polymer laws',
-      '2.15': 'Polymer-law regularity', '2.16': 'Strict total positivity', '2.17': 'Stochastic monotonicity',
-      '3.12': 'CDRP Chapman–Kolmogorov identity', '5.2': 'Karlin–McGregor and strict total positivity',
-    },
     dependencies: {'2.9': '2.8', '2.10': '2.9 A.5', '2.11': '2.9', '2.16': '5.2', '2.17': '2.16'},
   },
   'kpz-ergodicity': {
@@ -68,11 +59,6 @@ const papers = {
     authors: ['Yu Gu', 'Jeremy Quastel'],
     columns: ['label', 'scope'],
     sections: ['Background', 'Invariance and integration by parts', 'Forcing integration by parts', 'First-meeting estimates'],
-    topics: {
-      '2.1': 'White-noise invariance and pinned Brownian heights', '2.2': 'Integration by parts for KPZ', '2.3': 'Initial-noise integration by parts',
-      '3.1': 'Integration by parts for mollified forcing', '3.2': 'Normalized first-meeting error',
-      '4.1': 'Inverse moments', '4.2': 'Four-path second moment', '4.3': 'Gibbs path identity', '4.4': 'Heat-potential and drift estimates',
-    },
     dependencies: {'2.1': '2.2 2.3', '2.2': '3.1 3.2', '3.2': '4.1 4.2 4.3 4.4'},
   },
   dynkin: {
@@ -119,13 +105,18 @@ const papers = {
     authors: ['Alexander Dunlap', 'Evan Sorensen'],
     columns: ['label', 'topic', 'scope'],
     sections: ['Main results', 'Evolution and shock geometry', 'Flat height fluctuations', 'V-shaped solutions', 'Shock-location fluctuations'],
-    topics: {'1.1': 'Exclusion of V-shaped invariant laws', '1.2': 'Classification of extremal invariant laws', '1.3': 'Stationary height fluctuations', '1.4': 'Flat height fluctuations', '1.6': 'Tightness and occupation measures', '1.7': 'Pullback subsequences', '1.8': 'Stationarity viewed from the shock', '1.9': 'Shock-location fluctuations'},
     dependencies: {'1.1': '4.3', '1.2': '1.1', '1.4': '3.2 3.3 3.5', '1.6': '1.2 2.1 2.11 4.2', '1.7': '2.11 4.1', '1.8': '2.13 2.14 2.15 2.16', '1.9': '1.3 1.4 5.1 5.5', '3.2': '3.1', '3.5': '3.4', '4.3': '2.1 2.11 1.3', '5.4': '5.2 5.3 A.1', '5.5': '5.4'},
   },
 };
 
-const linksIn = text => [...text.matchAll(/\[([^\]]+)\]\((https:\/\/github\.com\/cjanjigi\/KPZ\/(?:blob|tree)\/[^)]+)\)/g)]
-  .map(([, label, url]) => ({ label: label.replaceAll('`', ''), url }));
+function linksIn(text) {
+  return [...text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].flatMap(([, label, destination]) => {
+    const isRelativeLeanFile = /^\.\.\/\.\.\/.+\.lean(?:#L\d+(?:-L\d+)?)?$/.test(destination);
+    const url = isRelativeLeanFile ? new URL(destination, `${repo}/blob/main/docs/coverage/`).href : destination;
+    if (!url.startsWith(`${repo}/blob/main/`) && !url.startsWith(`${repo}/tree/main/`)) return [];
+    return [{ label: label.replaceAll('`', ''), url }];
+  });
+}
 const plain = text => text.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '').replaceAll('<br>', ' ')
   .replaceAll('&#124;', '|').replaceAll(/`|\*\*/g, '').replace(/\s+([.,])/g, '$1').trim();
 
@@ -133,6 +124,7 @@ function statusFor(slug, label, number, scope, links) {
   const open = /^(?:unfinished|draft proof obligation)|remains incomplete/i;
   const absent = /not in this snapshot|out(side| of) (the )?(selected |finished )?(scope|campaign)|deferred/i;
   if (/^Restricted\b|^Partial\b/i.test(scope)) return 'restricted';
+  if (/^Formalized\./i.test(scope) && links.length) return 'certified';
   if (/^Supporting Lean\b/i.test(scope)) return 'supporting';
   if (/^Not assessed\b/i.test(scope)) return 'not_assessed';
   if (slug === 'directed-landscape' && ['1.3', '3.2', '8.2', '8.3', '9.2', '10.9'].includes(number)) return 'certified';
@@ -187,8 +179,8 @@ function staticMap(data, guide, coverage) {
       const { label, title, coverage } = result;
       const parents = edges.filter(edge => edge.to === id).map(edge => resultLink(edge.from));
       const links = coverage.links.map(({ label, url }) => `[${tableText(label)}](${url})`);
-      const resultCell = title ? `${label} · ${title}` : label;
-      const scope = coverage.scope.replace(/^(?:Restricted|Partial|Supporting Lean|Not assessed|Unfinished|Not in this snapshot)\.\s*/, '');
+      const resultCell = `${label} · ${title}`;
+      const scope = coverage.scope.replace(/^(?:Formalized|Restricted|Partial|Supporting Lean|Not assessed|Unfinished|Not in this snapshot)\.\s*/, '');
       const statusCell = [`**${statusLabels[coverage.status]}**`, ...(scope ? [tableText(scope)] : []), ...links].join('<br>');
       lines.push(`| <a name="result-${id}"></a>${tableText(resultCell)} | ${statusCell} | ${parents.join(', ') || '—'} |`);
     }
@@ -212,10 +204,12 @@ for (const [slug, config] of Object.entries(papers)) {
   const results = [];
   const aliases = new Map();
   const seenIds = new Set();
+  const columns = config.columns.slice(1);
   for (const row of source.split('\n').filter(line => /^\| .+ \|$/.test(line) && !/^\| (?:Source|Paper|---)/.test(line))) {
     const cells = row.slice(2, -2).split(' | ');
-    if (cells.length !== config.columns.length) throw new Error(`${slug}: wrong table width in ${row}`);
-    const { label, topic = '', scope, links = '' } = Object.fromEntries(config.columns.map((key, index) => [key, cells[index]]));
+    const [label, title, ...remaining] = cells;
+    if (remaining.length !== columns.length || !title?.trim()) throw new Error(`${slug}: missing title or wrong table width in ${row}`);
+    const { topic = '', scope, links = '' } = Object.fromEntries(columns.map((key, index) => [key, remaining[index]]));
     const number = label.match(/(?:[A-Z]|\d+)\.\d+/)?.[0] || '';
     const group = /^Problem /.test(label) ? '4' : number.split('.')[0] || (slug === 'oconnell-toda' && label.match(/^§(\d+)/)?.[1]) || 'other';
     const id = label.toLowerCase().replaceAll(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '');
@@ -225,7 +219,6 @@ for (const [slug, config] of Object.entries(papers)) {
     if (number && !aliases.has(number)) aliases.set(number, id);
     const leanLinks = linksIn(`${scope} ${links}`);
     const description = plain(topic);
-    const title = config.topics?.[number] || (description !== '—' && description.length <= 78 && !/[$]/.test(description) ? description : '');
     const result = {
       id, label, title,
       ...(description && description !== '—' && description !== title ? { summary: description } : {}),

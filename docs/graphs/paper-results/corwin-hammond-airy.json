@@ -57,7 +57,8 @@
     {
       "id": "theorem-3.1",
       "label": "Theorem 3.1",
-      "title": "Airy edge limit and Brownian Gibbs property",
+      "title": "Airy line ensemble as an edge limit with the Brownian Gibbs property",
+      "summary": "Airy edge limit and Brownian Gibbs property",
       "coverage": {
         "status": "restricted",
         "scope": "Restricted. The Brownian melon laws in the Dauvergne–Ortmann–Virág normalization have a strictly ordered path limit with the Brownian Gibbs property. The bridge-to-motion adapter preserves a supplied weak limit of finite-block profile laws. The literal edge-scaled Dyson-bridge construction remains unassembled.",
@@ -118,7 +119,8 @@
     {
       "id": "theorem-3.8",
       "label": "Theorem 3.8",
-      "title": "General limiting line ensemble construction",
+      "title": "Construction of a limiting line ensemble",
+      "summary": "General limiting line ensemble construction",
       "coverage": {
         "status": "supporting",
         "scope": "The general weak-limit theorem uses tightness for each row on compact windows and convergence of all finite joint row-time observations. Strict order and Gibbs resampling are available above for the Brownian melon sequence.",
@@ -133,7 +135,8 @@
     {
       "id": "proposition-3.12",
       "label": "Proposition 3.12",
-      "title": "Airy finite-dimensional convergence",
+      "title": "Airy finite-dimensional distributions",
+      "summary": "Airy finite-dimensional convergence",
       "coverage": {
         "status": "supporting",
         "scope": "The rescaled Brownian melon grid laws converge jointly for every fixed finite rectangle of row-time observations. The proof uses rank tails and convergence of lower-rectangle probabilities.",

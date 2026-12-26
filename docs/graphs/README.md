@@ -31,7 +31,7 @@ GitHub Pages serves the root of `main`. The viewer is under [`/KPZ/docs/`](https
 
 ## Update the maps
 
-Edit the numbered coverage tables in `docs/coverage/` to update Lean status and references. The script records section groupings, the selected source dependencies, and display titles for selected results. Regenerate the interactive data and static maps after editing a coverage table or adding an arrow.
+Edit the numbered coverage tables in `docs/coverage/` to update result titles, Lean scope and declaration links. The maps display the same titles beside the paper's result numbers. The script records the sections and selected proof dependencies. Regenerate the interactive data and static maps after a coverage or dependency change.
 
 ```sh
 node scripts/build-paper-maps.mjs

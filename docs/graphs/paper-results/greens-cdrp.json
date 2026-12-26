@@ -119,7 +119,7 @@
     {
       "id": "theorem-2.1",
       "label": "Theorem 2.1",
-      "title": "The regular normalized Green field",
+      "title": "CDRP Green field existence and mild uniqueness",
       "coverage": {
         "status": "supporting",
         "scope": "The normalized Green field is constructed with positivity, noise measurability, and dyadic chaos agreement on a common event. Mild uniqueness fixes the initial point and a nonzero inverse temperature and uses the adapted Walsh $L^2$ class.",
@@ -146,10 +146,10 @@
     {
       "id": "proposition-2.2",
       "label": "Proposition 2.2",
-      "title": "Noise covariance",
+      "title": "CDRP Green function noise symmetries",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Covariance of the Green field under shifts, reflection, shear, scaling and inverse-temperature negation, for transformations acting on the noise as specified.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_scaling_covariance",
@@ -177,10 +177,10 @@
     {
       "id": "corollary-2.3",
       "label": "Corollary 2.3",
-      "title": "Shear and stationarity",
+      "title": "CDRP terminal-shift invariance and path stationarity",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Terminal shifts follow from shear covariance and give stationarity of the terminal path under the stated symmetries.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_terminal_shift_of_shear",
@@ -200,10 +200,10 @@
     {
       "id": "remark-2.4",
       "label": "Remark 2.4",
-      "title": "",
+      "title": "Dirac endpoints belong to the admissible measure class",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "A point mass at one endpoint satisfies the endpoint-pair admissibility criterion with the opposite measure in the stated initial-data class.",
         "links": [
           {
             "label": "GreensCDRP.dirac_endpoints_mem_icmm",
@@ -215,10 +215,10 @@
     {
       "id": "theorem-2.5",
       "label": "Theorem 2.5",
-      "title": "Admissible initial conditions",
+      "title": "CDRP evolution of admissible initial measures",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Initial-condition superposition, finiteness and divergence at the Gaussian-integrability threshold, and the corresponding initial limits.",
         "links": [
           {
             "label": "GreensCDRP.superposition_initial_conditions_ae",
@@ -246,7 +246,7 @@
     {
       "id": "remark-2.6",
       "label": "Remark 2.6",
-      "title": "",
+      "title": "Comparison with prior initial-data results",
       "coverage": {
         "status": "not_assessed",
         "scope": "Literature comparison",
@@ -256,7 +256,7 @@
     {
       "id": "remark-2.7",
       "label": "Remark 2.7",
-      "title": "",
+      "title": "Comparison with prior initial-data results",
       "coverage": {
         "status": "not_assessed",
         "scope": "Literature comparison",
@@ -266,10 +266,10 @@
     {
       "id": "theorem-2.8",
       "label": "Theorem 2.8",
-      "title": "Joint solution continuity",
+      "title": "Joint continuity of CDRP superposition maps",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Almost-sure joint continuity of forward and backward superposition in the specified initial-data topologies.",
         "links": [
           {
             "label": "GreensCDRP.superposition_joint_continuous_ae",
@@ -281,10 +281,10 @@
     {
       "id": "corollary-2.9",
       "label": "Corollary 2.9",
-      "title": "Continuity of the KPZ height",
+      "title": "Joint continuity of the KPZ height",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Almost-sure continuity of the Hopf–Cole height in inverse temperature, initial height and ordered times.",
         "links": [
           {
             "label": "GreensCDRP.kpz_height_continuous_ae",
@@ -296,7 +296,7 @@
     {
       "id": "remark-2.10",
       "label": "Remark 2.10",
-      "title": "Whole-field uniqueness",
+      "title": "Whole-field Hopf–Cole uniqueness comparison",
       "coverage": {
         "status": "not_assessed",
         "scope": "Not assessed. Fixed-data mild uniqueness is proved. Correspondence with the whole-field Hopf–Cole uniqueness claim remains open.",
@@ -306,7 +306,7 @@
     {
       "id": "remark-2.11",
       "label": "Remark 2.11",
-      "title": "Feller continuity",
+      "title": "Feller property comparison for the KPZ solution map",
       "coverage": {
         "status": "not_assessed",
         "scope": "Not assessed. Almost-sure continuity of the KPZ solution map is proved. Correspondence with the Feller property in the paper remains open.",
@@ -316,10 +316,10 @@
     {
       "id": "proposition-2.12",
       "label": "Proposition 2.12",
-      "title": "Conservation of asymptotic slopes",
+      "title": "Asymptotic slope preservation for the KPZ height",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "The KPZ height evolution preserves the asymptotic slopes for the stated initial heights.",
         "links": [
           {
             "label": "GreensCDRP.kpz_height_preserves_asymptotic_slopes_ae",
@@ -331,7 +331,7 @@
     {
       "id": "theorem-2.13",
       "label": "Theorem 2.13",
-      "title": "Point-to-point polymer laws",
+      "title": "Existence and uniqueness of CDRP point-to-point polymer laws",
       "coverage": {
         "status": "supporting",
         "scope": "Continuous point-to-point polymer laws have existence and uniqueness on a common full event, with the specified finite-dimensional laws.",
@@ -362,7 +362,7 @@
     {
       "id": "theorem-2.14",
       "label": "Theorem 2.14",
-      "title": "Measure-to-measure polymer laws",
+      "title": "Existence and characterization of CDRP endpoint-measure polymer laws",
       "coverage": {
         "status": "supporting",
         "scope": "The endpoint-measure mixture is constructed and characterized for endpoint pairs in the stated admissible class. The point-to-point laws used in the mixture are constructed in the preceding theorem.",
@@ -393,7 +393,7 @@
     {
       "id": "theorem-2.15",
       "label": "Theorem 2.15",
-      "title": "Polymer-law regularity",
+      "title": "Regularity of CDRP polymer laws",
       "coverage": {
         "status": "supporting",
         "scope": "Weak continuity for Dirac endpoints, interior and boundary expectation tests, and total variation convergence under the corresponding endpoint hypotheses.",
@@ -420,10 +420,10 @@
     {
       "id": "theorem-2.16",
       "label": "Theorem 2.16",
-      "title": "Strict total positivity",
+      "title": "Strict total positivity of the CDRP Green function",
       "coverage": {
         "status": "certified",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Strict positivity of the Green determinant for positive finite rank and strictly ordered endpoint vectors, simultaneously on one full-probability event.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_strict_total_positivity_ae",
@@ -443,10 +443,10 @@
     {
       "id": "proposition-2.17",
       "label": "Proposition 2.17",
-      "title": "Stochastic monotonicity",
+      "title": "Stochastic monotonicity of CDRP polymer measures",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Stochastic comparison of the point-to-point polymer laws for ordered endpoint pairs at the same times and inverse temperature.",
         "links": [
           {
             "label": "GreensCDRP.polymer_stochastic_monotonicity_ae",
@@ -458,10 +458,10 @@
     {
       "id": "lemma-3.1",
       "label": "Lemma 3.1",
-      "title": "",
+      "title": "CDRP chaos covariance under noise symmetries",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_shift_covariance",
@@ -489,10 +489,10 @@
     {
       "id": "lemma-3.2",
       "label": "Lemma 3.2",
-      "title": "",
+      "title": "CDRP chaos moment bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_moment_bound",
@@ -504,7 +504,7 @@
     {
       "id": "remark-3.3",
       "label": "Remark 3.3",
-      "title": "",
+      "title": "Asymptotics of CDRP chaos moments",
       "coverage": {
         "status": "not_assessed",
         "scope": "Cited moment asymptotic",
@@ -514,10 +514,10 @@
     {
       "id": "lemma-3.4",
       "label": "Lemma 3.4",
-      "title": "",
+      "title": "Spatial increment moments of the CDRP chaos",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_spatial_increment_moment_le",
@@ -529,10 +529,10 @@
     {
       "id": "lemma-3.5",
       "label": "Lemma 3.5",
-      "title": "",
+      "title": "Inverse-temperature increment moments of the CDRP chaos",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_inverse_temperature_increment_moment_le",
@@ -544,10 +544,10 @@
     {
       "id": "lemma-3.6",
       "label": "Lemma 3.6",
-      "title": "",
+      "title": "Time increment moments of the CDRP chaos",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_time_increment_moment_le_min_gap_lt_one",
@@ -563,10 +563,10 @@
     {
       "id": "proposition-3.7",
       "label": "Proposition 3.7",
-      "title": "",
+      "title": "Endpoint increment moments of the CDRP chaos",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.chaos_endpoint_increment_moment_le",
@@ -578,7 +578,7 @@
     {
       "id": "proposition-3.8",
       "label": "Proposition 3.8",
-      "title": "",
+      "title": "Hölder moment bounds for the normalized CDRP Green field",
       "coverage": {
         "status": "supporting",
         "scope": "Includes fixed-temperature bounds with explicit moment-envelope factors",
@@ -617,7 +617,7 @@
     {
       "id": "lemma-3.9",
       "label": "Lemma 3.9",
-      "title": "",
+      "title": "Noise-slab measurability and version uniqueness for mild solutions",
       "coverage": {
         "status": "supporting",
         "scope": "Slab measurability and fixed-data indistinguishability for continuous mild solutions",
@@ -632,7 +632,7 @@
     {
       "id": "corollary-3.10",
       "label": "Corollary 3.10",
-      "title": "",
+      "title": "Supremum moment bounds for the normalized CDRP Green field and its reciprocal",
       "coverage": {
         "status": "supporting",
         "scope": "Includes fixed-temperature bounds with an additive constant for the diagonal",
@@ -659,10 +659,10 @@
     {
       "id": "remark-3.11",
       "label": "Remark 3.11",
-      "title": "",
+      "title": "Quartic growth bounds for the normalized CDRP Green field",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_quartic_bounds_ae",
@@ -689,10 +689,10 @@
     {
       "id": "lemma-4.1",
       "label": "Lemma 4.1",
-      "title": "",
+      "title": "Brownian bridge laws and the zero-temperature polymer law",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "PathLaws.brownianBridgeLaw_endpoints_ae",
@@ -720,10 +720,10 @@
     {
       "id": "lemma-4.2",
       "label": "Lemma 4.2",
-      "title": "",
+      "title": "Finite-dimensional density bounds for CDRP point-to-point polymers",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.p2pFiniteDim_rnDeriv_bounds_ae",
@@ -735,10 +735,10 @@
     {
       "id": "lemma-4.3",
       "label": "Lemma 4.3",
-      "title": "",
+      "title": "Hölder seminorm moment bounds for CDRP point-to-point polymers",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_le_ae",
@@ -754,7 +754,7 @@
     {
       "id": "remark-4.4",
       "label": "Remark 4.4",
-      "title": "",
+      "title": "Mixing and support heuristics for polymer paths",
       "coverage": {
         "status": "not_assessed",
         "scope": "Heuristic discussion of mixing and support",
@@ -764,10 +764,10 @@
     {
       "id": "proposition-5.1",
       "label": "Proposition 5.1",
-      "title": "",
+      "title": "Weak and total-variation convergence of CDRP polymer laws",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_tendsto_of_tendstoVaguely",
@@ -795,10 +795,10 @@
     {
       "id": "proposition-5.2",
       "label": "Proposition 5.2",
-      "title": "Karlin–McGregor and strict total positivity",
+      "title": "Karlin–McGregor identity and CDRP Green-function positivity",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.karlin_mcgregor_and_strict_total_positivity_ae",
@@ -826,20 +826,20 @@
     {
       "id": "theorem-a.1",
       "label": "Theorem A.1",
-      "title": "",
+      "title": "Stochastic heat equation existence and uniqueness",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Cited Bertini–Cancrini existence and uniqueness theorem",
+        "status": "not_in_release",
+        "scope": "Not in this snapshot as a standalone Bertini–Cancrini theorem.",
         "links": []
       }
     },
     {
       "id": "theorem-a.2",
       "label": "Theorem A.2",
-      "title": "",
+      "title": "Stochastic heat equation superposition for admissible initial measures",
       "coverage": {
         "status": "supporting",
-        "scope": "Cited Chen–Dalang theorem. The direct superposition result for admissible deterministic measures is related.",
+        "scope": "Supporting Lean. The direct mild-solution theorem for admissible deterministic measures supplies the result used here. The cited Chen–Dalang theorem has no separate formalization in this snapshot.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
@@ -851,10 +851,10 @@
     {
       "id": "lemma-a.3",
       "label": "Lemma A.3",
-      "title": "",
+      "title": "Existence of a continuous mild CDRP Green function",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.exists_continuous_mild_greenFunction",
@@ -866,10 +866,10 @@
     {
       "id": "theorem-a.4",
       "label": "Theorem A.4",
-      "title": "",
+      "title": "Continuous mild solutions for random initial data with exponential moment bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_and_ae_continuousOn_Ici_of_exponentially_bounded_initial_moments",
@@ -897,10 +897,10 @@
     {
       "id": "lemma-a.5",
       "label": "Lemma A.5",
-      "title": "",
+      "title": "Mild-solution and continuity properties of CDRP superposition",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
@@ -928,10 +928,10 @@
     {
       "id": "theorem-b.1",
       "label": "Theorem B.1",
-      "title": "",
+      "title": "Isotropic and anisotropic Kolmogorov–Chentsov continuity criteria",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.kolmogorov_chentsov_isotropic",
@@ -951,7 +951,7 @@
     {
       "id": "lemma-c.1",
       "label": "Lemma C.1",
-      "title": "",
+      "title": "Heat-kernel square integral identity",
       "coverage": {
         "status": "supporting",
         "scope": "Heat-kernel identity and integrability for every real intermediate time",
@@ -970,10 +970,10 @@
     {
       "id": "lemma-c.2",
       "label": "Lemma C.2",
-      "title": "",
+      "title": "Brownian bridge square integral",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq",
@@ -985,10 +985,10 @@
     {
       "id": "lemma-c.3",
       "label": "Lemma C.3",
-      "title": "",
+      "title": "Bridge square integral near the initial time",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_initial_time_interval",
@@ -1000,10 +1000,10 @@
     {
       "id": "lemma-c.4",
       "label": "Lemma C.4",
-      "title": "",
+      "title": "Bridge square integral near the terminal time",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_terminal_time_interval",
@@ -1015,10 +1015,10 @@
     {
       "id": "lemma-c.5",
       "label": "Lemma C.5",
-      "title": "",
+      "title": "Cross-space bridge product bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_endpoint_bounds",
@@ -1030,10 +1030,10 @@
     {
       "id": "corollary-c.6",
       "label": "Corollary C.6",
-      "title": "",
+      "title": "Bridge spatial-increment square bound",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_space_increment_sq_le",
@@ -1045,10 +1045,10 @@
     {
       "id": "lemma-c.7",
       "label": "Lemma C.7",
-      "title": "",
+      "title": "Bridge product integral at two endpoint times",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_at_two_end_times",
@@ -1060,10 +1060,10 @@
     {
       "id": "lemma-c.8",
       "label": "Lemma C.8",
-      "title": "",
+      "title": "Cross-time bridge product bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_time_bounds",
@@ -1075,10 +1075,10 @@
     {
       "id": "lemma-c.9",
       "label": "Lemma C.9",
-      "title": "",
+      "title": "Bridge time-increment square bound near zero",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_near_zero",
@@ -1090,10 +1090,10 @@
     {
       "id": "proposition-c.10",
       "label": "Proposition C.10",
-      "title": "",
+      "title": "Bridge time-increment square bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_lt_one",
@@ -1109,10 +1109,10 @@
     {
       "id": "lemma-d.1",
       "label": "Lemma D.1",
-      "title": "",
+      "title": "Complete separable metric structure for the initial-measure class",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.icm_union_zero_complete_separable_metric_family",
@@ -1124,10 +1124,10 @@
     {
       "id": "lemma-d.2",
       "label": "Lemma D.2",
-      "title": "",
+      "title": "Complete separable metric structure for continuous initial data",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
         "links": [
           {
             "label": "GreensCDRP.cicm_complete_separable_metric",
