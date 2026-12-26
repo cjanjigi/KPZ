@@ -38,7 +38,7 @@ flowchart LR
 | <a name="result-theorem-3.1"></a>Theorem 3.1 | Certified<br>[Decomposition of H-sufficient laws](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/Decomposition/DecompositionOfHsufficient.lean) | — |
 | <a name="result-theorem-3.2"></a>Theorem 3.2 | Certified<br>[Characterization of the H-sufficient field](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/SufficientField/HsufficientIffEquivalentExtremeZeroOneField.lean) | [Theorem 3.1](#result-theorem-3.1) |
 | <a name="result-lemma-3.1"></a>Lemma 3.1 | Certified<br>[Invariant-field conditional expectations](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/ExtremeDecomposition/Frozen/Core/KernelInvariance/InvariantFieldPreservesConditionalExpectations.lean) | — |
-| <a name="result-theorem-3.3"></a>Theorem 3.3 | Not assessed | — |
+| <a name="result-theorem-3.3"></a>Theorem 3.3 | Restricted<br>[Lean statement](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/Held/ExistsAveragingHsufficientStatistic.lean#L20) | — |
 | <a name="result-theorem-3.4"></a>Theorem 3.4 | Not in this snapshot | [Lemma 3.1](#result-lemma-3.1) |
 | <a name="result-3.5"></a>§3.5 | Not in this snapshot | — |
 

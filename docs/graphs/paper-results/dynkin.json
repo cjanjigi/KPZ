@@ -152,9 +152,14 @@
       "label": "Theorem 3.3",
       "title": "",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Averaging-kernel characterization, with an explicit common measurable full set in the forward direction.",
-        "links": []
+        "status": "restricted",
+        "scope": "Restricted. The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.",
+        "links": [
+          {
+            "label": "Lean statement",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Core/Held/ExistsAveragingHsufficientStatistic.lean#L20"
+          }
+        ]
       }
     },
     {
