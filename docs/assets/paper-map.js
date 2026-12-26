@@ -9,7 +9,7 @@ const ui = Object.fromEntries([
 ].map(id => [id, document.getElementById(id)]));
 
 const statuses = {
-  certified: { symbol: '✓', label: 'Certified', className: 'certified' },
+  certified: { symbol: '✓', label: 'Formalized', className: 'certified' },
   restricted: { symbol: '◐', label: 'Restricted', className: 'restricted' },
   supporting: { symbol: '◇', label: 'Supporting Lean', className: 'supporting' },
   unfinished: { symbol: '⊘', label: 'Unfinished', className: 'unfinished' },
@@ -353,9 +353,9 @@ function showIntroduction() {
   detail.append(element('p', 'intro-kicker', 'Explore the paper'), element('h2', '', 'Results and their dependencies'));
   detail.append(element('p', '', 'Open a group to see its individual results. Select a result to read its summary, trace the results it uses, and inspect its formalization status.'));
   const list = element('ul', 'intro-list');
-  for (const text of ['Expand all reveals every result in the paper map.', 'A green check links to a released certificate. A restricted result explains exactly which part is covered.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
+  for (const text of ['Expand all reveals every result in the paper map.', 'A green check marks a formalized result in the stated scope. For restricted and supporting results, read the scope before using the linked Lean declarations.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
   detail.append(list);
-  const guide = element('p'); addLink(guide, 'Read the precise certified statements in the formalization guide', paper.guide); detail.append(guide);
+  const guide = element('p'); addLink(guide, 'Read the formalization guide for exact statements and limits', paper.guide); detail.append(guide);
   if (paper.notes?.length) {
     const notes = element('details', 'source-notes'); notes.append(element('summary', '', 'Scope of this map'));
     for (const note of paper.notes) notes.append(element('p', '', typeof note === 'string' ? note : note.text || note.note || JSON.stringify(note)));
@@ -509,11 +509,11 @@ function showResult(result) {
   }
   const card = element('div', `coverage-card ${statusFor(result).className}`);
   card.append(statusBadge(result));
-  const scope = result.coverage?.scope || (result.coverage?.status === 'not_in_release' ? 'No certificate for this result is included in the release described by this guide.' : 'A matching certificate has not been assessed for this entry.');
+  const scope = result.coverage?.scope || (result.coverage?.status === 'not_in_release' ? 'This result is outside the formalized scope of the snapshot.' : 'The correspondence with a Lean declaration has not been determined for this entry.');
   card.append(element('p', '', scope));
   if (result.coverage?.links?.length) {
     const links = element('div', 'certificate-links');
-    for (const link of result.coverage.links) addLink(links, link.label || 'Lean certificate', link.url);
+    for (const link of result.coverage.links) addLink(links, link.label || 'Lean declaration', link.url);
     card.append(links);
   }
   detail.append(card);
@@ -523,7 +523,7 @@ function showResult(result) {
     const notes = Array.isArray(result.notes) ? result.notes : [result.note || result.notes];
     for (const note of notes) if (note) detail.append(element('p', 'source-notes', typeof note === 'string' ? note : note.text || note.note || ''));
   }
-  const guide = element('p'); addLink(guide, 'Precise certified statements and proof changes', paper.guide); detail.append(guide);
+  const guide = element('p'); addLink(guide, 'Exact statements, scope, and proof changes', paper.guide); detail.append(guide);
   if (paper.coverage) {
     const link = element('p'); addLink(link, 'Paper coverage table', paper.coverage); detail.append(link);
   }

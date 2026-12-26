@@ -17,7 +17,7 @@ The [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) trace
 | KPZ line ensemble | [Open](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-kpz) | [Dependence map](paper-results/corwin-hammond-kpz.md) | [Coverage](../coverage/corwin-hammond-kpz.md) |
 | Viscous shock fluctuations in KPZ | [Open](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks) | [Dependence map](paper-results/kpz-shocks.md) | [Coverage](../coverage/kpz-shocks.md) |
 
-The interactive maps open on GitHub Pages. GitHub renders the static dependence maps and coverage tables directly. To preview the viewer from a clone, run:
+The interactive maps open on GitHub Pages. The static maps show the same coverage descriptions and Lean links beside each result, and GitHub renders them directly. To preview the viewer from a clone, run the following command.
 
 ```sh
 node scripts/serve-docs.mjs

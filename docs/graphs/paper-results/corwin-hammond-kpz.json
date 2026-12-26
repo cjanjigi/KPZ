@@ -75,7 +75,7 @@
       "title": "Top-curve convergence to the narrow-wedge solution",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. There is fixed-endpoint common-noise $L^2$ convergence of scaled kernels and convergence of the one-point narrow-wedge Laplace tests. The proposition concerns weak convergence of the spatial path law on compact intervals.",
+        "scope": "Supporting Lean. Fixed-endpoint common-noise $L^2$ convergence and convergence of one-point narrow-wedge Laplace tests are proved. Weak convergence of the spatial top-curve law on compact intervals remains open.",
         "links": [
           {
             "label": "KPZHorizon.exists_ocy_scaling_coupling_impl",

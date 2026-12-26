@@ -192,7 +192,7 @@
       "title": "High- and zero-temperature limits",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The high-temperature half has sealed declarations. The zero-temperature half was deferred.",
+        "scope": "Restricted. The high-temperature limit and the associated rescaled-law limit are formalized for finite ordered drifts. The zero-temperature stationary-horizon limit was deferred.",
         "links": [
           {
             "label": "KPZHorizon.horizon_high_temperature_limit",

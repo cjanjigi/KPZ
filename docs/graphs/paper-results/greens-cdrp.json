@@ -122,7 +122,7 @@
       "title": "The regular normalized Green field",
       "coverage": {
         "status": "supporting",
-        "scope": "Paper-facing statements available",
+        "scope": "The normalized Green field is constructed with positivity, noise measurability, and dyadic chaos agreement on a common event. Mild uniqueness fixes the initial point and a nonzero inverse temperature and uses the adapted Walsh $L^2$ class.",
         "links": [
           {
             "label": "GreensCDRP.GreensFunction.Reading.exists_regular_green_ratio",
@@ -299,7 +299,7 @@
       "title": "Whole-field uniqueness",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Whole-field uniqueness correspondence not assessed",
+        "scope": "Not assessed. Fixed-data mild uniqueness is proved. Correspondence with the whole-field Hopf–Cole uniqueness claim remains open.",
         "links": []
       }
     },
@@ -309,7 +309,7 @@
       "title": "Feller continuity",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Feller correspondence not assessed",
+        "scope": "Not assessed. Almost-sure continuity of the KPZ solution map is proved. Correspondence with the Feller property in the paper remains open.",
         "links": []
       }
     },
@@ -334,7 +334,7 @@
       "title": "Point-to-point polymer laws",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Continuous point-to-point polymer laws have existence and uniqueness on a common full event, with the specified finite-dimensional laws.",
         "links": [
           {
             "label": "GreensCDRP.existsUnique_p2pPolymer_ae",
@@ -365,7 +365,7 @@
       "title": "Measure-to-measure polymer laws",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "The endpoint-measure mixture is constructed and characterized for endpoint pairs in the stated admissible class. The point-to-point laws used in the mixture are constructed in the preceding theorem.",
         "links": [
           {
             "label": "GreensCDRP.existsUnique_m2mPolymer_with_finiteDimLaw_ae",
@@ -396,7 +396,7 @@
       "title": "Polymer-law regularity",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Weak continuity for Dirac endpoints, interior and boundary expectation tests, and total variation convergence under the corresponding endpoint hypotheses.",
         "links": [
           {
             "label": "GreensCDRP.continuous_m2mPolymer_dirac_ae",
@@ -677,7 +677,7 @@
       "title": "CDRP Chapman–Kolmogorov identity",
       "coverage": {
         "status": "certified",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "CDRP Chapman–Kolmogorov identity and integrability of the kernel product on one common full-probability event.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_chapman_kolmogorov",

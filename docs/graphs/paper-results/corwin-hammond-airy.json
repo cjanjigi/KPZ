@@ -59,8 +59,8 @@
       "label": "Theorem 3.1",
       "title": "Airy edge limit and Brownian Gibbs property",
       "coverage": {
-        "status": "supporting",
-        "scope": "The Brownian melon laws in the Dauvergne–Ortmann–Virág normalization have a strictly ordered path limit with the Brownian Gibbs property. The bridge-to-motion transfer uses edge convergence of the Dyson bridge laws as an input.",
+        "status": "restricted",
+        "scope": "Restricted. The Brownian melon laws in the Dauvergne–Ortmann–Virág normalization have a strictly ordered path limit with the Brownian Gibbs property. The bridge-to-motion adapter preserves a supplied weak limit of finite-block profile laws. The literal edge-scaled Dyson-bridge construction remains unassembled.",
         "links": [
           {
             "label": "PathLaws.DL.rescaledMelon_actual_ordered_padded_path_limit",
@@ -72,7 +72,7 @@
           },
           {
             "label": "Bridge-to-motion scaling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean#L167"
           }
         ]
       }
@@ -82,8 +82,8 @@
       "label": "Proposition 3.6",
       "title": "Weak convergence and nonintersection of the limiting ensemble",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the zero-padded, rescaled Brownian melon laws, weak convergence and simultaneous strict ordering hold on the full countable path space. The limit has the limiting joint rectangular observations.",
+        "status": "restricted",
+        "scope": "Restricted. For the zero-padded, rescaled Brownian melon laws, weak convergence and simultaneous strict ordering hold on the full countable path space. This establishes the limit in the Brownian melon normalization.",
         "links": [
           {
             "label": "PathLaws.DL.rescaledMelon_actual_padded_path_tightness",
@@ -101,8 +101,8 @@
       "label": "Proposition 3.7",
       "title": "Brownian Gibbs property of the limiting ensemble",
       "coverage": {
-        "status": "supporting",
-        "scope": "A strictly ordered weak limit of the specified Brownian melon laws has the full exterior Gibbs kernel on every fixed interval and finite consecutive block. The weak-convergence and strict-order inputs follow from the path-limit theorem.",
+        "status": "restricted",
+        "scope": "Restricted. The exterior Gibbs law is proved on each fixed interval for finite consecutive blocks of the Brownian melon limit. Weak convergence and strict order for those laws are supplied by the path-limit theorem.",
         "links": [
           {
             "label": "PathLaws.DL.melon_limit_topBlock_gibbs",

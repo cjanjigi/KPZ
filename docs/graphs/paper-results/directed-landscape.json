@@ -1207,7 +1207,7 @@
       "summary": "Brownian LPP fields converge under a coupling with an exponential compact error moment tending to one.",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. Global subsequential convergence and the compact unit-slab comparison are available. The full field convergence, common coupling, and compact $3/4$-exponential error moment remain incomplete.",
+        "scope": "Restricted. Global subsequential convergence, the compact unit-slab comparison and a fixed-slab identification lemma are available. Full space-time convergence to the landscape and a common coupling with the compact $3/4$-exponential error moment remain incomplete.",
         "links": [
           {
             "label": "BrownianTemporalGridGlobalLimit",
@@ -1224,6 +1224,10 @@
           {
             "label": "BrownianContinuumFixedSlabLimit",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumFixedSlabLimit.lean"
+          },
+          {
+            "label": "Fixed-slab marginal",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianContinuumFixedSlabMarginalAssembly.lean#L104"
           }
         ]
       }

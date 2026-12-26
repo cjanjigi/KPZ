@@ -132,22 +132,24 @@ const plain = text => text.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '').replaceAll('
 function statusFor(slug, label, number, scope, links) {
   const open = /^(?:unfinished|draft proof obligation)|remains incomplete/i;
   const absent = /not in this snapshot|out(side| of) (the )?(selected |finished )?(scope|campaign)|deferred/i;
+  if (/^Restricted\b|^Partial\b/i.test(scope)) return 'restricted';
+  if (/^Supporting Lean\b/i.test(scope)) return 'supporting';
+  if (/^Not assessed\b/i.test(scope)) return 'not_assessed';
   if (slug === 'directed-landscape' && ['1.3', '3.2', '8.2', '8.3', '9.2', '10.9'].includes(number)) return 'certified';
   if (slug === 'greens-cdrp' && ['2.16', '3.12'].includes(number)) return 'certified';
   if (slug === 'dynkin' && ['Theorem 3.1', 'Theorem 3.2', 'Lemma 3.1'].includes(label)) return 'certified';
   if (slug === 'brownian-invariance' && number === '2.1') return 'restricted';
-  if (/^Restricted|^Partial/i.test(scope)) return 'restricted';
   if (slug === 'kpz-shocks' && ['1.1', '1.2', '1.3', '1.4', '1.9', '3.1', '3.2', '3.3', '4.3', '5.2', '5.3', '5.4', '5.5'].includes(number)) return 'unfinished';
   if (slug === 'kpz-shocks' && ['1.6', '1.7', '1.8'].includes(number)) return 'restricted';
   if (open.test(scope)) return 'unfinished';
   if (absent.test(scope) && !links.length) return 'not_in_release';
-  if (links.length && !/^Not assessed/i.test(scope)) return 'supporting';
+  if (links.length) return 'supporting';
   return 'not_assessed';
 }
 
 
 const statusLabels = {
-  certified: 'Certified',
+  certified: 'Formalized',
   restricted: 'Restricted',
   supporting: 'Supporting Lean',
   unfinished: 'Unfinished',
@@ -169,7 +171,7 @@ function staticMap(data, guide, coverage) {
   const resultLink = id => `[${resultIndex.get(id).label}](#result-${id})`;
   const lines = [
     `# Dependence map for ${title}`, '',
-    `[Formalization guide](../../${guide}) · [Coverage table](../../${coverage}) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=${slug})`, '',
+    `[Formalization guide](../../${guide}) · [Coverage table](../../${coverage}) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=${slug})`, '',
     'An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.', '',
     '```mermaid', 'flowchart LR',
     ...clusters.map((group, index) => `    S${index}["${diagramText(group.title)}"]`),
@@ -186,7 +188,8 @@ function staticMap(data, guide, coverage) {
       const parents = edges.filter(edge => edge.to === id).map(edge => resultLink(edge.from));
       const links = coverage.links.map(({ label, url }) => `[${tableText(label)}](${url})`);
       const resultCell = title ? `${label} · ${title}` : label;
-      const statusCell = [statusLabels[coverage.status], ...links].join('<br>');
+      const scope = coverage.scope.replace(/^(?:Restricted|Partial|Supporting Lean|Not assessed|Unfinished|Not in this snapshot)\.\s*/, '');
+      const statusCell = [`**${statusLabels[coverage.status]}**`, ...(scope ? [tableText(scope)] : []), ...links].join('<br>');
       lines.push(`| <a name="result-${id}"></a>${tableText(resultCell)} | ${statusCell} | ${parents.join(', ') || '—'} |`);
     }
     lines.push('');

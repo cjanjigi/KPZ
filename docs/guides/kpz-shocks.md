@@ -4,7 +4,7 @@ Alexander Dunlap and Evan Sorensen. [arXiv:2406.06502v3](https://arxiv.org/abs/2
 
 [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks) · [Static dependence map](../graphs/paper-results/kpz-shocks.md) · [Paper coverage](../coverage/kpz-shocks.md) · [Notation](../notation.md)
 
-The Lean development covers the stationary two-slope law, its pullback basin, and the tilted law seen from the shock. The evolution results use space-time white noise and its normalized Green field. Where a theorem takes a physical KPZ evolution as input, it requires almost-sure identification with the physical evolution for that field. [Shock declarations](https://github.com/cjanjigi/KPZ/tree/main/PathLaws/Frozen/KS) · [Proof modules](https://github.com/cjanjigi/KPZ/tree/main/PathLaws/Provider/KS)
+The Lean development covers the stationary two-slope law, its pullback basin, and the tilted law seen from the shock. The evolution results use space-time white noise and its normalized Green field. Lean proves almost-sure existence and uniqueness of the physical evolution for that field. Statements about a supplied solution use its almost-sure agreement with this evolution. [Physical evolution](../../PathLaws/Frozen/KS/PhysicalEvolution/PhysicalEvolutionExistsUniqueAe.lean#L32) · [Shock declarations](https://github.com/cjanjigi/KPZ/tree/main/PathLaws/Frozen/KS)
 
 | Paper result | Lean coverage |
 | --- | --- |
