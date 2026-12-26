@@ -78,21 +78,6 @@
       ]
     },
     {
-      "id": "section-4",
-      "title": "Open problems",
-      "members": [
-        "problem-1",
-        "problem-2",
-        "problem-3",
-        "problem-4",
-        "problem-5",
-        "problem-6",
-        "problem-7",
-        "problem-8",
-        "problem-9"
-      ]
-    },
-    {
       "id": "section-5",
       "title": "Busemann construction",
       "members": [
@@ -1069,106 +1054,6 @@
       }
     },
     {
-      "id": "problem-1",
-      "label": "Problem 1",
-      "title": "Ergodic stationary laws with V-shaped slopes",
-      "coverage": {
-        "status": "unfinished",
-        "scope": "Dunlap and Sorensen rule out these laws in Theorem 1.1. Their exclusion theorem remains open in Lean. See the.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-2",
-      "label": "Problem 2",
-      "title": "Density of exceptional slopes and the law across slopes",
-      "summary": "Exceptional slopes and the horizon process",
-      "coverage": {
-        "status": "certified",
-        "scope": "The horizon formalization resolves both questions for the canonical Busemann process. Its exceptional slopes form a countably infinite dense set almost surely. The time-zero plus-profile process has the horizon law at unit inverse temperature, which gives the law at the specified spatial edge by evaluation.",
-        "links": [
-          {
-            "label": "KPZHorizon.Horizon.Reading.she_busemann_dense_jumps",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
-          },
-          {
-            "label": "KPZHorizon.Horizon.Reading.she_busemann_horizon_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75"
-          }
-        ]
-      }
-    },
-    {
-      "id": "problem-3",
-      "label": "Problem 3",
-      "title": "Eternal solutions at an exceptional slope",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-4",
-      "label": "Problem 4",
-      "title": "Basins of attraction at exceptional slopes",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-5",
-      "label": "Problem 5",
-      "title": "Pullback limit points at an exceptional slope",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-6",
-      "label": "Problem 6",
-      "title": "Ratio limits for V-shaped initial data",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-7",
-      "label": "Problem 7",
-      "title": "Ratio limits for V-shaped data at exceptional slopes",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-8",
-      "label": "Problem 8",
-      "title": "Pullback limit points outside the single-slope classes",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
-      "id": "problem-9",
-      "label": "Problem 9",
-      "title": "Path large deviations for backward polymers",
-      "coverage": {
-        "status": "not_in_release",
-        "scope": "Open problem in the paper.",
-        "links": []
-      }
-    },
-    {
       "id": "proposition-5.1",
       "label": "Proposition 5.1",
       "title": "Construction of the extended probability law",
@@ -1878,10 +1763,10 @@
     {
       "id": "remark-9.9",
       "label": "Remark 9.9",
-      "title": "Weak path upper bound and conjectural path large deviations",
+      "title": "Weak path large-deviation upper bound",
       "coverage": {
         "status": "supporting",
-        "scope": "The finite-dimensional upper bounds are proved. The compact-set path upper bound additionally uses compactness of the projected path sets and identification of the supremum of the mesh costs with the path energy. The full path large deviation principle remains open.",
+        "scope": "The finite-dimensional upper bounds are proved. The compact-set path upper bound uses compactness of the projected path sets and identification of the supremum of the mesh costs with the path energy.",
         "links": [
           {
             "label": "Finite-dimensional large deviations",

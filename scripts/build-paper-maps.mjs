@@ -35,7 +35,7 @@ const papers = {
     title: 'Ergodicity and synchronization of the Kardar–Parisi–Zhang equation',
     authors: ['Christopher Janjigian', 'Firas Rassoul-Agha', 'Timo Seppäläinen'],
     columns: ['label', 'topic', 'scope', 'links'],
-    sections: ['Introduction', 'Solutions of SHE and KPZ', 'Main results', 'Open problems', 'Busemann construction', 'Shape theorems', 'Busemann limits', 'Ergodicity and symmetries', 'Semi-infinite polymers', 'Exceptional slopes', 'Ergodic solutions', 'Synchronization'],
+    sections: ['Introduction', 'Solutions of SHE and KPZ', 'Main results', null, 'Busemann construction', 'Shape theorems', 'Busemann limits', 'Ergodicity and symmetries', 'Semi-infinite polymers', 'Exceptional slopes', 'Ergodic solutions', 'Synchronization'],
     version: '12 May 2026 resubmission',
     dependencies: {'3.5': '3.1 3.2 3.4', '3.10': '3.8', '3.17': '3.16 3.5', '3.24': '3.23 3.5'},
   },
@@ -205,7 +205,7 @@ for (const [slug, config] of Object.entries(papers)) {
     if (remaining.length !== columns.length || !title?.trim()) throw new Error(`${slug}: missing title or wrong table width in ${row}`);
     const { topic = '', scope, links = '' } = Object.fromEntries(columns.map((key, index) => [key, remaining[index]]));
     const number = label.match(/(?:[A-Z]|\d+)\.\d+/)?.[0] || '';
-    const group = /^Problem /.test(label) ? '4' : number.split('.')[0] || (slug === 'oconnell-toda' && label.match(/^§(\d+)/)?.[1]) || 'other';
+    const group = number.split('.')[0] || (slug === 'oconnell-toda' && label.match(/^§(\d+)/)?.[1]) || 'other';
     const id = label.toLowerCase().replaceAll(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '');
     if (!id || seenIds.has(id)) throw new Error(`${slug}: duplicate label ${label}`);
     seenIds.add(id);

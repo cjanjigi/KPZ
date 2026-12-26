@@ -9,18 +9,17 @@ flowchart LR
     S0["Introduction"]
     S1["Solutions of SHE and KPZ"]
     S2["Main results"]
-    S3["Open problems"]
-    S4["Busemann construction"]
-    S5["Shape theorems"]
-    S6["Busemann limits"]
-    S7["Ergodicity and symmetries"]
-    S8["Semi-infinite polymers"]
-    S9["Ergodic solutions"]
-    S10["Appendix A"]
-    S11["Appendix B"]
-    S12["Appendix C"]
-    S13["Appendix D"]
-    S14["Appendix E"]
+    S3["Busemann construction"]
+    S4["Shape theorems"]
+    S5["Busemann limits"]
+    S6["Ergodicity and symmetries"]
+    S7["Semi-infinite polymers"]
+    S8["Ergodic solutions"]
+    S9["Appendix A"]
+    S10["Appendix B"]
+    S11["Appendix C"]
+    S12["Appendix D"]
+    S13["Appendix E"]
 ```
 
 ## Introduction
@@ -84,20 +83,6 @@ flowchart LR
 | <a name="result-remark-3.41"></a>Remark 3.41 · Synchronization in Cole–Hopf heights | **Supporting Lean**<br>The exponential and logarithm identify the pinned density and height spaces by a homeomorphism and intertwine their evolutions. The sampled synchronization results transfer under these two identities. For forward convergence in probability, the stationary target law is tight.<br>[Cole–Hopf homeomorphisms](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StateSpaces/ExpLogHomeomorphisms.lean#L38)<br>[Evolution conjugacy](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/HeightEvolutionConjugacy.lean#L43)<br>[Synchronization](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean) | — |
 | <a name="result-remark-3.42"></a>Remark 3.42 · Polymer interpretation of hyperbolicity | **Formalized**<br>Theorem 9.4 proves the concrete KPZ assertion of decay in total variation for the remote past of backward polymer laws, together with tail triviality and mixing under conditioning.<br>[Backward-polymer hyperbolicity](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerHyperbolicity.lean) | — |
 
-## Open problems
-
-| Result | Lean coverage | Uses |
-| --- | --- | --- |
-| <a name="result-problem-1"></a>Problem 1 · Ergodic stationary laws with V-shaped slopes | **Unfinished**<br>Dunlap and Sorensen rule out these laws in Theorem 1.1. Their exclusion theorem remains open in Lean. See the. | — |
-| <a name="result-problem-2"></a>Problem 2 · Density of exceptional slopes and the law across slopes | **Formalized**<br>The horizon formalization resolves both questions for the canonical Busemann process. Its exceptional slopes form a countably infinite dense set almost surely. The time-zero plus-profile process has the horizon law at unit inverse temperature, which gives the law at the specified spatial edge by evaluation.<br>[KPZHorizon.Horizon.Reading.she_busemann_dense_jumps](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109)<br>[KPZHorizon.Horizon.Reading.she_busemann_horizon_law](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75) | — |
-| <a name="result-problem-3"></a>Problem 3 · Eternal solutions at an exceptional slope | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-4"></a>Problem 4 · Basins of attraction at exceptional slopes | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-5"></a>Problem 5 · Pullback limit points at an exceptional slope | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-6"></a>Problem 6 · Ratio limits for V-shaped initial data | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-7"></a>Problem 7 · Ratio limits for V-shaped data at exceptional slopes | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-8"></a>Problem 8 · Pullback limit points outside the single-slope classes | **Not in this snapshot**<br>Open problem in the paper. | — |
-| <a name="result-problem-9"></a>Problem 9 · Path large deviations for backward polymers | **Not in this snapshot**<br>Open problem in the paper. | — |
-
 ## Busemann construction
 
 | Result | Lean coverage | Uses |
@@ -153,7 +138,7 @@ flowchart LR
 | <a name="result-remark-9.6"></a>Remark 9.6 · Finite-dimensional densities and whole-path singularity | **Restricted**<br>The proved finite-dimensional densities give absolute continuity on interior meshes relative to the Brownian bridge, and for point-to-line polymers relative to Brownian motion. Whole-path singularity relative to the corresponding Brownian law has no matching theorem in the repository.<br>[Point-to-point densities](https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/IsP2PPolymer.lean#L33)<br>[Brownian bridge at zero inverse temperature](https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/IsP2PPolymerBrownianBridgeLawZeroInverseTemperature.lean#L35)<br>[Endpoint measures](https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L321) | — |
 | <a name="result-lemma-9.7"></a>Lemma 9.7 · Backward polymer finite-dimensional large deviations | **Formalized**<br>A finite-dimensional large-deviation principle on the stated meshes for the signed backward polymer laws of a canonical family.<br>[KPZErgodicity.backward_polymer_finite_dimensional_ldp](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean)<br>[KPZErgodicity.PolymerDeviationMesh](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationMesh.lean)<br>[KPZErgodicity.polymerDeviationRate](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationRate.lean)<br>[KPZErgodicity.PolymerDeviationScale](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationScale.lean) | — |
 | <a name="result-remark-9.8"></a>Remark 9.8 · Large deviations of the backward-polymer endpoint | **Formalized**<br>The one-time large deviation principle is the mesh with one observation in Lemma 9.7. The proof of the speed theorem explicitly uses the resulting exponential one-time deviation bound.<br>[Finite-mesh large deviations](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean)<br>[One-time tail bound](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Provider/PolymerSpeed/BackwardPolymerSpeed.lean#L239) | — |
-| <a name="result-remark-9.9"></a>Remark 9.9 · Weak path upper bound and conjectural path large deviations | **Supporting Lean**<br>The finite-dimensional upper bounds are proved. The compact-set path upper bound additionally uses compactness of the projected path sets and identification of the supremum of the mesh costs with the path energy. The full path large deviation principle remains open.<br>[Finite-dimensional large deviations](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean#L40) | — |
+| <a name="result-remark-9.9"></a>Remark 9.9 · Weak path large-deviation upper bound | **Supporting Lean**<br>The finite-dimensional upper bounds are proved. The compact-set path upper bound uses compactness of the projected path sets and identification of the supremum of the mesh costs with the path energy.<br>[Finite-dimensional large deviations](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean#L40) | — |
 | <a name="result-lemma-9.10"></a>Lemma 9.10 · Stochastic ordering of backward polymers | **Formalized**<br>Stochastic ordering in slopes, signs and terminal locations for the specified backward polymer laws of a canonical family.<br>[KPZErgodicity.backward_polymer_stochastic_order](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochasticOrder.lean)<br>[KPZErgodicity.is_backward_polymer_coordinate_law](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/IsBackwardPolymerCoordinateLaw.lean)<br>[KPZErgodicity.increasing_borel_backward_path_test](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/IncreasingBorelBackwardPathTest.lean)<br>[KPZErgodicity.backward_polymer_stoch_le](https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochLe.lean) | — |
 
 ## Ergodic solutions
