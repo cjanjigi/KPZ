@@ -101,7 +101,7 @@
       "summary": "Jointly stationary and ergodic pinned KPZ law",
       "coverage": {
         "status": "certified",
-        "scope": "Formalized. Given white noise and its normalized Green field at positive inverse temperature, constructs a common evolution for a nonempty strictly ordered drift tuple. The unique law that is jointly stationary and time-ergodic in the pinned slope class has the Brownian simplex representation and Brownian marginals of variance rate one. Stationarity uses the product of the forcing law and the initial law.",
+        "scope": "Given white noise and its normalized Green field at positive inverse temperature, constructs a common evolution for a nonempty strictly ordered drift tuple. The unique law that is jointly stationary and time-ergodic in the pinned slope class has the Brownian simplex representation and Brownian marginals of variance rate one. Stationarity uses the product of the forcing law and the initial law.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.exists_unique_invariant_height_law",
@@ -117,7 +117,7 @@
       "summary": "Horizon difference law at positive temperature",
       "coverage": {
         "status": "certified",
-        "scope": "Formalized. For two ordered drifts, gives the full-line law as the log of a ratio of Brownian tail integrals divided by inverse temperature. On the nonnegative half-line it gives the representation using a Gamma variable independent of the entire Brownian integral path.",
+        "scope": "For two ordered drifts, gives the full-line law as the log of a ratio of Brownian tail integrals divided by inverse temperature. On the nonnegative half-line it gives the representation using a Gamma variable independent of the entire Brownian integral path.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_difference_full_line_law",
@@ -137,7 +137,7 @@
       "summary": "Dense drift jumps of the KPZ horizon",
       "coverage": {
         "status": "certified",
-        "scope": "Formalized. One measurable full event under the positive-temperature horizon law gives a shared countably infinite dense discontinuity set for all pairs of distinct spatial points.",
+        "scope": "One measurable full event under the positive-temperature horizon law gives a shared countably infinite dense discontinuity set for all pairs of distinct spatial points.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_jumps_every_edge",
@@ -152,7 +152,7 @@
       "title": "Dense exceptional directions of the SHE Busemann cocycle",
       "summary": "SHE Busemann exceptional directions",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "On the completed canonical noise space with its normalized Green field, the exceptional directions of the scaled cocycle are almost surely countable and dense for each original-noise Busemann representative.",
         "links": [
           {
@@ -165,11 +165,11 @@
     {
       "id": "1.5",
       "label": "1.5",
-      "title": "High-temperature limit of the KPZ horizon law",
+      "title": "High- and zero-temperature limits of the KPZ horizon",
       "summary": "High- and zero-temperature limits",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. Both high-temperature limits hold weakly for finite strictly ordered drifts in the compact-open topology, with a single Brownian path shared across coordinates. The zero-temperature stationary-horizon limit is deferred.",
+        "scope": "Both high-temperature limits hold weakly for finite strictly ordered drifts in the compact-open topology, with a single Brownian path shared across coordinates. The zero-temperature stationary-horizon limit is deferred.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_high_temperature_limit",
@@ -188,7 +188,7 @@
       "title": "KPZ fixed-point and directed-landscape Busemann limits",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. The two process limits to the KPZ fixed point and the directed-landscape Busemann field are outside this formalization.",
+        "scope": "The two process limits to the KPZ fixed point and the directed-landscape Busemann field are outside this formalization.",
         "links": []
       }
     },
@@ -198,7 +198,7 @@
       "title": "Simplex formulas for queue maps",
       "summary": "Ordered-simplex and residual formulas",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Gives the ordered-simplex integral formula for the iterated departure on its domain with integrable simplex weights, and the exponential formula for the two-input residual.",
         "links": [
           {
@@ -218,7 +218,7 @@
       "title": "Queue-map preservation of left slopes",
       "summary": "Preservation of left asymptotic slopes",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Strictly ordered left slopes give queue-domain membership. The residual keeps the smaller slope and the departure keeps the larger slope.",
         "links": [
           {
@@ -234,8 +234,8 @@
       "title": "Preservation of increment order under queue maps",
       "summary": "Preservation of spatial increment order",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. The departure strictly dominates the common driver in increment order and preserves weak and strict order between the two inputs. The Lean theorem assumes left asymptotic slopes with the driver slope strictly below both input slopes.",
+        "status": "certified",
+        "scope": "For the paper’s input class of pinned paths with the driver’s left slope strictly below both input slopes, the departure strictly dominates the driver in increment order and preserves both weak and strict order between the inputs.",
         "links": [
           {
             "label": "PathLaws.Queues.d_preserves_increment_order",
@@ -250,8 +250,8 @@
       "title": "State-space membership of the queue transform",
       "summary": "State space of the iterated queue map",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a pinned tuple with ordered left slopes in a prescribed set, the iterated queue map is well defined. Its output keeps the input left slopes and has strictly ordered spatial increments.",
+        "status": "certified",
+        "scope": "For a pinned tuple whose left slopes are ordered and lie in the stated set, the iterated queue map is well defined. The resulting tuple has the same left slopes and strictly ordered spatial increments.",
         "links": [
           {
             "label": "KPZHorizon.script_d_exists_unique",
@@ -269,7 +269,7 @@
       "label": "2.5",
       "title": "Weak continuity of finite-drift laws",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "At positive inverse temperature and strictly ordered limiting drifts, converging sequences of parameters are eventually admissible and the corresponding finite laws converge weakly in the compact-open topology.",
         "links": [
           {
@@ -285,8 +285,8 @@
       "title": "Brownian queue-map scaling",
       "summary": "Queue and finite-law scaling",
       "coverage": {
-        "status": "supporting",
-        "scope": "The space and height transformation with scale $\\gamma$ and common drift shift $\\alpha$ takes the departure iterate and residual from inverse temperature $\\beta$ to $\\beta\\gamma$. It takes the finite law at drifts $\\lambda_i$ to the law at drifts $\\gamma\\lambda_i+\\alpha$.",
+        "status": "certified",
+        "scope": "Under the space and height rescaling by $\\gamma$ and common drift shift $\\alpha$, the departure iterate and residual at inverse temperature $\\beta$ correspond to those at inverse temperature $\\beta\\gamma$. The finite law with drifts $\\lambda_i$ is carried to the finite law with drifts $\\gamma\\lambda_i+\\alpha$.",
         "links": [
           {
             "label": "PathLaws.Queues.is_d_iterate_tTransform",
@@ -313,7 +313,7 @@
       "title": "Intertwining of the queue maps",
       "summary": "Three-input queue intertwining",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Equates the departure of the two sequential queue outputs with the three-input departure iterate when the indicated queue operations are well defined.",
         "links": [
           {
@@ -329,7 +329,7 @@
       "title": "Consistency under deletion of drift coordinates",
       "summary": "Consistency under ordered subvector projection",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Projecting the law for one ordered drift list onto any ordered sublist gives the finite law for that sublist.",
         "links": [
           {
@@ -345,7 +345,7 @@
       "title": "Invariant law of the queue evolution",
       "summary": "Invariance under the common Brownian queue update",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For strictly positive ordered drifts, the stated queue kernel on the chain state space has an invariant measure projecting to the finite horizon law. The common driver is a zero-drift two-sided Brownian motion.",
         "links": [
           {
@@ -365,7 +365,7 @@
       "title": "Measurable law of the KPZ horizon",
       "summary": "Existence and uniqueness of the càdlàg horizon law",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For each positive inverse temperature there is exactly one probability on the càdlàg path space with the given finite queue laws. Each fixed profile is Brownian with its specified drift. On one measurable full event all profiles are pinned and strictly ordered by spatial increments.",
         "links": [
           {
@@ -385,8 +385,8 @@
       "title": "Translation, scaling, drift-stationarity, and reflection symmetries",
       "summary": "Horizon symmetries",
       "coverage": {
-        "status": "supporting",
-        "scope": "Gives spatial reanchoring, scaling, drift-increment stationarity and reflection invariance. Reflection reverses the spatial coordinate and uses the left limit at the reversed drift.",
+        "status": "certified",
+        "scope": "Spatial reanchoring, scaling, stationarity of drift increments and reflection all preserve the stated laws. The corrected reflection formula uses the left limit at the reversed drift (KH-E23).",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_translation_invariance",
@@ -413,7 +413,7 @@
       "title": "Vanishing probability of large scaled increments",
       "summary": "Increment tail bound for monotone continuous processes",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For a process with almost surely continuous monotone paths, stationary increments and an integrable unit increment, the probability of an increment above a positive threshold over an interval of length $1/n$, multiplied by $n$, tends to zero.",
         "links": [
           {
@@ -429,8 +429,8 @@
       "title": "Positive-temperature discontinuity in the drift parameter",
       "summary": "Positive-temperature drift discontinuity",
       "coverage": {
-        "status": "supporting",
-        "scope": "In the corrected statement, at every fixed nonzero spatial coordinate the probability of continuity as a function of drift is strictly less than one. At the origin all profiles are pinned to zero.",
+        "status": "certified",
+        "scope": "In the corrected statement (KH-E24), the probability of continuity in drift is strictly less than one at every fixed nonzero spatial coordinate. At the origin all profiles are pinned to zero.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_drift_continuity_probability_lt_one",
@@ -445,8 +445,8 @@
       "title": "Symmetries and second-moment bound for the SHE Green field",
       "summary": "SHE Green-field symmetries and second moment",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. The continuous Green field satisfies the three distributional symmetries in parts (i)–(iii). The second-moment bound in part (iv) uses a constant depending on inverse temperature and a finite upper bound on the time increment.",
+        "status": "certified",
+        "scope": "The continuous Green field satisfies the three distributional symmetries. The corrected second-moment bound uses a constant depending on inverse temperature and a finite upper bound on the elapsed time, in place of the printed constant uniform in elapsed time (KH-E30).",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_green_shift_invariant",
@@ -473,7 +473,7 @@
       "title": "Construction of the SHE Busemann process",
       "summary": "SHE Busemann process",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Given canonical white noise and its normalized Green field, constructs a signed family at positive inverse temperature. The statement includes joint scaling with the Green field, reconstruction, past measurability and future independence at deterministic cuts, fixed-direction point limits and a common event for point and static ratio limits at all nonexceptional directions.",
         "links": [
           {
@@ -488,8 +488,8 @@
       "label": "3.3",
       "title": "Uniqueness of the invariant SHE density law",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a jointly measurable positive tuple pinned to one at zero in the prescribed static slope classes, assumes joint invariance and independence of the entire tuple from common future noise. The slopes may repeat. It gives a measurable continuous realization with the joint exponentiated Busemann law on the canonical reference space.",
+        "status": "certified",
+        "scope": "In the corrected density formulation (KH-E1 and KH-E34), the jointly measurable positive tuple is pinned to one at zero, belongs to the prescribed static slope classes and is independent as a whole of the common future noise. Slopes may repeat. Invariance identifies its law with the exponentiated Busemann law on the canonical reference space and gives a measurable continuous realization.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_invariant_law_unique",
@@ -504,7 +504,7 @@
       "title": "Poisson transition-kernel bound",
       "summary": "Poisson product bound and simplex integral",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "One constant gives the exponential-in-order bound on products of squared Poisson transitions by the simplex majorant, including repeated levels. The majorant has the stated explicit integral.",
         "links": [
           {
@@ -524,7 +524,7 @@
       "title": "The semi-discrete mild equation",
       "summary": "Restarted semi-discrete mild equation",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Gives a mild equation for the normalized kernel on a finite forward window after any restart in that window, using the Itô integral on the predictable elementary domain.",
         "links": [
           {
@@ -540,8 +540,8 @@
       "title": "The semi-discrete chaos expansion",
       "summary": "Semi-discrete chaos expansion",
       "coverage": {
-        "status": "supporting",
-        "scope": "Gives the normalized kernel’s $L^2$ chaos expansion, orthogonality and second-moment identity, with a factorial remainder bound. The displayed uniform chaos-term variance bound is for positive order, level gap and duration.",
+        "status": "certified",
+        "scope": "The normalized kernel has an $L^2$ chaos expansion and second-moment identity, with orthogonality and a factorial remainder bound. The variance estimate applies at positive order, level gap and duration. Separate formulas cover the boundary cases (KH-E39 and KH-E41).",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.exists_polymer_chaos_expansion",
@@ -560,7 +560,7 @@
       "title": "Coupling strip noise with white noise",
       "summary": "Coupling Brownian rows to white noise",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Constructs independent two-sided Brownian rows from strip evaluations of the given white noise. A strip isometry carries the kernels into the white-noise chaos expansion of the normalized polymer.",
         "links": [
           {
@@ -576,7 +576,7 @@
       "title": "Poisson-to-heat kernel convergence",
       "summary": "Poisson-to-heat kernel limits",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proves the pointwise scaled Poisson-to-heat limit for strictly ordered endpoint times, and convergence of the exponentially weighted integrals of positive integer powers.",
         "links": [
           {
@@ -596,7 +596,7 @@
       "title": "Convergence from the semi-discrete model to the SHE",
       "summary": "Intermediate-disorder polymer-to-SHE convergence",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Under the scaling $N^{1/4}\\beta_N \\to \\beta>0$, constructs the coupling on the given white-noise space. For each fixed pair of strictly time-ordered endpoints it gives $L^2$ convergence of the rescaled kernel and each chaos order, and convergence in distribution of the kernel.",
         "links": [
           {
@@ -611,7 +611,7 @@
       "label": "3.10",
       "title": "Convergence of boundary integrals",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Positive jointly measurable boundary profiles with exponential mean growth give $L^1$ convergence at each fixed positive time and position under the stated independence from each kernel. For a finite family of profiles and positions at the fixed time, the convergence is joint.",
         "links": [
           {
@@ -627,7 +627,7 @@
       "title": "Discretized simplex-integral limit",
       "summary": "Floored simplex integral limit",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For positive chaos order and positive duration, gives integrability and convergence of the floored simplex integrals to the continuous simplex integral.",
         "links": [
           {
@@ -643,8 +643,8 @@
       "title": "Invariance of the semi-discrete horizon law",
       "summary": "Semi-discrete horizon invariance",
       "coverage": {
-        "status": "supporting",
-        "scope": "Independent Brownian rows drive the semi-discrete polymer simultaneously for all profiles in a finite positive ordered drift tuple. At each nonnegative level, dividing each evolved exponential profile by its own value at zero preserves the joint law.",
+        "status": "certified",
+        "scope": "Mutually independent Brownian rows, independent of the initial horizon, drive every profile in a finite positive ordered drift tuple. At each nonnegative level, dividing each evolved exponential profile by its value at zero preserves their joint law.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.semi_discrete_horizon_invariant",
@@ -660,7 +660,7 @@
       "summary": "SHE joint invariance of exponential horizon profiles",
       "coverage": {
         "status": "certified",
-        "scope": "Formalized. One independent normalized SHE Green field evolves the entire finite ordered drift tuple. At each fixed positive time, dividing each evolved profile by its own value at zero preserves the joint law of the exponential profiles. The continuous output is measurable on a full-measure subtype.",
+        "scope": "A single independent normalized SHE Green field evolves the entire finite ordered drift tuple. At each fixed positive time, dividing each evolved profile by its value at zero preserves the joint law of the exponential profiles. The resulting continuous profile family is measurable on a full-measure set.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_horizon_invariant",
@@ -676,7 +676,7 @@
       "summary": "SHE Busemann and KPZ horizon process law",
       "coverage": {
         "status": "certified",
-        "scope": "Formalized. For each original-noise Busemann representative on the completed canonical noise space, constructs a measurable càdlàg version of the scaled cocycle’s time-zero plus profiles at directions $\\beta\\lambda$. On one full event the version equals the entire spatial profile family. Its law for the coordinate sigma-algebra is that of $\\beta$ times the horizon.",
+        "scope": "For each original-noise Busemann representative on the completed canonical noise space, constructs a measurable càdlàg version of the scaled cocycle’s time-zero plus profiles at directions $\\beta\\lambda$. On one full event the version equals the entire spatial profile family. Its law for the coordinate sigma-algebra is that of $\\beta$ times the horizon.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_busemann_horizon_law",
@@ -691,8 +691,8 @@
       "title": "Brownian Burke pair law",
       "summary": "Brownian Burke product law and cut independence",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted for the printed cut clause. The residual and departure jointly have the Brownian input product law. At every deterministic cut, the past output increments measured from the cut are independent of the entire future workload.",
+        "status": "certified",
+        "scope": "The residual and departure jointly have the Brownian input product law. The corrected cut statement uses the proper input order and past output increments based at the cut. Those increments are independent of the entire future workload at each deterministic cut (KH-E56 and KH-E57).",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.burke_product_law",
@@ -711,7 +711,7 @@
       "title": "Dufresne identity and Gamma law",
       "summary": "Gamma law of the reciprocal exponential functional",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "The reciprocal Brownian tail integral has the stated Gamma distribution for positive inverse temperature and positive drift gap.",
         "links": [
           {
@@ -727,7 +727,7 @@
       "title": "Extended queue-map intertwining",
       "summary": "Extended queue intertwining",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "The iterated departure can be expressed through the sequential departures up to a split index and the remaining tail iterate.",
         "links": [
           {
@@ -743,7 +743,7 @@
       "title": "Multiline queue update",
       "summary": "Well-defined multiline update",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "A driver with the prescribed lower left slope gives a unique multiline update on the state space of pinned tuples with greater ordered left slopes. The residual drivers keep the driving slope and the output tuple stays in the state space.",
         "links": [
           {
@@ -759,7 +759,7 @@
       "title": "Invariant distribution of the multiline process",
       "summary": "Multiline Brownian product-law invariance",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For a positive strictly ordered drift tuple and an independent Brownian driver with strictly smaller drift, the multiline update preserves the Brownian input product law.",
         "links": [
           {
@@ -776,7 +776,7 @@
       "summary": "Zero-temperature stationary horizon",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. This appendix’s stationary-horizon law is outside the horizon formalization.",
+        "scope": "This appendix’s stationary-horizon law is outside the horizon formalization.",
         "links": []
       }
     },
@@ -787,7 +787,7 @@
       "summary": "Stationary-horizon scaling",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. The stationary-horizon scaling law is outside the horizon formalization.",
+        "scope": "The stationary-horizon scaling law is outside the horizon formalization.",
         "links": []
       }
     },
@@ -798,7 +798,7 @@
       "summary": "Zero-temperature queue representation",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. The iterated max-plus queue representation is outside the horizon formalization.",
+        "scope": "The iterated max-plus queue representation is outside the horizon formalization.",
         "links": []
       }
     },
@@ -808,7 +808,7 @@
       "title": "Directed-landscape Busemann family",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. The directed-landscape Busemann process and its stationary-horizon marginals are outside the horizon formalization.",
+        "scope": "The directed-landscape Busemann process and its stationary-horizon marginals are outside the horizon formalization.",
         "links": []
       }
     },
@@ -819,7 +819,7 @@
       "summary": "Directed-landscape time reversal",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Deferred. The directed-landscape time-reversal law is outside the horizon formalization.",
+        "scope": "The directed-landscape time-reversal law is outside the horizon formalization.",
         "links": []
       }
     }

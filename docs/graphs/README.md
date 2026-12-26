@@ -2,7 +2,7 @@
 
 Select a result to see its Lean status, links to the declarations where available, and the recorded results it uses or is used by. The viewer has a searchable list and expandable sections. Arrows show selected uses in the written proofs.
 
-The [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) traces direct imports and importers for individual modules. Use it to find the implementation behind a paper result or the files that rely on a module.
+The [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) traces direct imports and importers for individual modules. Use it to find the implementation behind a paper result or the files that rely on a module. For results used across papers, see the [result-by-result dependencies](../dependencies.md).
 
 | Paper | Interactive map | Static map | Coverage table |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ GitHub Pages serves the root of `main`. The viewer is under [`/KPZ/docs/`](https
 
 ## Update the maps
 
-Edit the numbered coverage tables in `docs/coverage/` to update result titles, Lean scope and declaration links. The maps display the same titles beside the paper's result numbers. The script records the sections and selected proof dependencies. Regenerate the interactive data and static maps after a coverage or dependency change.
+Edit the numbered coverage tables in `docs/coverage/` to update result titles, Lean scope and declaration links. Start every scope cell with a label from the coverage key, in bold and followed by the mathematical scope. The generator requires a declaration link for every formalized, restricted or supporting result. The interactive and static maps use the same labels and titles. The script records the sections and selected proof dependencies. Regenerate the interactive data and static maps after a coverage or dependency change.
 
 ```sh
 node scripts/build-paper-maps.mjs

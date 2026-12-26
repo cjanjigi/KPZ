@@ -29,7 +29,7 @@ const papers = {
     authors: ['Tom Alberts', 'Christopher Janjigian', 'Firas Rassoul-Agha', 'Timo Seppäläinen'],
     columns: ['label', 'scope', 'links'],
     sections: ['Introduction', 'Setting and results', 'Green-field estimates', 'Polymer construction', 'Regularity and strict positivity'],
-    dependencies: {'2.9': '2.8', '2.10': '2.9 A.5', '2.11': '2.9', '2.16': '5.2', '2.17': '2.16'},
+    dependencies: {'2.9': '2.8', '2.10': '2.9 A.5', '2.11': '2.9', '2.16': '5.2', '2.17': '5.2'},
   },
   'kpz-ergodicity': {
     title: 'Ergodicity and synchronization of the Kardar–Parisi–Zhang equation',
@@ -67,9 +67,9 @@ const papers = {
     columns: ['label', 'scope'],
     sections: ['Motivating examples', 'Convex measurable spaces', 'H-sufficiency', 'Limits of kernels', 'Gibbs states', 'Shift laws', 'Symmetric laws', 'Stochastic fields', 'Markov laws', 'Entrance and exit laws', 'Excessive measures', 'Stationary laws'],
     dependencies: {
-      'Theorem 3.2': ['Theorem 3.1'], 'Theorem 3.4': ['Lemma 3.1'],
+      'Theorem 3.2': ['Theorem 3.1'],
       'Theorem 5.1': ['§§4.1–4.4 and Lemma 4.1', 'Theorem 3.4'],
-      'Lemma 6.1 and its corollary': ['§§4.1–4.4 and Lemma 4.1', 'Theorem 3.4'],
+      'Lemma 6.1 and its corollary': ['§§4.1–4.4 and Lemma 4.1', 'Theorem 3.4', 'Lemma 3.1'],
       'Theorem 6.1 and the group remark': ['Lemma 6.1 and its corollary', 'Lemma 4.2 and its corollary'],
       'Theorem 9.1': ['Theorem 5.1'], 'Theorem 12.1 and §12.2': ['Theorem 9.1', 'Lemma 6.1 and its corollary'],
     },
@@ -79,7 +79,7 @@ const papers = {
     authors: ['Ivan Corwin', 'Alan Hammond'],
     columns: ['label', 'topic', 'scope', 'links'],
     sections: ['Introduction', 'Brownian Gibbs and Dyson bridge setup', 'Airy ensemble construction'],
-    dependencies: {'3.7': '3.6', '3.8': '3.6 3.7', '3.1': '2.13 3.8'},
+    dependencies: {'3.7': '3.6', '3.8': '3.6 3.7', '3.1': '2.13 3.6 3.8 3.12'},
   },
   'corwin-hammond-kpz': {
     title: 'KPZ line ensemble',
@@ -110,35 +110,15 @@ const papers = {
 };
 
 function linksIn(text) {
-  return [...text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].flatMap(([, label, destination]) => {
+  return [...text.matchAll(/\[([^\[\]]+)\]\(([^)]+)\)/g)].flatMap(([, label, destination]) => {
     const isRelativeLeanFile = /^\.\.\/\.\.\/.+\.lean(?:#L\d+(?:-L\d+)?)?$/.test(destination);
     const url = isRelativeLeanFile ? new URL(destination, `${repo}/blob/main/docs/coverage/`).href : destination;
     if (!url.startsWith(`${repo}/blob/main/`) && !url.startsWith(`${repo}/tree/main/`)) return [];
     return [{ label: label.replaceAll('`', ''), url }];
   });
 }
-const plain = text => text.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '').replaceAll('<br>', ' ')
+const plain = text => text.replaceAll(/\[([^\[\]]+)\]\([^)]+\)/g, '').replaceAll('<br>', ' ')
   .replaceAll('&#124;', '|').replaceAll(/`|\*\*/g, '').replace(/\s+([.,])/g, '$1').trim();
-
-function statusFor(slug, label, number, scope, links) {
-  const open = /^(?:unfinished|draft proof obligation)|remains incomplete/i;
-  const absent = /not in this snapshot|out(side| of) (the )?(selected |finished )?(scope|campaign)|deferred/i;
-  if (/^Restricted\b|^Partial\b/i.test(scope)) return 'restricted';
-  if (/^Formalized\./i.test(scope) && links.length) return 'certified';
-  if (/^Supporting Lean\b/i.test(scope)) return 'supporting';
-  if (/^Not assessed\b/i.test(scope)) return 'not_assessed';
-  if (slug === 'directed-landscape' && ['1.3', '3.2', '8.2', '8.3', '9.2', '10.9'].includes(number)) return 'certified';
-  if (slug === 'greens-cdrp' && ['2.16', '3.12'].includes(number)) return 'certified';
-  if (slug === 'dynkin' && ['Theorem 3.1', 'Theorem 3.2', 'Lemma 3.1'].includes(label)) return 'certified';
-  if (slug === 'brownian-invariance' && number === '2.1') return 'restricted';
-  if (slug === 'kpz-shocks' && ['1.1', '1.2', '1.3', '1.4', '1.9', '3.1', '3.2', '3.3', '4.3', '5.2', '5.3', '5.4', '5.5'].includes(number)) return 'unfinished';
-  if (slug === 'kpz-shocks' && ['1.6', '1.7', '1.8'].includes(number)) return 'restricted';
-  if (open.test(scope)) return 'unfinished';
-  if (absent.test(scope) && !links.length) return 'not_in_release';
-  if (links.length) return 'supporting';
-  return 'not_assessed';
-}
-
 
 const statusLabels = {
   certified: 'Formalized',
@@ -148,6 +128,20 @@ const statusLabels = {
   not_assessed: 'Not assessed',
   not_in_release: 'Not in this snapshot',
 };
+const statusKeys = new Map(Object.entries(statusLabels).map(([key, label]) => [label, key]));
+
+function parseCoverage(slug, label, cell, links) {
+  const prefix = cell.match(/^\*\*([^*]+)\.\*\*\s+/);
+  const status = statusKeys.get(prefix?.[1]);
+  if (!status) throw new Error(`${slug}: ${label} needs an explicit coverage status`);
+  const scope = cell.slice(prefix[0].length);
+  const leanLinks = linksIn(`${scope} ${links}`);
+  if (['certified', 'restricted', 'supporting'].includes(status) && leanLinks.length === 0) {
+    throw new Error(`${slug}: ${label} is ${prefix[1]} but has no Lean declaration link`);
+  }
+  return { status, scope: plain(scope).replace(/(?:\s*·\s*)+$/, '').trim(), links: leanLinks };
+}
+
 const tableText = value => value.replaceAll('|', '&#124;').replaceAll('\n', ' ');
 const diagramText = value => value.replaceAll('"', '&quot;');
 
@@ -217,12 +211,11 @@ for (const [slug, config] of Object.entries(papers)) {
     seenIds.add(id);
     aliases.set(label, id);
     if (number && !aliases.has(number)) aliases.set(number, id);
-    const leanLinks = linksIn(`${scope} ${links}`);
     const description = plain(topic);
     const result = {
       id, label, title,
       ...(description && description !== '—' && description !== title ? { summary: description } : {}),
-      coverage: { status: statusFor(slug, label, number, scope, leanLinks), scope: plain(scope), links: leanLinks },
+      coverage: parseCoverage(slug, label, scope, links),
     };
     if (!clusters.has(group)) {
       const title = /^\d+$/.test(group) ? config.sections[Number(group) - 1] : null;

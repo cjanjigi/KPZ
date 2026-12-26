@@ -1,32 +1,27 @@
-# Dependencies between the papers
+# Proof connections between papers
 
-An arrow means that the source result supplies an input to the receiving argument. Dashed arrows show an input whose indicated interface is still open or deferred in the Lean snapshot. See each guide for exact scope.
+These are selected connections between results from different papers. Follow the links to the relevant Lean declaration or to the numbered result in the interactive map. Numbers for *Ergodicity and synchronization* follow the May 2026 resubmission. The [paper maps](graphs/README.md) trace proofs within each paper, and the [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) shows module dependencies.
 
-```mermaid
-flowchart TD
-    Green["Green kernel, superposition, and strict total positivity"]
-    BI["Brownian invariance for pinned KPZ heights"]
-    Extreme["Stationary Markov and Gibbs decomposition"]
-    Ergodicity["Original-noise Busemann process and KPZ attraction"]
-    Horizon["KPZ horizon and jointly invariant measures"]
-    DL["Airy sheet and directed landscape"]
-    Flat["Flat KPZ fixed-point limit and its GOE marginal"]
-    Shock["Viscous shock classification and fluctuations"]
-    Green --> BI
-    Green --> Ergodicity
-    Green --> Horizon
-    Green --> Shock
-    BI --> Ergodicity
-    BI --> Shock
-    Extreme --> Shock
-    Ergodicity --> Horizon
-    Ergodicity -.-> Shock
-    Horizon -.-> Shock
-    DL -.-> Horizon
-    Flat -.-> Shock
-```
+## Results used in Lean proofs
 
-- The [Green-function](guides/greens-cdrp.md) kernels supply the pinned evolution, and strict total positivity is used to preserve the order of pairs in the shock paper.
-- The [Brownian-invariance](guides/brownian-invariance.md) restart theorem supplies a stationary Brownian initial law and its independence from future noise. Shock Proposition 2.8 uses the scalar stationarity conclusion.
-- The original-noise Busemann construction feeds the proved positive-temperature Busemann–horizon law. The shock occupation-mixture and classification arguments also use inputs from these papers and from Dynkin’s stationary-law decomposition. The mixture identification and classification conclusions remain open in the shock formalization. [Ergodicity](guides/kpz-ergodicity.md) · [KPZ horizon](guides/kpz-horizon.md) · [Dynkin decomposition](guides/dynkin.md) · [Viscous shocks](guides/kpz-shocks.md)
-- The [directed landscape](directed-landscape.md) construction is an input to the horizon paper's deferred Appendix B. The [viscous shock](guides/kpz-shocks.md) flat branch needs a separate KPZ equation-to-fixed-point convergence theorem and the flat one-point law.
+| Result used | Where it is used | Role in the proof |
+| --- | --- | --- |
+| Green function and CDRP, [Theorem 2.5(v)](../GreensCDRP/Readable/SuperpositionSemigroup.lean#L25) | Brownian invariance, [Brownian restart](../KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L261) | The superposition identity allows the solution to restart at an intermediate time. The multiplicative constant introduced by normalization cancels when the later profile is pinned. |
+| Green function and CDRP, [Theorem 2.1](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.1), [Theorem 2.5](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.5) | KPZ ergodicity, [Theorem 2.2](../KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L86) | Integration against the regular Green field gives the mild solution of the stochastic heat equation for admissible initial densities. |
+| Green function and CDRP, [Proposition 2.2](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-2.2), [Lemma 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=lemma-3.1) | KPZ horizon, [Theorem 3.1(i)–(iii)](../KPZHorizon/Horizon/Reading/Theorems/Green.lean#L34) | The two proofs share chaos covariance identities for translations, reflections and parabolic scaling. |
+| Green function and CDRP, [Corollary 2.9 and Theorem 2.16](coverage/greens-cdrp.md) | Viscous KPZ shocks, [Proposition 2.1](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.1), [Proposition 2.2](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.2), [Proposition 2.3](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.3) | Continuity of Cole–Hopf evolution and linearity of its stochastic heat equation give the Feller property and the evolution of mixtures. Strict total positivity preserves the strict increase of the height difference. |
+| Brownian invariance, [drifted Brownian profile law and independence of future noise](guides/brownian-invariance.md) | KPZ ergodicity, [Lemma 5.4](../KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartJointFutureLaw.lean#L33) | After a finite time the pinned profile has the same Brownian law with drift and is independent of the white noise after the time of restart. |
+| KPZ ergodicity, [Theorem 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.1), [Corollary 8.1](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=corollary-8.1) | KPZ horizon, [Theorem 3.2](../KPZHorizon/Horizon/Reading/Theorems/Green.lean#L70) and [Corollary 4.3](../KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75) | The Busemann process constructed from the driving noise supplies the scaled Busemann family whose law is identified with the KPZ horizon. |
+| KPZ ergodicity, [Theorem 3.8](../KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L266), [Lemma 5.4](../KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartSpatialBrownianLaw.lean#L33) and [Corollary 3.24](../KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean#L31) | Viscous KPZ shocks, [Lemma 2.6 and Propositions 2.8 and 2.11](coverage/kpz-shocks.md) | The Green shape gives the restricted integral limit, the finite-start Brownian law gives scalar invariance, and the fixed-slope Busemann limit gives pullback convergence at the two slopes. |
+| KPZ horizon, [Theorems 3.3 and 4.2 and Corollary 4.3](coverage/kpz-horizon.md) | Viscous KPZ shocks, [Proposition 2.10](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.10), [Proposition 2.11](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.11) | Joint invariance and uniqueness at the prescribed drifts identify the stationary pair and its pullback limit with the two-drift horizon law at inverse temperature one. |
+| O’Connell, [Theorem 3.1(1) and Corollary 4.1](coverage/oconnell-toda.md) | KPZ line ensemble, [Propositions 3.2 and 3.4](coverage/corwin-hammond-kpz.md) | The zero-drift Toda diffusion and its polymer coordinate give the finite ensemble. Its Whittaker transition law is used in the proof of exponential Brownian Gibbs resampling. |
+| Airy line ensemble, [Brownian melon limit formalized alongside Theorem 3.1](../PathLaws/LastPassage/CHActualAiryPathLimit.lean#L343) | Directed landscape, [Brownian melon limit (2.1) and Airy sheet construction (§8)](coverage/directed-landscape.md) | The Lean developments share the Brownian melon edge limit in the Dauvergne–Ortmann–Virág convention. The Airy sheet construction uses that limit. |
+
+## Applications still open in Lean
+
+| Input | Application in the paper | Remaining work |
+| --- | --- | --- |
+| KPZ ergodicity, [Theorem 3.29](../KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L53) | Viscous KPZ shocks, [Corollary 1.2](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=corollary-1.2) | Apply the ergodic classification with Theorem 1.1, which excludes invariant laws supported on V-shaped profiles. |
+| Ergodic decomposition of stationary laws. Lean has [Dynkin’s real-time Markov decomposition](../ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L382). | Viscous KPZ shocks, [Theorem 1.6(ii)](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=theorem-1.6) | Use the extremal classification to represent invariant occupation limits as mixtures of Brownian drift laws, then restrict the drift distribution to the two initial slopes. |
+| Directed landscape, [Theorem 10.9](../PathLaws/DirectedLandscape/Reading/Theorems.lean#L67), and the directed-landscape Busemann results of Busani–Seppäläinen–Sorensen | KPZ horizon, [Appendix B and Corollary 1.6](coverage/kpz-horizon.md) | The directed landscape gives the variational evolution of the KPZ fixed point. The stationary horizon and the Busemann limit at zero temperature still need the landscape Busemann theory. |
+| [Wu’s convergence to the directed landscape](https://arxiv.org/abs/2301.00547v2) and the flat one-point law of Matetski–Quastel–Remenik | Viscous KPZ shocks, [Proposition 3.1, Lemma 3.2 and Theorems 1.4 and 1.9(ii)](coverage/kpz-shocks.md) | The flat solution needs a locally uniform scaling limit, its GOE Tracy–Widom marginal, and polymer localization to deduce the flat-data fluctuation limits. |

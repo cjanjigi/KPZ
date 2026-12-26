@@ -32,11 +32,11 @@
     {
       "id": "theorem-2.15",
       "label": "Theorem 2.15",
-      "title": "Existence and Brownian Gibbs property of the KPZ line ensemble",
-      "summary": "Infinite KPZ line ensemble and Gibbs property",
+      "title": "Existence and properties of the KPZ line ensemble",
+      "summary": "Infinite line ensemble with narrow-wedge first curve, exponential Gibbs resampling, and uniform control of the first-curve normalizer after scaling",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot.",
+        "scope": "The infinite ensemble construction and its uniform normalizer estimate are outside the current coverage.",
         "links": []
       }
     },
@@ -44,14 +44,22 @@
       "id": "proposition-3.2",
       "label": "Proposition 3.2",
       "title": "Toda diffusion representation of the finite polymer ensemble",
-      "summary": "Finite Toda diffusion input",
+      "summary": "Markov law, Whittaker generator, and entrance law",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean. All-finite-rank zero-drift Markov theorem and Whittaker generator. See  for the precise scope.",
+        "status": "restricted",
+        "scope": "The zero-drift O’Connell–Yor path transform has the Toda transition law and generator at every finite rank. Lean also proves its one-time Whittaker entrance density. The source defines the full free-energy ensemble by ratios of disjoint-path partition integrals. Lean identifies the first curve with the log partition function after reversing the row indices. The all-row identification remains open.",
         "links": [
           {
-            "label": "Markov theorem",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean"
+            "label": "Markov law and generator",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean#L19"
+          },
+          {
+            "label": "Entrance density",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean#L148"
+          },
+          {
+            "label": "First-curve partition identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean#L18"
           }
         ]
       }
@@ -62,12 +70,16 @@
       "title": "Brownian Gibbs resampling for the finite polymer ensemble",
       "summary": "Finite-ensemble exponential Brownian Gibbs resampling",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the zero-drift O’Connell–Yor ensemble, the kernel covers arbitrary finite sets of rows on a fixed interval at positive times, using the full exterior and the normalized tilt by the incident Toda bonds.",
+        "status": "restricted",
+        "scope": "For the zero-drift path transform at every finite rank, Lean proves the full exterior conditional law for any selected row set on each fixed interval with positive left endpoint. It is the independent endpoint bridge law tilted by the incident Toda bonds. The first-curve log partition identity uses reversed row indices. The all-row identification remains open.",
         "links": [
           {
-            "label": "PathLaws.Polymer.OCY.ocy_full_block_gibbs",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Provider/KM/OCYGibbs/OcyBlockGibbs.lean"
+            "label": "Full exterior Gibbs kernel",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Provider/KM/OCYGibbs/OcyBlockGibbs.lean#L397"
+          },
+          {
+            "label": "First-curve partition identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean#L18"
           }
         ]
       }
@@ -76,18 +88,18 @@
       "id": "proposition-3.7",
       "label": "Proposition 3.7",
       "title": "Top-curve convergence to the narrow-wedge KPZ solution",
-      "summary": "Top-curve convergence to the narrow-wedge solution",
+      "summary": "Weak convergence of the first curve as a spatial process on each compact interval",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. Fixed-endpoint common-noise $L^2$ convergence and convergence of one-point narrow-wedge Laplace tests are proved. Weak convergence of the spatial top-curve law on compact intervals remains open.",
+        "scope": "Lean proves common-noise $L^2$ convergence for the Horizon-scaled kernel at each strictly ordered endpoint pair. It also proves convergence of the narrow-wedge Laplace tests at the spatial origin along the sampled ranks. The compact spatial path-law limit remains open.",
         "links": [
           {
-            "label": "KPZHorizon.exists_ocy_scaling_coupling_impl",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/OCY/ScalingLimit.lean"
+            "label": "Common-noise kernel scaling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/OCY/ScalingLimit.lean#L21"
           },
           {
-            "label": "KPZErgodicity.GridTail.ocy_laplace_tendsto_she",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Integrable/OcyNarrowWedgeScaling.lean"
+            "label": "One-point Laplace tests",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Integrable/OcyNarrowWedgeScaling.lean#L336"
           }
         ]
       }

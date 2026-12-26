@@ -14,7 +14,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Assign all repository modules to shards
+        id: plan
+        run: |
+          matrix="$(node scripts/check-con-leche.mjs --plan)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   check:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -22,8 +39,8 @@ jobs:
       LEAN_ABORT_ON_PANIC: 1
     strategy:
       fail-fast: false
-      matrix:
-        group: [green-function, kpz-evolution, landscape-and-path-laws]
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,7 +50,11 @@ jobs:
       - name: Set up proof checks
         uses: ./.github/actions/setup-proof-check
 
-      - name: Check exported theorems and their dependencies
+      - name: Build and verify the shard
         env:
-          CHECK_GROUP: ${{ matrix.group }}
-        run: node scripts/check-con-leche.mjs "$CHECK_GROUP"
+          SHARD: ${{ matrix.shard }}
+        run: |
+          targets="$(node scripts/check-con-leche.mjs --targets "$SHARD")"
+          mapfile -t modules <<< "$targets"
+          lake build --fail-fast "${modules[@]}"
+          node scripts/check-con-leche.mjs --shard "$SHARD"

@@ -221,21 +221,35 @@
     {
       "id": "remark-1.1",
       "label": "Remark 1.1",
-      "title": "KPZ equation and stationary initial data",
+      "title": "Scaling to general KPZ coefficients",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The Green function development proves white-noise scaling and Green-kernel covariance. The stated change of all three KPZ coefficients has no separate Lean theorem.",
+        "links": [
+          {
+            "label": "Scaling covariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L179"
+          }
+        ]
       }
     },
     {
       "id": "remark-2.1",
       "label": "Remark 2.1",
-      "title": "Stochastic heat equation and Green function",
+      "title": "Examples of admissible initial measures",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "restricted",
+        "scope": "Dirac measures and exponentiated Brownian initial data are admissible. The general example with a subquadratic growth bound on the log density has no separate Lean proof.",
+        "links": [
+          {
+            "label": "Dirac measures",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Setting/Provider/ICMMDirac.lean#L19"
+          },
+          {
+            "label": "Brownian initial data",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianStart/BrownianTiltInitialData.lean#L27"
+          }
+        ]
       }
     },
     {
@@ -244,16 +258,16 @@
       "title": "Green-field evolution and mild solutions",
       "summary": "Green-field evolution and its mild solution interface",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For each admissible realization, one continuous normalized Green field has noise-measurable slabs and supplies the unique continuous mild solution for each admissible initial measure and starting time at unit inverse temperature. The deterministic heat term uses elapsed time (KE4).",
         "links": [
           {
-            "label": "KPZErgodicity.exists_green_physical_solution",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Evolution/ExistsGreenPhysicalSolution.lean"
+            "label": "KPZErgodicity.Reading.exists_green_mild_solution_of_realization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L121"
           },
           {
-            "label": "KPZErgodicity.greenSlab",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/GreenSlab.lean"
+            "label": "KPZErgodicity.Reading.exists_green_mild_solution",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L86"
           }
         ]
       }
@@ -261,26 +275,22 @@
     {
       "id": "remark-2.3",
       "label": "Remark 2.3",
-      "title": "Green-function positivity and shape",
+      "title": "Continuity and quartic bounds for the normalized Green field",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The normalized Green field is positive and continuous including the time diagonal, with spatial Hölder exponents below $1/2$ and temporal exponents below $1/4$ off the diagonal. The field and its reciprocal satisfy uniform quartic bounds on compact time slabs.",
         "links": [
           {
-            "label": "KPZErgodicity.green_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean"
+            "label": "Regular field",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L86"
           },
           {
-            "label": "KPZErgodicity.green_positive",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/GreenPositive.lean"
+            "label": "Hölder bounds",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldGrowthAndHolderAe.lean#L21"
           },
           {
-            "label": "KPZErgodicity.PositiveGreenFunction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/PositiveGreenFunction.lean"
-          },
-          {
-            "label": "KPZErgodicity.greenExpandingBox",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean"
+            "label": "Quartic bounds",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldQuarticBoundsAe.lean#L18"
           }
         ]
       }
@@ -291,9 +301,13 @@
       "title": "Existence and properties of the Busemann family",
       "summary": "Existence and simultaneous properties of the original-noise Busemann family",
       "coverage": {
-        "status": "supporting",
-        "scope": "For white noise and a supplied normalized Green field, the canonical existence theorem constructs a signed family with deterministic-cut independence, fixed-slope sign agreement, Brownian marginals and common-event path properties. A version on any complete probability space takes a countable dense slope set.",
+        "status": "certified",
+        "scope": "For white noise and a normalized Green field, the canonical existence theorem constructs a signed family with deterministic-cut independence, fixed-slope sign agreement, Brownian marginals and common-event path properties. On any complete probability space, the corresponding existence theorem is formulated for a countable dense slope set.",
         "links": [
+          {
+            "label": "KPZErgodicity.Reading.exists_signed_busemann_process",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L144"
+          },
           {
             "label": "KPZErgodicity.exists_busemann_process",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Busemann/ExistsBusemannProcess.lean"
@@ -315,9 +329,13 @@
       "title": "Busemann shift, reflection, and shear covariance",
       "summary": "Busemann shift, reflection and shear covariance",
       "coverage": {
-        "status": "supporting",
-        "scope": "Shift, reflection and shear covariance for a reconstructed family on an admissible realization with a normalized Green field. The canonical declarations also give the corresponding joint laws.",
+        "status": "certified",
+        "scope": "Each fixed shift, reflection or shear has its own event of covariance for the reconstructed family on an admissible realization with a normalized Green field. Reflection exchanges the signs (KE8). The canonical declarations also give the corresponding joint laws.",
         "links": [
+          {
+            "label": "KPZErgodicity.Reading.busemann_covariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L162"
+          },
           {
             "label": "KPZErgodicity.RealizationTransfer.busemann_covariance",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/BusemannCovariance.lean"
@@ -346,12 +364,12 @@
       "label": "Theorem 3.3",
       "title": "Ordering and strict jumps of spatial Busemann increments",
       "coverage": {
-        "status": "supporting",
-        "scope": "Ordering and strict jumps for the supplied original-noise family on the completed canonical space.",
+        "status": "certified",
+        "scope": "Ordering and strict jumps for the original-noise family on the completed canonical space.",
         "links": [
           {
-            "label": "KPZErgodicity.busemann_strict_edges",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StrictEdges/BusemannStrictEdges.lean"
+            "label": "KPZErgodicity.Reading.busemann_strict_edges",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L177"
           }
         ]
       }
@@ -362,9 +380,13 @@
       "title": "Detection of exceptional slopes from spatial increments",
       "summary": "Recovering the exceptional set from spatial increments",
       "coverage": {
-        "status": "supporting",
-        "scope": "The exceptional set of the supplied canonical family is detected from spatial increments.",
+        "status": "certified",
+        "scope": "The exceptional set of the canonical family is detected from spatial increments.",
         "links": [
+          {
+            "label": "KPZErgodicity.Reading.exceptional_slopes_detection",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L198"
+          },
           {
             "label": "KPZErgodicity.exceptional_slopes_detection",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesDetection.lean"
@@ -390,24 +412,16 @@
       "title": "Exceptional slopes and deterministic-slope avoidance",
       "summary": "Covariance, deterministic-slope avoidance and possible density of the exceptional set",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, each deterministic slope is almost surely nonexceptional. The exceptional set is almost surely empty or almost surely countable and dense.",
+        "status": "certified",
+        "scope": "The canonical exceptional set transforms covariantly under shifts, reflection and shear. Each deterministic slope is almost surely nonexceptional. The exceptional set is almost surely empty or almost surely countable and dense.",
         "links": [
           {
-            "label": "KPZErgodicity.exceptional_slopes_properties",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesProperties.lean"
+            "label": "KPZErgodicity.Reading.exceptional_slopes_properties",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L218"
           },
           {
-            "label": "KPZErgodicity.rational_busemann_jump_test",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/RationalBusemannJumpTest.lean"
-          },
-          {
-            "label": "KPZErgodicity.exceptionalSlopeEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopeEvent.lean"
-          },
-          {
-            "label": "KPZErgodicity.exceptionalEmptyEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalEmptyEvent.lean"
+            "label": "KPZErgodicity.Reading.exceptional_slopes_ae_dichotomy",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L249"
           }
         ]
       }
@@ -415,21 +429,35 @@
     {
       "id": "remark-3.6",
       "label": "Remark 3.6",
-      "title": "Busemann increments and exceptional slopes",
+      "title": "Density of exceptional slopes",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "The horizon formalization proves the cited density theorem for the exceptional slopes of the original-noise Busemann process.",
+        "links": [
+          {
+            "label": "Exceptional slopes",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
+          }
+        ]
       }
     },
     {
       "id": "remark-3.7",
       "label": "Remark 3.7",
-      "title": "Busemann increments and exceptional slopes",
+      "title": "Properties of the coupled Busemann profiles",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The construction gives Brownian marginals and monotonicity in slope. The statement about failure of independent increments as a process in slope has no standalone Lean proof here.",
+        "links": [
+          {
+            "label": "Busemann family",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L144"
+          },
+          {
+            "label": "Dense slope discontinuities",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
+          }
+        ]
       }
     },
     {
@@ -437,24 +465,16 @@
       "label": "Theorem 3.8",
       "title": "Log Green-function shape on expanding boxes",
       "coverage": {
-        "status": "supporting",
-        "scope": "Almost-sure expanding-box shape for the log Green function, with the free-energy rate in the stated unit-temperature convention and a supplied normalized Green field.",
+        "status": "certified",
+        "scope": "Almost-sure expanding-box shape for the log Green function, with the free-energy rate in the stated unit-temperature convention and a normalized Green field.",
         "links": [
           {
+            "label": "KPZErgodicity.Reading.green_shape_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L266"
+          },
+          {
             "label": "KPZErgodicity.normalized_green_rate_eq_neg_one_div_twenty_four",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean"
-          },
-          {
-            "label": "KPZErgodicity.green_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean"
-          },
-          {
-            "label": "KPZErgodicity.greenExpandingBox",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean"
-          },
-          {
-            "label": "KPZErgodicity.greenShapeLogError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShapeLogError.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean#L22"
           }
         ]
       }
@@ -462,11 +482,16 @@
     {
       "id": "remark-3.9",
       "label": "Remark 3.9",
-      "title": "Green-function shape and free-energy rate",
+      "title": "Diagonal convention for the shape theorem",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "The Green shape theorem includes the diagonal by setting the normalized field equal to one there.",
+        "links": [
+          {
+            "label": "Green shape theorem",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L266"
+          }
+        ]
       }
     },
     {
@@ -474,24 +499,16 @@
       "label": "Corollary 3.10",
       "title": "Hopf–Lax homogenization",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For a normalized Green field, one full event gives Hopf–Lax homogenization at each positive time, uniformly on compact spatial sets, simultaneously for all bounded uniformly continuous potentials.",
         "links": [
           {
-            "label": "KPZErgodicity.stochastic_homogenization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/StochasticHomogenization.lean"
+            "label": "KPZErgodicity.Reading.homogenization_locally_uniform",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L276"
           },
           {
-            "label": "KPZErgodicity.HomogenizationPotential",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationPotential.lean"
-          },
-          {
-            "label": "KPZErgodicity.scaledPotential",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/ScaledPotential.lean"
-          },
-          {
-            "label": "KPZErgodicity.homogenizationInitialHeight",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationInitialHeight.lean"
+            "label": "KPZErgodicity.Reading.homogenization_uniform_over_equicontinuous_families",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L295"
           }
         ]
       }
@@ -499,11 +516,16 @@
     {
       "id": "remark-3.11",
       "label": "Remark 3.11",
-      "title": "Busemann shape and homogenization",
+      "title": "Stochastic homogenization for the KPZ height",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "Lean proves the locally uniform Hopf–Lax limit. The stochastic Hamilton–Jacobi formulation and identification as the viscosity solution are not stated separately.",
+        "links": [
+          {
+            "label": "Hopf–Lax limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L276"
+          }
+        ]
       }
     },
     {
@@ -512,12 +534,12 @@
       "title": "Fixed-slope affine Busemann shape",
       "summary": "Fixed-slope affine cocycle shape",
       "coverage": {
-        "status": "supporting",
-        "scope": "For each deterministic slope of the supplied canonical family, sign agreement and the expanding-box affine shape limit hold almost surely.",
+        "status": "certified",
+        "scope": "For each deterministic slope of the canonical family, sign agreement and the expanding-box affine shape limit hold almost surely.",
         "links": [
           {
-            "label": "KPZErgodicity.busemann_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannShape.lean"
+            "label": "KPZErgodicity.Reading.busemann_shape",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L36"
           }
         ]
       }
@@ -528,16 +550,12 @@
       "title": "Spatial Busemann growth at both infinities",
       "summary": "Simultaneous spatial slope at both ends",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, spatial growth at both infinities holds almost surely for every time, slope and sign.",
+        "status": "certified",
+        "scope": "For the canonical family, spatial growth at both infinities holds almost surely for every time, slope and sign.",
         "links": [
           {
-            "label": "KPZErgodicity.busemann_anchored_spatial_growth",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowth.lean"
-          },
-          {
-            "label": "KPZErgodicity.busemannAnchoredSpatialGrowthError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowthError.lean"
+            "label": "KPZErgodicity.Reading.busemann_anchored_spatial_growth",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L54"
           }
         ]
       }
@@ -547,24 +565,12 @@
       "label": "Remark 3.14",
       "title": "Hopf–Cole corrector",
       "coverage": {
-        "status": "supporting",
-        "scope": "For each fixed tilt and the supplied canonical family, the Hopf–Cole corrector satisfies the corrector equation and the compact sublinearity limit.",
+        "status": "certified",
+        "scope": "For each fixed tilt and the canonical family, the Hopf–Cole corrector satisfies the corrector equation and the compact sublinearity limit.",
         "links": [
           {
-            "label": "KPZErgodicity.busemann_corrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrectorTheorem.lean"
-          },
-          {
-            "label": "KPZErgodicity.busemannCorrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrector.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_hopf_cole_corrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/IsHopfColeCorrector.lean"
-          },
-          {
-            "label": "KPZErgodicity.correctorCompactError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/CorrectorCompactError.lean"
+            "label": "KPZErgodicity.Reading.busemann_corrector_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L72"
           }
         ]
       }
@@ -574,16 +580,12 @@
       "label": "Theorem 3.15",
       "title": "Local time and space Hölder regularity",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, local Hölder regularity holds almost surely for every slope and sign, with time exponents in $(0,1/4)$ and space exponents in $(0,1/2)$.",
+        "status": "certified",
+        "scope": "For the canonical family, local Hölder regularity holds almost surely for every slope and sign, with time exponents in $(0,1/4)$ and space exponents in $(0,1/2)$.",
         "links": [
           {
-            "label": "KPZErgodicity.busemann_locally_holder",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannRegularity/BusemannLocallyHolder.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_locally_holder_cocycle",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannRegularity/IsLocallyHolderCocycle.lean"
+            "label": "KPZErgodicity.Reading.busemann_locally_holder",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L92"
           }
         ]
       }
@@ -594,20 +596,12 @@
       "title": "Point-source ratio limits and cone bounds",
       "summary": "Point-source ratio limit and cone bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, one full event gives cone bounds for every slope and point-source ratio convergence away from exceptional slopes.",
+        "status": "certified",
+        "scope": "For the canonical family, one full event gives point-source cone bounds for every slope and locally uniform ratio convergence off the exceptional set. The corrected cone width may depend on the sample.",
         "links": [
           {
-            "label": "KPZErgodicity.point_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimits.lean"
-          },
-          {
-            "label": "KPZErgodicity.point_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_point_busemann_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/IsPointBusemannLimit.lean"
+            "label": "KPZErgodicity.Reading.point_busemann_limits",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L110"
           }
         ]
       }
@@ -617,12 +611,12 @@
       "label": "Corollary 3.17",
       "title": "Fixed-slope point-source ratio limit",
       "coverage": {
-        "status": "supporting",
-        "scope": "At a fixed slope of the supplied canonical family, sign agreement and point-source ratio convergence hold on a full event.",
+        "status": "certified",
+        "scope": "At a fixed slope of the canonical family, sign agreement and point-source ratio convergence hold on a full event.",
         "links": [
           {
-            "label": "KPZErgodicity.point_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean"
+            "label": "KPZErgodicity.Reading.point_busemann_limit_fixed_slope",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L138"
           }
         ]
       }
@@ -630,46 +624,44 @@
     {
       "id": "remark-3.18",
       "label": "Remark 3.18",
-      "title": "Point-source ratio limits",
+      "title": "Comparison with passage-time Busemann limits",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
     {
       "id": "remark-3.19",
       "label": "Remark 3.19",
-      "title": "Point-source ratio limits",
+      "title": "Brownian limits in law and shear covariance",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The almost-sure fixed-slope ratio limit and the Brownian Busemann marginals give the claimed Brownian limit in law. No separate weak-limit statement is exported here.",
+        "links": [
+          {
+            "label": "Ratio limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L138"
+          },
+          {
+            "label": "Brownian Busemann marginals",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L144"
+          }
+        ]
       }
     },
     {
       "id": "definition-3.20",
       "label": "Definition 3.20",
-      "title": "Initial-data class for stationary data",
+      "title": "Time-dependent class of initial data for pullback",
+      "summary": "Admissible line-source data",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected initial-data class includes eventual local integrability of the line slices. Its cone and tail conditions use common witnesses, and at zero slope the core integral must be finite for all sufficiently remote starts (KE12).",
         "links": [
           {
-            "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean"
-          },
-          {
-            "label": "KPZErgodicity.stationary_datum_mem_initial_data_class_of_locally_bounded_above_log",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixC.NegativeReal",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/NegativeReal.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixC.NonpositiveTime",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/NonpositiveTime.lean"
+            "label": "KPZErgodicity.Reading.initialDataClass",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/StateSpaces.lean#L445"
           }
         ]
       }
@@ -677,37 +669,34 @@
     {
       "id": "remark-3.21",
       "label": "Remark 3.21",
-      "title": "Stationary initial-data classes",
+      "title": "Busemann profiles belong to the initial-data class",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "For the canonical family, all signed Busemann profiles belong to the corresponding slope-indexed initial-data classes on one event of probability one.",
+        "links": [
+          {
+            "label": "Busemann initial data",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Synchronization/SignedGrowthInitialData.lean#L286"
+          }
+        ]
       }
     },
     {
       "id": "lemma-3.22",
       "label": "Lemma 3.22",
-      "title": "Static initial data and Busemann limits",
+      "title": "Characterization of time-independent initial data",
       "summary": "Static initial data",
       "coverage": {
-        "status": "supporting",
-        "scope": "The stationary initial-data lemmas relate spatial growth to the initial-data class. The static limit theorem gives ratio convergence for this class away from exceptional slopes, for the supplied canonical family.",
+        "status": "certified",
+        "scope": "For a positive Borel profile with locally bounded logarithm, membership of its time-independent extension in the initial-data class is equivalent to the paper’s left, right and zero-slope growth conditions. A second declaration gives sufficiency when the logarithm is only locally bounded above.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.stationary_datum_mem_initial_data_class_iff",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/StationaryDatumMemInitialDataClassIff.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/StationaryDatumMemInitialDataClassIff.lean#L25"
           },
           {
             "label": "KPZErgodicity.stationary_datum_mem_initial_data_class_of_locally_bounded_above_log",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean"
-          },
-          {
-            "label": "KPZErgodicity.static_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixC.PositiveReal",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/PositiveReal.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean#L20"
           }
         ]
       }
@@ -718,24 +707,12 @@
       "title": "Line-source ratio limits and pullback convergence",
       "summary": "Line-source ratios and pullback convergence",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, one full event gives line-source bounds for the stated initial-data classes at every slope and ratio convergence away from exceptional slopes.",
+        "status": "certified",
+        "scope": "For the canonical family, one full event gives line-source bounds for every slope and all admissible data and locally uniform ratio convergence off the exceptional set. The corrected line-data class uses eventual local integrability and shared witnesses (KE12).",
         "links": [
           {
-            "label": "KPZErgodicity.line_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimits.lean"
-          },
-          {
-            "label": "KPZErgodicity.line_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean"
-          },
-          {
-            "label": "KPZErgodicity.static_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_line_busemann_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/IsLineBusemannLimit.lean"
+            "label": "KPZErgodicity.Reading.line_busemann_limits",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L158"
           }
         ]
       }
@@ -745,16 +722,12 @@
       "label": "Corollary 3.24",
       "title": "Fixed-slope line-source limit",
       "coverage": {
-        "status": "supporting",
-        "scope": "At a fixed slope of the supplied canonical family, sign agreement and ratio convergence hold on one full event for every datum in the initial-data class.",
+        "status": "certified",
+        "scope": "For the canonical family and each fixed slope, sign agreement and ratio convergence hold on one full event for every datum in the corrected initial-data class (KE12).",
         "links": [
           {
-            "label": "KPZErgodicity.line_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean"
-          },
-          {
-            "label": "KPZErgodicity.static_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimitFixedSlope.lean"
+            "label": "KPZErgodicity.Reading.line_busemann_limit_fixed_slope",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L188"
           }
         ]
       }
@@ -762,11 +735,20 @@
     {
       "id": "remark-3.25",
       "label": "Remark 3.25",
-      "title": "Line-source limits and stationary data",
+      "title": "Forward ratio limits by time reflection",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The backward point and line limits and the Green function reflection theorem give the ingredients for the forward limits. There is no separate forward theorem here.",
+        "links": [
+          {
+            "label": "Backward ratio limits",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean"
+          },
+          {
+            "label": "Time reflection",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L150"
+          }
+        ]
       }
     },
     {
@@ -775,24 +757,16 @@
       "title": "Stationary and totally ergodic scalar laws",
       "summary": "Stationary and ergodic laws on the scalar quotient",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied SHE model and Brownian path law, the Brownian quotient law is invariant with a totally ergodic stationary extension. The classification gives the cemetery law or a law supported on continuous positive density classes with finite deterministic slopes. It identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
+        "status": "certified",
+        "scope": "For the stated SHE model and Brownian path law, the Brownian quotient law is invariant with a totally ergodic stationary extension. The classification gives the cemetery law or a law supported on continuous positive density classes with finite deterministic slopes. It identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
         "links": [
           {
-            "label": "KPZErgodicity.brownian_scalar_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianScalarStationaryTotallyErgodic.lean"
+            "label": "KPZErgodicity.Reading.brownian_scalar_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L37"
           },
           {
-            "label": "KPZErgodicity.ergodic_scalar_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarClassification.lean"
-          },
-          {
-            "label": "KPZErgodicity.singletonClassLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/SingletonClassLaw.lean"
-          },
-          {
-            "label": "KPZErgodicity.brownianProfileDomain",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianProfileDomain.lean"
+            "label": "KPZErgodicity.Reading.ergodic_scalar_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L60"
           }
         ]
       }
@@ -803,24 +777,16 @@
       "title": "Brownian identification for scalar invariant laws",
       "summary": "Scalar invariant-law classification",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For a noncemetery ergodic law of the stated evolution, equality of the two slopes or invariance under a nonzero spatial shift suffices for Brownian-law identification.",
         "links": [
           {
-            "label": "KPZErgodicity.ergodic_scalar_eq_brownian_of_equal_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfEqualSlopes.lean"
+            "label": "KPZErgodicity.Reading.ergodic_scalar_eq_brownian_of_equal_slopes",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L75"
           },
           {
-            "label": "KPZErgodicity.ergodic_scalar_eq_brownian_of_spatial_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfSpatialInvariance.lean"
-          },
-          {
-            "label": "KPZErgodicity.radonSpatialShift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/RadonSpatialShift.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_class_spatial_shift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/IsClassSpatialShift.lean"
+            "label": "KPZErgodicity.Reading.ergodic_scalar_eq_brownian_of_spatial_invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L88"
           }
         ]
       }
@@ -831,28 +797,20 @@
       "title": "Stationary coupled scalar laws and classification",
       "summary": "Stationary coupled scalar laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, Lean proves total ergodicity of the coupled density path laws, the cut product law and invariance of the coupled initial law. For ergodic laws assigning zero mass to cemetery states in every coordinate, the classification identifies the joint law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
+        "status": "certified",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the coupled density laws are invariant and totally ergodic. For an ergodic initial law with zero cemetery mass in each coordinate, the classification gives finite deterministic coordinate slopes and identifies the joint Busemann law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
         "links": [
           {
-            "label": "KPZErgodicity.RealizationTransfer.ergodic_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ErgodicTupleClassification.lean"
+            "label": "KPZErgodicity.Reading.busemann_tuple_initial_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L104"
           },
           {
-            "label": "KPZErgodicity.busemann_tuple_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleStationaryTotallyErgodic.lean"
+            "label": "KPZErgodicity.Reading.busemann_tuple_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L123"
           },
           {
-            "label": "KPZErgodicity.busemann_tuple_cut_product_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleCutProductLaw.lean"
-          },
-          {
-            "label": "KPZErgodicity.busemann_tuple_initial_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TupleClassification/BusemannTupleInitialStationaryTotallyErgodic.lean"
-          },
-          {
-            "label": "KPZErgodicity.ergodic_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TupleClassification/ErgodicTupleClassification.lean"
+            "label": "KPZErgodicity.Reading.ergodic_tuple_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryDensities.lean#L140"
           }
         ]
       }
@@ -863,24 +821,16 @@
       "title": "Stationary laws and classification for the height quotient",
       "summary": "Classification for the quotient height flow",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied SHE model and Brownian path law, the Brownian height law is invariant with a totally ergodic stationary extension. The classification gives finite deterministic slopes and identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
+        "status": "certified",
+        "scope": "For the stated SHE model and Brownian path law, the Brownian height law is invariant with a totally ergodic stationary extension. The classification gives finite deterministic slopes and identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
         "links": [
           {
-            "label": "KPZErgodicity.brownian_height_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightStationaryTotallyErgodic.lean"
+            "label": "KPZErgodicity.Reading.brownian_height_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L37"
           },
           {
-            "label": "KPZErgodicity.ergodic_height_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightClassification.lean"
-          },
-          {
-            "label": "KPZErgodicity.brownianHeightLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightLaw.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_ergodic_height_initial",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/IsErgodicHeightInitial.lean"
+            "label": "KPZErgodicity.Reading.ergodic_height_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L53"
           }
         ]
       }
@@ -891,20 +841,16 @@
       "title": "Brownian identification for invariant height laws",
       "summary": "Extremal KPZ height laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a height law invariant and ergodic under the stated evolution, equality of the slopes or invariance under a nonzero spatial shift suffices for Brownian-law identification.",
+        "status": "certified",
+        "scope": "For a height law invariant and ergodic under the stated evolution, equal slopes or invariance under a nonzero spatial shift suffice for Brownian-law identification. The corrected statement separately assumes invariance under the height flow (KE14).",
         "links": [
           {
-            "label": "KPZErgodicity.ergodic_height_eq_brownian_of_equal_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfEqualSlopes.lean"
+            "label": "KPZErgodicity.Reading.ergodic_height_eq_brownian_of_equal_slopes",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L66"
           },
           {
-            "label": "KPZErgodicity.ergodic_height_eq_brownian_of_spatial_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfSpatialInvariance.lean"
-          },
-          {
-            "label": "KPZErgodicity.is_height_spatially_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/IsHeightSpatiallyInvariant.lean"
+            "label": "KPZErgodicity.Reading.ergodic_height_eq_brownian_of_spatial_invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L78"
           }
         ]
       }
@@ -912,10 +858,10 @@
     {
       "id": "remark-3.31",
       "label": "Remark 3.31",
-      "title": "Stationary and ergodic height laws",
+      "title": "Stationary laws at opposite slopes",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -925,28 +871,20 @@
       "title": "Joint height invariance and total ergodicity",
       "summary": "Joint height invariance and ergodicity",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, the coupled height initial law is invariant and its stationary path law is totally ergodic. The classification identifies the ergodic joint law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
+        "status": "certified",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the joint height initial law is invariant and its two-sided path law is totally ergodic. In the product of height quotients (KE15), the classification gives deterministic coordinate slopes and identifies the joint Busemann law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
         "links": [
           {
-            "label": "KPZErgodicity.RealizationTransfer.ergodic_height_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ErgodicHeightTupleClassification.lean"
+            "label": "KPZErgodicity.Reading.busemann_height_tuple_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L91"
           },
           {
-            "label": "KPZErgodicity.busemann_height_tuple_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/BusemannHeightTupleStationaryTotallyErgodic.lean"
+            "label": "KPZErgodicity.Reading.height_representatives_stationary_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L115"
           },
           {
-            "label": "KPZErgodicity.ergodic_height_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/ErgodicHeightTupleClassification.lean"
-          },
-          {
-            "label": "KPZErgodicity.has_height_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/HasHeightSlopes.lean"
-          },
-          {
-            "label": "KPZErgodicity.HeightTuple",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/HeightTuple.lean"
+            "label": "KPZErgodicity.Reading.ergodic_height_tuple_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/StationaryHeights.lean#L131"
           }
         ]
       }
@@ -956,24 +894,20 @@
       "label": "Lemma 3.33",
       "title": "Invariant laws and eternal solutions",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For the stated SHE cocycle, invariant profiles correspond bijectively to normalized eternal solutions, with both classes taken up to almost-sure equality.",
         "links": [
           {
             "label": "KPZErgodicity.invariant_eternal_correspondence",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/InvariantEternalCorrespondence.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/InvariantEternalCorrespondence.lean#L15"
           },
           {
             "label": "KPZErgodicity.eternal_correspondence_formula",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceFormula.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceFormula.lean#L17"
           },
           {
             "label": "KPZErgodicity.eternal_correspondence_shifted_restarts",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceShiftedRestarts.lean"
-          },
-          {
-            "label": "KPZErgodicity.NormalizedEternalPath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/NormalizedEternalPath.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceShiftedRestarts.lean#L17"
           }
         ]
       }
@@ -981,10 +915,10 @@
     {
       "id": "remark-3.34",
       "label": "Remark 3.34",
-      "title": "Invariant laws and stationary solutions",
+      "title": "Global attraction and invariant profiles",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -993,16 +927,20 @@
       "label": "Theorem 3.35",
       "title": "Fixed-slope pullback synchronization",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. For an admissible realization and reconstructed family, each fixed slope has an invariant graph unique up to almost-sure equality among graphs of that slope. The theorem gives forward convergence in probability and pullback convergence on a full event for each prescribed countable unbounded time set and the stated Borel slope class.",
+        "status": "certified",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the invariant graph at each deterministic slope is almost surely unique among graphs in the prescribed growth class (KE20 and KE21). For the stated Borel slope class, forward attraction holds in probability and sampled pullback attraction holds on a full event for each prescribed countable unbounded set, as in the paper.",
         "links": [
           {
-            "label": "KPZErgodicity.RealizationTransfer.fixed_slope_synchronization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/FixedSlopeSynchronization.lean"
+            "label": "KPZErgodicity.Reading.exists_synchronizing_cocycle",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L35"
           },
           {
-            "label": "KPZErgodicity.RealizationTransfer.canonical_fixed_slope_synchronization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/CanonicalFixedSlopeSynchronization.lean"
+            "label": "KPZErgodicity.Reading.exists_fixed_slope_attractor_of_cocycle",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L61"
+          },
+          {
+            "label": "KPZErgodicity.Reading.exists_canonical_fixed_slope_attractor",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L86"
           }
         ]
       }
@@ -1010,20 +948,20 @@
     {
       "id": "remark-3.36",
       "label": "Remark 3.36",
-      "title": "Fixed-slope invariant profiles",
+      "title": "Related synchronization theorems",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
     {
       "id": "remark-3.37",
       "label": "Remark 3.37",
-      "title": "Pullback attraction and synchronization",
+      "title": "Simultaneous choices of time shifts",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -1033,16 +971,20 @@
       "title": "Simultaneous synchronization across slopes",
       "summary": "Simultaneous synchronization and its scope",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. For an admissible realization and reconstructed family, the attractor family is measurable in the past Green field. Each prescribed countable unbounded time set has a full event common to all slopes and both signs. It gives normalized positive profiles, evolution covariance at sampled times, pullback attraction in the stated basin away from exceptional slopes and strict separation at exceptional slopes.",
+        "status": "certified",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the attractor is measurable in the past Green field (KE22 and KE23). For each prescribed countable unbounded time set, as in the paper, one full event covers all slopes and signs. It gives normalized positive profiles, covariance at sampled times, pullback attraction in the stated basin off the exceptional set and strict separation of the two signed profiles at exceptional slopes.",
         "links": [
           {
-            "label": "KPZErgodicity.RealizationTransfer.simultaneous_attraction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SimultaneousAttraction.lean"
+            "label": "KPZErgodicity.Reading.exists_simultaneous_attractor",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L114"
           },
           {
-            "label": "KPZErgodicity.RealizationTransfer.canonical_simultaneous_attraction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/CanonicalSimultaneousAttraction.lean"
+            "label": "KPZErgodicity.Reading.exists_simultaneous_attractor_of_cocycle",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L138"
+          },
+          {
+            "label": "KPZErgodicity.Reading.exists_canonical_simultaneous_attractor",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L162"
           }
         ]
       }
@@ -1050,130 +992,154 @@
     {
       "id": "remark-3.39",
       "label": "Remark 3.39",
-      "title": "Simultaneous synchronization across slopes",
+      "title": "Noise-dependent basins of attraction",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
     {
       "id": "remark-3.40",
       "label": "Remark 3.40",
-      "title": "Synchronization and exceptional slopes",
+      "title": "Dependence on the observation times",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
+        "status": "not_in_release",
+        "scope": "The separate construction of a cocycle with a common event for all observation times remains open.",
         "links": []
       }
     },
     {
       "id": "remark-3.41",
       "label": "Remark 3.41",
-      "title": "Synchronization and its basin of attraction",
+      "title": "Synchronization in Cole–Hopf heights",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "Lean proves the Cole–Hopf conjugacy and supplies continuous height path laws. The two height synchronization statements are not assembled separately.",
+        "links": [
+          {
+            "label": "Cole–Hopf conjugacy",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/HeightEvolutionConjugacy.lean"
+          },
+          {
+            "label": "Height path laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/HeightMarkovContinuousPaths.lean"
+          }
+        ]
       }
     },
     {
       "id": "remark-3.42",
       "label": "Remark 3.42",
-      "title": "Scope of the synchronization results",
+      "title": "Polymer interpretation of hyperbolicity",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "Theorem 9.4 proves the concrete KPZ assertion of decay in total variation for the remote past of backward polymer laws, together with tail triviality and mixing under conditioning.",
+        "links": [
+          {
+            "label": "Backward-polymer hyperbolicity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerHyperbolicity.lean"
+          }
+        ]
       }
     },
     {
       "id": "problem-1",
       "label": "Problem 1",
-      "title": "Open problem from the paper",
+      "title": "Ergodic stationary laws with V-shaped slopes",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "status": "unfinished",
+        "scope": "Dunlap and Sorensen rule out these laws in Theorem 1.1. Their exclusion theorem remains open in Lean. See the.",
         "links": []
       }
     },
     {
       "id": "problem-2",
       "label": "Problem 2",
-      "title": "Open problem from the paper",
+      "title": "Density of exceptional slopes and the law across slopes",
+      "summary": "Exceptional slopes and the horizon process",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
-        "links": []
+        "status": "certified",
+        "scope": "The horizon formalization resolves both questions for the canonical Busemann process. Its exceptional slopes form a countably infinite dense set almost surely. The time-zero plus-profile process has the horizon law at unit inverse temperature, which gives the law at the specified spatial edge by evaluation.",
+        "links": [
+          {
+            "label": "KPZHorizon.Horizon.Reading.she_busemann_dense_jumps",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
+          },
+          {
+            "label": "KPZHorizon.Horizon.Reading.she_busemann_horizon_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75"
+          }
+        ]
       }
     },
     {
       "id": "problem-3",
       "label": "Problem 3",
-      "title": "Open problem from the paper",
+      "title": "Eternal solutions at an exceptional slope",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-4",
       "label": "Problem 4",
-      "title": "Open problem from the paper",
+      "title": "Basins of attraction at exceptional slopes",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-5",
       "label": "Problem 5",
-      "title": "Open problem from the paper",
+      "title": "Pullback limit points at an exceptional slope",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-6",
       "label": "Problem 6",
-      "title": "Open problem from the paper",
+      "title": "Ratio limits for V-shaped initial data",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-7",
       "label": "Problem 7",
-      "title": "Open problem from the paper",
+      "title": "Ratio limits for V-shaped data at exceptional slopes",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-8",
       "label": "Problem 8",
-      "title": "Open problem from the paper",
+      "title": "Pullback limit points outside the single-slope classes",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
     {
       "id": "problem-9",
       "label": "Problem 9",
-      "title": "Open problem from the paper",
+      "title": "Path large deviations for backward polymers",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot. Open problem in the paper.",
+        "scope": "Open problem in the paper.",
         "links": []
       }
     },
@@ -1182,8 +1148,8 @@
       "label": "Proposition 5.1",
       "title": "Construction of the extended probability law",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Constructs the extended Cesàro probability law and the base marginal. The completed law is translation invariant and the dense-slope past cocycles are independent of future noise at each deterministic cut.",
         "links": [
           {
             "label": "KPZErgodicity.exists_extended_probability_law",
@@ -1209,8 +1175,8 @@
       "label": "Proposition 5.2",
       "title": "Signed Busemann extension",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "On the constructed extended law, the signed extension has fixed-slope sign agreement and Brownian spatial marginals. A full event gives the ordering, cocycle, continuity and recovery properties.",
         "links": [
           {
             "label": "KPZErgodicity.exists_signed_busemann_extension",
@@ -1236,8 +1202,8 @@
       "label": "Lemma 5.3",
       "title": "Monotonicity of finite-start polymer increments",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Finite-start increments are monotone in slope for the coupled Brownian-start solutions, using the stochastic order of the finite polymers.",
         "links": [
           {
             "label": "KPZErgodicity.finite_start_increments_mono",
@@ -1255,8 +1221,8 @@
       "label": "Lemma 5.4",
       "title": "Finite-start restart and Brownian spatial law",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Normalized Brownian starts restart with the same spatial Brownian law and the stated joint law with the future Green field.",
         "links": [
           {
             "label": "KPZErgodicity.finite_start_normalized_restart",
@@ -1282,8 +1248,8 @@
       "label": "Lemma 5.5",
       "title": "Measurable finite-start laws and Cesàro limits",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The finite-start laws are measurable in the initial time. A common subsequence of remote starts gives the weak Cesàro limit on the extended space.",
         "links": [
           {
             "label": "KPZErgodicity.finite_start_law_measurable",
@@ -1309,8 +1275,8 @@
       "label": "Lemma 5.6",
       "title": "Extended future Green-cocycle law",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The future Green-cocycle pair at each deterministic cut and dense slope has the stated finite-start law. This pair law is invariant and ergodic under spatial translations.",
         "links": [
           {
             "label": "KPZErgodicity.exists_extended_probability_law",
@@ -1334,10 +1300,10 @@
     {
       "id": "lemma-5.7",
       "label": "Lemma 5.7",
-      "title": "Existence of the signed Busemann extension",
+      "title": "One-sided extensions agree at each slope of the dense set",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Both one-sided extensions agree with the original dense-family coordinate at each slope of the dense set. For each fixed deterministic slope, the two extensions agree almost surely.",
         "links": [
           {
             "label": "KPZErgodicity.exists_signed_busemann_extension",
@@ -1352,8 +1318,8 @@
       "title": "Green-function grid shape and spatial oscillation bounds",
       "summary": "Green-function estimates on the grid",
       "coverage": {
-        "status": "supporting",
-        "scope": "Grid shape and spatial oscillation tail estimates for a supplied normalized Green field.",
+        "status": "certified",
+        "scope": "Grid shape and spatial oscillation tail estimates for a normalized Green field.",
         "links": [
           {
             "label": "KPZErgodicity.normalized_green_rate_eq_neg_one_div_twenty_four",
@@ -1379,8 +1345,8 @@
       "label": "Proposition 6.2",
       "title": "Extended cocycle shape on expanding boxes",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For each fixed slope on the constructed extended law, there is sign agreement and a common almost-sure expanding-box affine shape limit for every positive box parameter.",
         "links": [
           {
             "label": "KPZErgodicity.extended_cocycle_shape",
@@ -1406,8 +1372,8 @@
       "label": "Lemma 6.3",
       "title": "Conditional time drift of the cocycle",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For the signed extension of the Cesàro law the conditional time drift is the explicit deterministic cocycle time slope.",
         "links": [
           {
             "label": "KPZErgodicity.conditional_time_drift",
@@ -1431,10 +1397,10 @@
     {
       "id": "remark-6.4",
       "label": "Remark 6.4",
-      "title": "Green function shape estimates",
+      "title": "Quadratic free-energy dependence on slope",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -1444,7 +1410,7 @@
       "title": "Extended cocycle growth in remote time and space",
       "summary": "Extended cocycle growth",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Remote-window, global remote-time and spatial growth estimates for the signed cocycle on the extended space, given the Cesàro law and signed extension.",
         "links": [
           {
@@ -1471,8 +1437,8 @@
       "label": "Lemma 6.6",
       "title": "Shape of tilted velocity integrals",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected tilted Green-function velocity-integral bounds are uniform for terminal locations and times in each bounded box. This replaces the printed all-space domain (KE42).",
         "links": [
           {
             "label": "KPZErgodicity.tilted_integral_shape",
@@ -1498,8 +1464,8 @@
       "label": "Theorem 6.7",
       "title": "Busemann velocity-integral shape",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected signed Busemann velocity-integral bounds are uniform for terminal locations and times in each bounded box, simultaneously for all slopes and signs on a full event of the extended law (KE42).",
         "links": [
           {
             "label": "KPZErgodicity.busemann_integral_shape",
@@ -1519,20 +1485,20 @@
     {
       "id": "remark-6.8",
       "label": "Remark 6.8",
-      "title": "Integral shape estimates",
+      "title": "Alternative derivation of the slope-dependent rate",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
     {
       "id": "remark-7.1",
       "label": "Remark 7.1",
-      "title": "Ratio limits on the extended space",
+      "title": "Exceptional slopes on the original noise space",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -1542,8 +1508,8 @@
       "title": "Point- and line-source ratio bounds on the extended space",
       "summary": "Ratio estimates on the extended space",
       "coverage": {
-        "status": "supporting",
-        "scope": "Point- and line-source ratio bounds for the supplied extended Cesàro law and signed extension, with convergence away from exceptional slopes.",
+        "status": "certified",
+        "scope": "For the extended Cesàro law and signed family, a common event gives the corrected point- and line-source ratio bounds and convergence away from exceptional slopes. The line data satisfy the corrected integrability conditions and the cone width can depend on the sample.",
         "links": [
           {
             "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
@@ -1569,8 +1535,8 @@
       "label": "Lemma 7.3",
       "title": "Same-time point-source flank bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected same-time flank comparison on the extended law uses bounded terminal windows and strictly separated exterior source velocities (KE44).",
         "links": [
           {
             "label": "KPZErgodicity.same_time_flank_bounds",
@@ -1588,8 +1554,8 @@
       "label": "Lemma 7.4",
       "title": "Continuity of Busemann recovery integrals",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Continuity of the Busemann recovery integrals in their endpoint and cutoff variables in the stated ordered-time domain.",
         "links": [
           {
             "label": "KPZErgodicity.recovery_integrals_continuous",
@@ -1615,8 +1581,8 @@
       "label": "Lemma 7.5",
       "title": "Cross-time point-source flank bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected cross-time flank comparison on the extended law has a common full event and a sample-dependent cone width for the comparison on bounded terminal windows (KE46).",
         "links": [
           {
             "label": "KPZErgodicity.cross_time_flank_bounds",
@@ -1642,8 +1608,8 @@
       "label": "Lemma 7.6",
       "title": "Line-source spatial bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Spatial bounds for line-source ratios for a supplied extended Cesàro limit law and initial data in the stated slope class.",
+        "status": "certified",
+        "scope": "Spatial bounds for line-source ratios for an extended Cesàro limit law and initial data in the stated slope class.",
         "links": [
           {
             "label": "KPZErgodicity.line_source_spatial_bounds",
@@ -1659,30 +1625,22 @@
     {
       "id": "corollary-8.1",
       "label": "Corollary 8.1",
-      "title": "Canonical Busemann existence and realization reconstruction",
+      "title": "Reconstruction of the Busemann family on the original noise space",
       "coverage": {
-        "status": "supporting",
-        "scope": "Canonical existence and almost-sure uniqueness, with a reconstruction theorem relating admissible realizations to the canonical noise space.",
+        "status": "certified",
+        "scope": "For a reconstructed process on an extension, a measurable Green factor on the original space pulls back to that process almost surely and has the same joint law with the Green field. Further declarations give original-space existence and uniqueness and a canonical realization comparison.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.exists_original_noise_busemann_of_extension",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsOriginalNoiseBusemannOfExtension.lean#L41"
+          },
+          {
+            "label": "KPZErgodicity.RealizationTransfer.exists_original_noise_busemann",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsOriginalNoiseBusemann.lean#L40"
+          },
+          {
             "label": "KPZErgodicity.RealizationTransfer.exists_busemann_noise_factor",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsBusemannNoiseFactor.lean"
-          },
-          {
-            "label": "KPZErgodicity.exists_original_noise_busemann",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/ExistsOriginalNoiseBusemann.lean"
-          },
-          {
-            "label": "KPZErgodicity.original_noise_busemann_ae_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/OriginalNoiseBusemannAeUnique.lean"
-          },
-          {
-            "label": "KPZErgodicity.RationalGreenEndpoint",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/RationalGreenEndpoint.lean"
-          },
-          {
-            "label": "KPZErgodicity.CountableGreenReadout",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/CountableGreenReadoutType.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsBusemannNoiseFactor.lean#L43"
           }
         ]
       }
@@ -1692,7 +1650,7 @@
       "label": "Theorem 8.2",
       "title": "Total ergodicity of the Busemann family",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Invariant events of the reconstructed family under each nonzero space-time shift have probability zero or one.",
         "links": [
           {
@@ -1723,24 +1681,16 @@
       "label": "Theorem 9.1",
       "title": "Existence and limits of backward polymers",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a supplied canonical family, one full event gives existence, uniqueness and local path Hölder regularity for each slope, sign and terminal point. Window convergence of point-source and line-source laws assumes a nonexceptional slope.",
+        "status": "certified",
+        "scope": "On an admissible realization with a reconstructed family, a single event gives existence, uniqueness and local Hölder regularity of the backward polymer laws, their almost-sure speed $-\\lambda$, and weak continuity in the terminal position. It also gives total-variation convergence on fixed windows from the indicated slope sides and, off the exceptional set, from remote point and admissible line sources.",
         "links": [
           {
-            "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean"
+            "label": "KPZErgodicity.RealizationTransfer.semi_infinite_polymers",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SemiInfinitePolymers.lean#L41"
           },
           {
-            "label": "KPZErgodicity.backward_polymer_exists_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerExistsUnique.lean"
-          },
-          {
-            "label": "KPZErgodicity.backward_polymer_window_characterization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerWindowCharacterization.lean"
-          },
-          {
-            "label": "KPZErgodicity.backward_polymer_thermodynamic_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerLimits/BackwardPolymerThermodynamicLimits.lean"
+            "label": "KPZErgodicity.semi_infinite_polymers",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerSpeed/SemiInfinitePolymers.lean#L47"
           }
         ]
       }
@@ -1748,21 +1698,32 @@
     {
       "id": "remark-9.2",
       "label": "Remark 9.2",
-      "title": "Backward polymers and Busemann limits",
+      "title": "Mutual singularity of backward polymers at different slopes",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The speed theorem gives distinct full-probability speed events for different slopes. The mutual-singularity consequence and the weak limit on the whole backward path space are not stated separately.",
+        "links": [
+          {
+            "label": "Backward polymer speed",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SemiInfinitePolymers.lean#L41"
+          }
+        ]
       }
     },
     {
       "id": "corollary-9.3",
       "label": "Corollary 9.3",
-      "title": "Backward polymer consequences",
+      "title": "Fixed-slope limits of backward polymers",
+      "summary": "Fixed-slope backward polymer limits",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "For each deterministic slope of the canonical family, one full event gives nonexceptionality and the point- and line-source total-variation limits on fixed windows for all admissible data.",
+        "links": [
+          {
+            "label": "KPZErgodicity.backward_polymer_limits_fixed_slope",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerLimits/BackwardPolymerLimitsFixedSlope.lean#L43"
+          }
+        ]
       }
     },
     {
@@ -1770,8 +1731,8 @@
       "label": "Theorem 9.4",
       "title": "Backward polymer hyperbolicity",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a supplied canonical family away from exceptional slopes, the theorem gives decay of the diameter of past laws, tail triviality and decay of the variation distance to conditioned past laws.",
+        "status": "certified",
+        "scope": "For a canonical family away from exceptional slopes, the theorem gives decay of the diameter of past laws, tail triviality and decay of the variation distance to conditioned past laws.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_hyperbolicity",
@@ -1795,20 +1756,29 @@
     {
       "id": "remark-9.5",
       "label": "Remark 9.5",
-      "title": "Backward polymer hyperbolicity",
+      "title": "Forward polymer laws by time reflection",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "Time reflection of the Green field provides the symmetry used for forward polymer laws. The forward analogue on the semi-infinite path space remains open here.",
+        "links": [
+          {
+            "label": "Green function reflection",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L150"
+          },
+          {
+            "label": "Backward semi-infinite laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SemiInfinitePolymers.lean#L41"
+          }
+        ]
       }
     },
     {
       "id": "remark-9.6",
       "label": "Remark 9.6",
-      "title": "Backward polymer past laws",
+      "title": "Earlier finite-dimensional laws for forward polymers",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed.",
+        "scope": "The correspondence with Lean has not been checked.",
         "links": []
       }
     },
@@ -1818,8 +1788,8 @@
       "title": "Backward polymer finite-dimensional large deviations",
       "summary": "Backward polymer large deviations",
       "coverage": {
-        "status": "supporting",
-        "scope": "A finite-dimensional large-deviation principle on the stated meshes for the signed backward polymer laws of a supplied canonical family.",
+        "status": "certified",
+        "scope": "A finite-dimensional large-deviation principle on the stated meshes for the signed backward polymer laws of a canonical family.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_finite_dimensional_ldp",
@@ -1843,20 +1813,25 @@
     {
       "id": "remark-9.8",
       "label": "Remark 9.8",
-      "title": "Backward polymer large deviations",
+      "title": "Large deviations of the backward-polymer endpoint",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The one-endpoint estimate is a specialization of the finite-dimensional large deviation theorem.",
+        "links": [
+          {
+            "label": "Finite-dimensional large deviations",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean"
+          }
+        ]
       }
     },
     {
       "id": "remark-9.9",
       "label": "Remark 9.9",
-      "title": "Backward polymer stochastic ordering",
+      "title": "Conjectural path large deviations for backward polymers",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
+        "status": "not_in_release",
+        "scope": "The compact-open path upper bound in the remark and the full path large deviation principle remain open in Lean.",
         "links": []
       }
     },
@@ -1866,8 +1841,8 @@
       "title": "Stochastic ordering of backward polymers",
       "summary": "Backward polymer stochastic order",
       "coverage": {
-        "status": "supporting",
-        "scope": "Stochastic ordering in slopes, signs and terminal locations for the specified backward polymer laws of a supplied canonical family.",
+        "status": "certified",
+        "scope": "Stochastic ordering in slopes, signs and terminal locations for the specified backward polymer laws of a canonical family.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_stochastic_order",
@@ -1893,8 +1868,8 @@
       "label": "Lemma 11.1",
       "title": "Markov laws on the quotient path space",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The normalized Green-field evolution on Radon classes gives a time-homogeneous Markov semigroup and quotient path laws. The path laws have continuous realizations under the stated support conditions.",
         "links": [
           {
             "label": "KPZErgodicity.she_markov_laws",
@@ -1918,11 +1893,20 @@
     {
       "id": "remark-11.2",
       "label": "Remark 11.2",
-      "title": "Generic backward polymer speeds",
+      "title": "Feller continuity for admissible initial laws",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "The finite-dimensional law continuity on the finer Gaussian-integrability quotient spaces remains to be proved separately. Lean proves samplewise continuity of the normalized continuous-profile evolution and constructs the Radon-quotient transition semigroup.",
+        "links": [
+          {
+            "label": "Continuous evolution",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Evolution/SHECocycleAux.lean#L22"
+          },
+          {
+            "label": "Markov laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/SheMarkovLaws.lean#L51"
+          }
+        ]
       }
     },
     {
@@ -1931,8 +1915,8 @@
       "title": "Finite speed of generic backward polymers",
       "summary": "Finite generic polymer speed",
       "coverage": {
-        "status": "supporting",
-        "scope": "For an ergodic initial law and supplied stationary extension, generic backward polymer paths have finite speed almost surely.",
+        "status": "certified",
+        "scope": "For an ergodic initial law and a stationary extension, generic backward polymer paths have finite speed almost surely.",
         "links": [
           {
             "label": "KPZErgodicity.generic_polymer_finite_speed",
@@ -1947,8 +1931,8 @@
       "title": "Generic polymer speed law and its support",
       "summary": "Generic polymer speed law",
       "coverage": {
-        "status": "supporting",
-        "scope": "For an ergodic initial law and supplied stationary extension, theorems give the generic speed law, mixture bounds and its essential endpoints.",
+        "status": "certified",
+        "scope": "For an ergodic initial law and a stationary extension, theorems give the generic speed law, mixture bounds and its essential endpoints.",
         "links": [
           {
             "label": "KPZErgodicity.generic_speed_law_properties",
@@ -1974,8 +1958,8 @@
       "label": "Lemma 11.5",
       "title": "One-sided Busemann envelope",
       "coverage": {
-        "status": "supporting",
-        "scope": "For the supplied canonical family, a measurable positive slope parametrizes an almost-sure one-sided envelope.",
+        "status": "certified",
+        "scope": "For the canonical family, a measurable positive slope parametrizes an almost-sure one-sided envelope.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_one_sided_envelope_exists",
@@ -1994,8 +1978,8 @@
       "title": "Spatial increments and generic speed support",
       "summary": "Spatial increments and speed support",
       "coverage": {
-        "status": "supporting",
-        "scope": "For an ergodic initial law and supplied stationary extension, unbounded right speed support gives divergence of the stated spatial increment bound.",
+        "status": "certified",
+        "scope": "For an ergodic initial law and a stationary extension, unbounded right speed support gives divergence of the stated spatial increment bound.",
         "links": [
           {
             "label": "KPZErgodicity.generic_spatial_increment_diverges_of_unbounded_speed_support",
@@ -2022,8 +2006,8 @@
       "title": "Generic polymer deviation bounds",
       "summary": "Generic polymer deviations",
       "coverage": {
-        "status": "supporting",
-        "scope": "For an ergodic initial law and supplied stationary extension, the theorem bounds generic polymer deviations in the stated cases of opposite finite or infinite slopes.",
+        "status": "certified",
+        "scope": "For an ergodic initial law and a stationary extension, the theorem bounds generic polymer deviations in the stated cases of opposite finite or infinite slopes.",
         "links": [
           {
             "label": "KPZErgodicity.generic_polymer_deviations",
@@ -2049,7 +2033,7 @@
       "label": "Lemma 11.8",
       "title": "Finiteness of stationary slopes",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "The deterministic extended slopes of an ergodic initial law for the given SHE model are finite.",
         "links": [
           {
@@ -2062,26 +2046,27 @@
     {
       "id": "lemma-a.1",
       "label": "Lemma A.1",
-      "title": "Hermite functions in Schwartz space",
+      "title": "Hilbert test space and its dense inclusion",
+      "summary": "Separable Hilbert test space",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The Hilbert test space is separable. Its continuous inclusion into the plane $L^2$ space is injective and dense, with the stated action on the Sobolev basis.",
         "links": [
           {
-            "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
+            "label": "HermiteSobolev.separableSpace_H",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Space/SeparableSpaceH.lean#L13"
           },
           {
-            "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
+            "label": "HermiteSobolev.inclusion_properties",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Space/InclusionProperties.lean#L13"
           },
           {
-            "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.inclusion_sobolev_basis",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Space/InclusionSobolevBasis.lean#L18"
           },
           {
-            "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.inclusion_hilbert_schmidt",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Space/InclusionHilbertSchmidt.lean#L15"
           }
         ]
       }
@@ -2089,26 +2074,19 @@
     {
       "id": "lemma-a.2",
       "label": "Lemma A.2",
-      "title": "Schwartz regularity of Hermite creation functions",
+      "title": "Canonical Gaussian law and white noise",
+      "summary": "Canonical Gaussian noise",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The Gaussian law on the dual is unique, and its evaluations extend to white noise on the plane $L^2$ space. The characteristic functional uses the squared $L^2$ norm.",
         "links": [
           {
-            "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
+            "label": "HermiteSobolev.exists_unique_canonical_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Gaussian/ExistsUniqueCanonicalLaw.lean#L18"
           },
           {
-            "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
-          },
-          {
-            "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.exists_white_noise_extension",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Gaussian/ExistsWhiteNoiseExtension.lean#L19"
           }
         ]
       }
@@ -2116,26 +2094,19 @@
     {
       "id": "lemma-a.3",
       "label": "Lemma A.3",
-      "title": "Hermite basis in the Hilbert space",
+      "title": "Continuity of symmetry actions on the dual",
+      "summary": "Symmetries of the canonical dual",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The specified test-space symmetries induce continuous linear automorphisms of the Hilbert dual.",
         "links": [
           {
-            "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
+            "label": "HermiteSobolev.dual_symmetry_continuous",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Symmetry/DualSymmetryContinuous.lean#L18"
           },
           {
-            "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
-          },
-          {
-            "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.exists_unique_dual_automorphisms",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Symmetry/ExistsUniqueDualAutomorphisms.lean#L18"
           }
         ]
       }
@@ -2143,26 +2114,15 @@
     {
       "id": "proposition-a.4",
       "label": "Proposition A.4",
-      "title": "Plane Hermite Hilbert basis",
+      "title": "Gaussian mixing from decaying evaluation correlations",
+      "summary": "Gaussian strong mixing",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "A measure-preserving dual automorphism with vanishing evaluation correlations is strongly mixing on the completed canonical space.",
         "links": [
           {
-            "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
-          },
-          {
-            "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.strongly_mixing_of_evaluation_correlations",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Mixing/StronglyMixingOfEvaluationCorrelations.lean#L21"
           }
         ]
       }
@@ -2170,26 +2130,15 @@
     {
       "id": "proposition-a.5",
       "label": "Proposition A.5",
-      "title": "Hermite basis properties for the plane",
+      "title": "Canonical realization of the white-noise setting",
+      "summary": "Canonical model of the standing assumptions",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The canonical Gaussian space and dual symmetries give a complete realization of the probability-space assumptions. The sigma-algebra generated by white noise after completion is the whole field of this realization.",
         "links": [
           {
-            "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
-          },
-          {
-            "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
-          },
-          {
-            "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
+            "label": "HermiteSobolev.exists_probability_space_model",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/ProbabilitySpace/ExistsProbabilitySpaceModel.lean#L30"
           }
         ]
       }
@@ -2199,8 +2148,8 @@
       "label": "Lemma B.1",
       "title": "Integrable edge bounds and cocycle shape",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The coordinate moment hypothesis implies integrability of the edge drifts. The moment conditions give sublinear centered cocycle error on growing norm windows for every positive radius on one full event.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixB.integrable_edges",
@@ -2226,8 +2175,8 @@
       "label": "Lemma C.1",
       "title": "Green-function comparison principle",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "On a common full event the Green field satisfies the ordered point comparisons and the two pairs of weighted half-line comparisons.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.comparison_principle",
@@ -2253,8 +2202,8 @@
       "label": "Lemma C.2",
       "title": "Local total-variation and density-deficit bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The localized density deficit bounds the signed event supremum, which bounds half the unhalved variation norm.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.total_variation_local_bound",
@@ -2280,8 +2229,8 @@
       "label": "Lemma C.3",
       "title": "Conditional cocycle law under shifted probability",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The conditional cocycle law under independently sampled initial data holds on the full-measure physical-path domain, with the relevant integrals explicitly defined.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixCExtension.conditional_cocycle_law",
@@ -2303,8 +2252,8 @@
       "label": "Proposition C.4",
       "title": "Unique ergodic extension of the cocycle law",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The consistent projections have a unique probability extension. It is invariant under all real shifts and ergodic when the initial state law satisfies the stated ergodicity criterion.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixCExtension.exists_unique_extension",
@@ -2330,8 +2279,8 @@
       "label": "Lemma D.1",
       "title": "Full-support complete separable metric structure",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The stated bounded metric on full-support Radon measures is complete and separable and induces the vague subspace topology, with the required convergence-determining test family.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixD.full_support_complete_separable_metric",
@@ -2351,11 +2300,16 @@
     {
       "id": "remark-d.2",
       "label": "Remark D.2",
-      "title": "Topology on the space of initial data",
+      "title": "Degeneracy of the measure quotient when zero is included",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "certified",
+        "scope": "In the scaling quotient of all nonnegative Radon measures, every neighborhood of the zero class contains every class.",
+        "links": [
+          {
+            "label": "Zero-class neighborhoods",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/ZeroClassNeighborhood.lean#L17"
+          }
+        ]
       }
     },
     {
@@ -2363,8 +2317,8 @@
       "label": "Lemma D.3",
       "title": "Polish topology on the Radon quotient",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The Radon scaling quotient is Polish and homeomorphic to a closed subspace of the cemetery extension. The pullback metric is complete and separable and induces its quotient topology.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixD.quotient_polish_and_pullback_metric",
@@ -2388,22 +2342,15 @@
     {
       "id": "lemma-d.4",
       "label": "Lemma D.4",
-      "title": "Metric structure for the initial-data class",
+      "title": "Borel set of Radon measures with positive continuous densities",
+      "summary": "Measurability of the density class",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Radon measures with strictly positive continuous Lebesgue densities form a Borel set for the vague topology.",
         "links": [
           {
-            "label": "KPZErgodicity.AppendixD.cicm_metric_adapter",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/CicmMetricAdapter.lean"
-          },
-          {
             "label": "KPZErgodicity.AppendixD.positive_continuous_density_borel",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityBorel.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixD.positiveContinuousDensityClass",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityClass.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityBorel.lean#L18"
           }
         ]
       }
@@ -2413,8 +2360,8 @@
       "label": "Lemma E.1",
       "title": "Existence of stationary Markovian lifts",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Every stationary state law has a unique Markovian invariant lift. Conversely the state marginal of a Markovian invariant lift is stationary.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixE.markovian_lift_exists_unique",
@@ -2440,8 +2387,8 @@
       "label": "Lemma E.2",
       "title": "Invariant graph laws and Markovian graphs",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Invariant graphs give invariant joint laws, with ergodicity under the stated noise or ambient ergodicity conditions. Equal joint graph laws imply almost-sure equality. A Markovian invariant graph has a stationary totally ergodic state law and is unique among Markovian graphs with that law.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixE.invariant_graph_law",
@@ -2467,24 +2414,16 @@
       "label": "Proposition E.3",
       "title": "Synchronization implies uniqueness of invariant graphs",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Sampled pullback synchronization on a basin of full stationary mass gives a Markovian graph with that stationary law. All ambient-measurable invariant graphs with that same law agree with it almost surely.",
         "links": [
           {
-            "label": "KPZErgodicity.AppendixE.synchronization_implies_uniqueness_on",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniquenessOn.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixE.WhiteNoiseBase.has_sampled_visits_on_of_is_mixing_on",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/WhiteNoiseBaseHasSampledVisitsOnOfIsMixingOn.lean"
-          },
-          {
-            "label": "KPZErgodicity.AppendixE.synchronization_implies_noise_measurable_uniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesNoiseMeasurableUniqueness.lean"
-          },
-          {
             "label": "KPZErgodicity.AppendixE.synchronization_implies_uniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniqueness.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniqueness.lean#L17"
+          },
+          {
+            "label": "KPZErgodicity.AppendixE.synchronization_implies_uniqueness_on",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniquenessOn.lean#L25"
           }
         ]
       }

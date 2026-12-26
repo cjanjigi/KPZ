@@ -95,10 +95,10 @@
     {
       "id": "2.1-2.4",
       "label": "§§2.1–2.4",
-      "title": "Convex classes, extreme points, and sufficient fields",
+      "title": "Convex measurable spaces and extreme points",
       "coverage": {
-        "status": "supporting",
-        "scope": "Core definitions for barycentres, convex classes, extreme points, simplexes and measure-class field equivalence. For the all-probabilities examples, the point-mass and simplex direction uses countable generation, with more general zero–one probability statements available separately.  ·",
+        "status": "restricted",
+        "scope": "Core definitions for barycentres, convex classes, extreme points, simplexes and measure-class field equivalence. For the all-probabilities examples, the point-mass and simplex direction uses countable generation, with more general zero–one probability statements available separately.",
         "links": [
           {
             "label": "Reading definitions",
@@ -114,10 +114,10 @@
     {
       "id": "theorem-3.1",
       "label": "Theorem 3.1",
-      "title": "Unique decomposition into extreme H-sufficient laws",
+      "title": "Unique mixture of extreme laws under H-sufficiency",
       "coverage": {
         "status": "certified",
-        "scope": "For a separable class with an H-sufficient field, the extreme laws form a measurable set and each law has a unique representing probability supported there. Convexity gives a simplex. Extremality is equivalent to triviality on the H-sufficient field.  ·  ·",
+        "scope": "For a separable class with an H-sufficient field, the extreme laws form a measurable set and each law has a unique representing probability supported there. Convexity gives a simplex. Extremality is equivalent to triviality on the H-sufficient field.",
         "links": [
           {
             "label": "Unique representation",
@@ -170,7 +170,7 @@
       "title": "Averaging H-sufficient statistics",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.",
+        "scope": "The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.",
         "links": [
           {
             "label": "Lean statement",
@@ -184,8 +184,8 @@
       "label": "Theorem 3.4",
       "title": "Sufficient statistics and Markov semigroups",
       "coverage": {
-        "status": "supporting",
-        "scope": "H-sufficiency for countable invariant kernel families and measurable real-parameter Markov semigroups and groups under the stated sufficiency and preservation hypotheses.  ·  ·",
+        "status": "certified",
+        "scope": "On a countably generated space, invariance and preservation of the conditional expectations give H-sufficiency for a countable kernel family, a jointly measurable real-parameter semigroup, or a jointly measurable real-parameter group.",
         "links": [
           {
             "label": "Countable families",
@@ -217,16 +217,20 @@
       "label": "§§4.1–4.4 and Lemma 4.1",
       "title": "Asymptotic sufficiency and limiting kernels",
       "coverage": {
-        "status": "supporting",
-        "scope": "Support systems, asymptotic sufficiency and a sufficient limit kernel. A standard Borel specialization supplies support systems for the applications.  ·",
+        "status": "certified",
+        "scope": "On a B-space, almost-sure convergence of the conditional expectations of bounded measurable tests gives asymptotic sufficiency and a sufficient limit kernel. The row-limit result for extreme laws uses a countable family of tests.",
         "links": [
           {
-            "label": "Standard Borel support system",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/SupportSystem/IsBSpaceOfStandardBorelSpace.lean"
+            "label": "Conditional limits",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/AsymptoticSufficiency/AsymptoticallySufficientOfConditionalLimits.lean#L20"
           },
           {
             "label": "Sufficient limit kernel",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/AsymptoticSufficiency/ExistsSufficientKernelOfConditionalLimits.lean"
+          },
+          {
+            "label": "Row limits under extreme laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Limits/AsymptoticSufficiency/ExistsRowLimitOfExtremePoint.lean#L20"
           }
         ]
       }
@@ -246,8 +250,8 @@
       "label": "Theorem 5.1",
       "title": "Tail sufficiency and decomposition of Gibbs measures",
       "coverage": {
-        "status": "supporting",
-        "scope": "The tail of a specification on a B-space is H-sufficient when the index set has a countable cofinal family. The kernels are asymptotically H-sufficient along each increasing cofinal sequence. Companion results give unique extremal Gibbs mixtures and characterize extremality by tail triviality.  ·  ·",
+        "status": "certified",
+        "scope": "On a B-space, the tail of a specification with a countable cofinal family is H-sufficient. The specification kernels are asymptotically H-sufficient along each increasing cofinal sequence, with non-strict directedness in the corrected formulation. Every Gibbs law has a unique mixture of extreme Gibbs laws, and the extreme laws are exactly the tail-trivial ones.",
         "links": [
           {
             "label": "Tail H-sufficiency",
@@ -269,15 +273,19 @@
       "label": "Lemma 6.1 and its corollary",
       "title": "Cesàro averages and invariant-law decomposition",
       "coverage": {
-        "status": "supporting",
-        "scope": "For one measurable shift on a B-space, the Cesàro kernels converge almost surely under each invariant law to a common H-sufficient kernel. The kernel gives the unique ergodic decomposition.  ·",
+        "status": "certified",
+        "scope": "For one measurable shift on a B-space, the Cesàro kernels converge almost surely under each invariant law to a common H-sufficient kernel. In the corrected corollary, a class closed under barycentres and preserved by the shift inherits H-sufficiency for its invariant laws from the shift-invariant part of a shift-stable H-sufficient field.",
         "links": [
           {
             "label": "Cesàro limit",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L283"
           },
           {
-            "label": "Decomposition kernel",
+            "label": "H-sufficiency under one shift",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Frozen/Shift/Shift/HsufficientInvariantsOfShiftStable.lean#L20"
+          },
+          {
+            "label": "Ergodic decomposition",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L73"
           }
         ]
@@ -289,7 +297,7 @@
       "title": "Invariant measures under group actions",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Countable-group and locally compact group extensions are outside the finished scope.",
+        "scope": "Countable-group and locally compact group extensions are outside the formalized scope.",
         "links": []
       }
     },
@@ -299,7 +307,7 @@
       "title": "Weighted shifts and cone fixed points",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Weighted shifts and cone fixed points are outside the selected scope.",
+        "scope": "Weighted shifts and cone fixed points are outside the formalized scope.",
         "links": []
       }
     },
@@ -326,10 +334,10 @@
     {
       "id": "theorem-9.1",
       "label": "Theorem 9.1",
-      "title": "Markov laws on countable index sets",
+      "title": "H-sufficiency of the first-time coordinate and the past tail",
       "coverage": {
-        "status": "supporting",
-        "scope": "For a countable time order with standard Borel state spaces, the least-time coordinate generates an H-sufficient field when there is a least time. For a nonempty order without a least time, the past tail is H-sufficient and the splicing kernels along decreasing coinitial sequences are asymptotically H-sufficient.  ·",
+        "status": "restricted",
+        "scope": "For a countable time order with standard Borel state spaces, the least-time coordinate generates an H-sufficient field when there is a least time. For a nonempty order without a least time, the past tail is H-sufficient and the splicing kernels along decreasing coinitial sequences are asymptotically H-sufficient.",
         "links": [
           {
             "label": "Least time",
@@ -348,7 +356,7 @@
       "title": "Entrance and exit laws",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Entrance and exit law theory is outside the selected scope.",
+        "scope": "Entrance and exit law theory is outside the formalized scope.",
         "links": []
       }
     },
@@ -358,7 +366,7 @@
       "title": "Excessive measures and birth–death processes",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Excessive measures, random birth and death, and their decomposition are outside the selected scope.",
+        "scope": "Excessive measures, random birth and death, and their decomposition are outside the formalized scope.",
         "links": []
       }
     },
@@ -367,12 +375,16 @@
       "label": "Theorem 12.1 and §12.2",
       "title": "Stationary Markov laws and ergodic decomposition",
       "coverage": {
-        "status": "supporting",
-        "scope": "Lean proves H-sufficiency of the invariant past tail in integer and real time. For real-time stationary Markov laws on standard Borel states, rational restriction gives a convex measurable isomorphism. With Polish state space and a continuous realization, extremality of the stationary distribution is equivalent to ergodicity of the continuous shift.  ·  ·  ·",
+        "status": "restricted",
+        "scope": "For standard Borel states in discrete time and for jointly measurable real-time semigroups, Lean proves H-sufficiency of the invariant past tail and unique decomposition into extreme stationary Markov laws. In real time the tail uses events invariant almost surely under each shift for each law. Restriction to rational times is a convex measurable isomorphism. A continuous-path theorem gives the ergodicity criterion for the continuous shift.",
         "links": [
           {
             "label": "Integer-time tail",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L187"
+          },
+          {
+            "label": "Integer-time mixture",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L218"
           },
           {
             "label": "Real-time tail",
@@ -381,6 +393,10 @@
           {
             "label": "Rational restriction",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L322"
+          },
+          {
+            "label": "Real-time mixture",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Theorems.lean#L382"
           },
           {
             "label": "Continuous flow",
@@ -392,10 +408,10 @@
     {
       "id": "12.3-and-theorems-12.2-12.3",
       "label": "§12.3 and Theorems 12.2–12.3",
-      "title": "Stationary excessive functions",
+      "title": "Stationary excessive measures and functions",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Stationary excessive functions are outside the selected scope.",
+        "scope": "Stationary excessive functions are outside the formalized scope.",
         "links": []
       }
     }
@@ -405,11 +421,6 @@
       "from": "theorem-3.1",
       "to": "theorem-3.2",
       "evidence": "Theorem 3.2, proof"
-    },
-    {
-      "from": "lemma-3.1",
-      "to": "theorem-3.4",
-      "evidence": "Theorem 3.4, proof"
     },
     {
       "from": "4.1-4.4-and-lemma-4.1",
@@ -428,6 +439,11 @@
     },
     {
       "from": "theorem-3.4",
+      "to": "lemma-6.1-and-its-corollary",
+      "evidence": "Lemma 6.1 and its corollary, proof"
+    },
+    {
+      "from": "lemma-3.1",
       "to": "lemma-6.1-and-its-corollary",
       "evidence": "Lemma 6.1 and its corollary, proof"
     },

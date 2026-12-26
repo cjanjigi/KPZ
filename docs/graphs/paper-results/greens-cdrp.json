@@ -121,8 +121,8 @@
       "label": "Theorem 2.1",
       "title": "CDRP Green field existence and mild uniqueness",
       "coverage": {
-        "status": "supporting",
-        "scope": "The normalized Green field is constructed with positivity, noise measurability, and dyadic chaos agreement on a common event. Mild uniqueness fixes the initial point and a nonzero inverse temperature and uses the adapted Walsh $L^2$ class.",
+        "status": "certified",
+        "scope": "One continuous normalized field on ordered space-time pairs and all real inverse temperatures is measurable from the noise and on fixed time slabs. On a common full-probability event it is positive, agrees with the dyadic chaos construction, and is one on the time diagonal and at zero inverse temperature. For fixed initial point and nonzero inverse temperature, mild uniqueness is in the jointly measurable, adapted Walsh $L^2$ class, with indistinguishability for almost surely continuous solutions.",
         "links": [
           {
             "label": "GreensCDRP.GreensFunction.Reading.exists_regular_green_ratio",
@@ -148,8 +148,8 @@
       "label": "Proposition 2.2",
       "title": "CDRP Green function noise symmetries",
       "coverage": {
-        "status": "supporting",
-        "scope": "Covariance of the Green field under shifts, reflection, shear, scaling and inverse-temperature negation, for transformations acting on the noise as specified.",
+        "status": "certified",
+        "scope": "Covariance of both kernels under shifts, time and space reflections, shears, scalings, and inverse-temperature negation. Each prescribed measure-preserving transformation acts on the noise as specified. Its covariance holds simultaneously in the endpoint and inverse-temperature parameters.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_scaling_covariance",
@@ -179,8 +179,8 @@
       "label": "Corollary 2.3",
       "title": "CDRP terminal-shift invariance and path stationarity",
       "coverage": {
-        "status": "supporting",
-        "scope": "Terminal shifts follow from shear covariance and give stationarity of the terminal path under the stated symmetries.",
+        "status": "certified",
+        "scope": "A shear about the initial time implements terminal translation. A family of measure-preserving noise shears about that time gives stationarity in law of the continuous terminal path.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_terminal_shift_of_shear",
@@ -202,8 +202,8 @@
       "label": "Remark 2.4",
       "title": "Dirac endpoints belong to the admissible measure class",
       "coverage": {
-        "status": "supporting",
-        "scope": "A point mass at one endpoint satisfies the endpoint-pair admissibility criterion with the opposite measure in the stated initial-data class.",
+        "status": "certified",
+        "scope": "A point mass at either endpoint gives an admissible pair whenever the opposite measure is in the initial-measure class. This holds for every nonnegative polynomial exponent in the admissibility condition.",
         "links": [
           {
             "label": "GreensCDRP.dirac_endpoints_mem_icmm",
@@ -217,9 +217,13 @@
       "label": "Theorem 2.5",
       "title": "CDRP evolution of admissible initial measures",
       "coverage": {
-        "status": "supporting",
-        "scope": "Initial-condition superposition, finiteness and divergence at the Gaussian-integrability threshold, and the corresponding initial limits.",
+        "status": "certified",
+        "scope": "On one full-probability event, Lean proves positivity and finiteness for admissible pairs, preservation of the initial-measure class, divergence above the Gaussian-integrability threshold for nonzero locally finite measures, local Hölder regularity, the semigroup law, and the initial traces for functions and measures.",
         "links": [
+          {
+            "label": "GreensCDRP.GreensFunction.Reading.superposition_initial_conditions_ae",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L219"
+          },
           {
             "label": "GreensCDRP.superposition_initial_conditions_ae",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/Combined.lean"
@@ -249,7 +253,7 @@
       "title": "Comparison with prior initial-data results",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Literature comparison",
+        "scope": "Comparison with earlier initial-data results.",
         "links": []
       }
     },
@@ -259,7 +263,7 @@
       "title": "Comparison with prior initial-data results",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Literature comparison",
+        "scope": "Comparison with earlier boundary regularity for Hölder initial data.",
         "links": []
       }
     },
@@ -268,8 +272,8 @@
       "label": "Theorem 2.8",
       "title": "Joint continuity of CDRP superposition maps",
       "coverage": {
-        "status": "supporting",
-        "scope": "Almost-sure joint continuity of forward and backward superposition in the specified initial-data topologies.",
+        "status": "certified",
+        "scope": "Joint continuity of both the forward and backward superposition maps in inverse temperature, initial data, and the two times. The measure-to-measure and function-to-function maps include the diagonal. The measure-to-function maps require positive duration.",
         "links": [
           {
             "label": "GreensCDRP.superposition_joint_continuous_ae",
@@ -283,8 +287,8 @@
       "label": "Corollary 2.9",
       "title": "Joint continuity of the KPZ height",
       "coverage": {
-        "status": "supporting",
-        "scope": "Almost-sure continuity of the Hopf–Cole height in inverse temperature, initial height and ordered times.",
+        "status": "certified",
+        "scope": "On a full-probability event the Hopf–Cole height map is jointly continuous in inverse temperature, initial height, and ordered times, including the initial-time diagonal.",
         "links": [
           {
             "label": "GreensCDRP.kpz_height_continuous_ae",
@@ -298,9 +302,18 @@
       "label": "Remark 2.10",
       "title": "Whole-field Hopf–Cole uniqueness comparison",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed. Fixed-data mild uniqueness is proved. Correspondence with the whole-field Hopf–Cole uniqueness claim remains open.",
-        "links": []
+        "status": "supporting",
+        "scope": "Lean proves fixed-data mild uniqueness for deterministic admissible measures, including the exponential of an admissible initial height, and joint continuity of the height map. The whole-field indistinguishability conclusion is separate.",
+        "links": [
+          {
+            "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean"
+          },
+          {
+            "label": "GreensCDRP.GreensFunction.Reading.height_continuous_ae",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L269"
+          }
+        ]
       }
     },
     {
@@ -308,9 +321,14 @@
       "label": "Remark 2.11",
       "title": "Feller property comparison for the KPZ solution map",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed. Almost-sure continuity of the KPZ solution map is proved. Correspondence with the Feller property in the paper remains open.",
-        "links": []
+        "status": "supporting",
+        "scope": "Lean proves almost-sure joint continuity of the KPZ solution map. The separate bounded-continuous-observable expectation limit in the Feller statement has no linked declaration.",
+        "links": [
+          {
+            "label": "GreensCDRP.GreensFunction.Reading.height_continuous_ae",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L269"
+          }
+        ]
       }
     },
     {
@@ -318,8 +336,8 @@
       "label": "Proposition 2.12",
       "title": "Asymptotic slope preservation for the KPZ height",
       "coverage": {
-        "status": "supporting",
-        "scope": "The KPZ height evolution preserves the asymptotic slopes for the stated initial heights.",
+        "status": "certified",
+        "scope": "On one full-probability event, both the forward and backward height evolutions preserve the two asymptotic slopes for all initial heights in the stated slope class.",
         "links": [
           {
             "label": "GreensCDRP.kpz_height_preserves_asymptotic_slopes_ae",
@@ -333,8 +351,8 @@
       "label": "Theorem 2.13",
       "title": "Existence and uniqueness of CDRP point-to-point polymer laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "Continuous point-to-point polymer laws have existence and uniqueness on a common full event, with the specified finite-dimensional laws.",
+        "status": "certified",
+        "scope": "Common-event existence and uniqueness with the prescribed finite-dimensional laws, endpoint pinning and path Hölder support below order $1/2$, conditional segment laws, and weak continuity in both endpoints and inverse temperature at fixed times.",
         "links": [
           {
             "label": "GreensCDRP.existsUnique_p2pPolymer_ae",
@@ -364,8 +382,8 @@
       "label": "Theorem 2.14",
       "title": "Existence and characterization of CDRP endpoint-measure polymer laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "The endpoint-measure mixture is constructed and characterized for endpoint pairs in the stated admissible class. The point-to-point laws used in the mixture are constructed in the preceding theorem.",
+        "status": "certified",
+        "scope": "For each admissible endpoint pair, the point-to-point laws give a unique mixture with the stated finite-dimensional laws. The other declarations give Hölder support, Dirac endpoint pinning, the conditional segment law, and the total variation bound.",
         "links": [
           {
             "label": "GreensCDRP.existsUnique_m2mPolymer_with_finiteDimLaw_ae",
@@ -395,8 +413,8 @@
       "label": "Theorem 2.15",
       "title": "Regularity of CDRP polymer laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "Weak continuity for Dirac endpoints, interior and boundary expectation tests, and total variation convergence under the corresponding endpoint hypotheses.",
+        "status": "certified",
+        "scope": "At fixed times, there is joint weak continuity in inverse temperature, the location of one Dirac endpoint, and the opposite admissible initial measure. Total variation convergence requires convergence in the initial-measure topology and vague convergence of the variation measures to zero. Interior tests are bounded Borel functions. Boundary tests are compactly supported continuous functions.",
         "links": [
           {
             "label": "GreensCDRP.continuous_m2mPolymer_dirac_ae",
@@ -423,7 +441,7 @@
       "title": "Strict total positivity of the CDRP Green function",
       "coverage": {
         "status": "certified",
-        "scope": "Strict positivity of the Green determinant for positive finite rank and strictly ordered endpoint vectors, simultaneously on one full-probability event.",
+        "scope": "The Green determinant is strictly positive simultaneously for all positive finite ranks, strictly ordered endpoint vectors, $s<t$, and all real inverse temperatures.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_strict_total_positivity_ae",
@@ -443,10 +461,10 @@
     {
       "id": "proposition-2.17",
       "label": "Proposition 2.17",
-      "title": "Stochastic monotonicity of CDRP polymer measures",
+      "title": "Stochastic monotonicity of one-sided endpoint-measure polymers",
       "coverage": {
-        "status": "supporting",
-        "scope": "Stochastic comparison of the point-to-point polymer laws for ordered endpoint pairs at the same times and inverse temperature.",
+        "status": "certified",
+        "scope": "Increasing the initial Dirac endpoint with a common terminal measure in the initial-measure class increases the path law in stochastic order. The corresponding comparison holds for increasing the terminal Dirac endpoint with a common initial measure.",
         "links": [
           {
             "label": "GreensCDRP.polymer_stochastic_monotonicity_ae",
@@ -460,9 +478,13 @@
       "label": "Lemma 3.1",
       "title": "CDRP chaos covariance under noise symmetries",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The chaos variables satisfy shift, time and space reflection, shear, scaling, and sign-change covariance with the stated noise actions at fixed positive durations. The declarations also give equal laws in finite families.",
         "links": [
+          {
+            "label": "GreensCDRP.chaos_negation_covariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovNegation.lean"
+          },
           {
             "label": "GreensCDRP.chaos_shift_covariance",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovShift.lean"
@@ -491,8 +513,8 @@
       "label": "Lemma 3.2",
       "title": "CDRP chaos moment bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The centered endpoint moment envelope is finite for all real moment orders and scales from inverse temperature $\\beta$ to one at horizon $T\\beta^4$.",
         "links": [
           {
             "label": "GreensCDRP.chaos_moment_bound",
@@ -507,7 +529,7 @@
       "title": "Asymptotics of CDRP chaos moments",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Cited moment asymptotic",
+        "scope": "Discussion of a cited Lyapunov exponent.",
         "links": []
       }
     },
@@ -516,8 +538,8 @@
       "label": "Lemma 3.4",
       "title": "Spatial increment moments of the CDRP chaos",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For $p>2$ the spatial increment moment is bounded by the envelope times $C(p)$, the $p$th power of the absolute inverse temperature, and the $p/2$ power of the spatial displacement.",
         "links": [
           {
             "label": "GreensCDRP.chaos_spatial_increment_moment_le",
@@ -531,9 +553,13 @@
       "label": "Lemma 3.5",
       "title": "Inverse-temperature increment moments of the CDRP chaos",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The corrected estimate uses exponential factor $e^{C\\beta_1^4 t}$ for $p\\ge 2$. The original displayed form follows for $p\\ge 4$.",
         "links": [
+          {
+            "label": "GreensCDRP.normalized_chaos_temperature_increment_fourth_le",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Chaos/Moment/TemperatureFourth.lean#L119"
+          },
           {
             "label": "GreensCDRP.chaos_inverse_temperature_increment_moment_le",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/ChaosInverseTemperatureIncrementMomentLe.lean"
@@ -546,8 +572,8 @@
       "label": "Lemma 3.6",
       "title": "Time increment moments of the CDRP chaos",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The time increment bounds use the moment envelope at inverse temperature $\\beta$. The moment powers in the time increment are $p/14$ on the full time box and $p/4$ for a lower gap $0<\\delta\\le 1$.",
         "links": [
           {
             "label": "GreensCDRP.chaos_time_increment_moment_le_min_gap_lt_one",
@@ -565,8 +591,8 @@
       "label": "Proposition 3.7",
       "title": "Endpoint increment moments of the CDRP chaos",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The endpoint increment estimates cover equal and differing inverse temperatures, reciprocal increments, and positive time gaps. The corrected mixed-temperature and reciprocal estimates use a temperature window of radius $B\\ge 1$.",
         "links": [
           {
             "label": "GreensCDRP.chaos_endpoint_increment_moment_le",
@@ -580,9 +606,17 @@
       "label": "Proposition 3.8",
       "title": "Hölder moment bounds for the normalized CDRP Green field",
       "coverage": {
-        "status": "supporting",
-        "scope": "Includes fixed-temperature bounds with explicit moment-envelope factors",
+        "status": "certified",
+        "scope": "A unique continuous version has the variable-temperature Hölder and reciprocal Hölder moment bounds. The fixed-temperature bounds use the corrected moment envelopes in the guide.",
         "links": [
+          {
+            "label": "GreensCDRP.isNormalizedGreenField_ae_eq_of_same_noise",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/IsNormalizedGreenFieldAeEqOfSameNoise.lean"
+          },
+          {
+            "label": "GreensCDRP.normalizedGreenField_inv_holder_moment_le",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldInvHolderMomentLe.lean"
+          },
           {
             "label": "GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_v2",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureV2.lean"
@@ -619,8 +653,8 @@
       "label": "Lemma 3.9",
       "title": "Noise-slab measurability and version uniqueness for mild solutions",
       "coverage": {
-        "status": "supporting",
-        "scope": "Slab measurability and fixed-data indistinguishability for continuous mild solutions",
+        "status": "certified",
+        "scope": "Fixed-parameter noise-slab measurability, including the diagonal, and indistinguishability from fixed-data continuous mild solutions, including at zero inverse temperature.",
         "links": [
           {
             "label": "GreensCDRP.isRnField_noiseFiltration_version",
@@ -634,8 +668,8 @@
       "label": "Corollary 3.10",
       "title": "Supremum moment bounds for the normalized CDRP Green field and its reciprocal",
       "coverage": {
-        "status": "supporting",
-        "scope": "Includes fixed-temperature bounds with an additive constant for the diagonal",
+        "status": "certified",
+        "scope": "Positive and negative supremum moment estimates on temperature windows and at fixed inverse temperature, with an additive diagonal term in the fixed-temperature bounds. Lean also proves almost-sure subquartic growth and the Hölder seminorm growth estimate with time exponent below $1/4$, space exponent below $1/2$, and inverse-temperature exponent below one.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_sup_and_reciprocal_sup_moments_le_v2",
@@ -661,8 +695,8 @@
       "label": "Remark 3.11",
       "title": "Quartic growth bounds for the normalized CDRP Green field",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "On a common full-probability event the field has a quartic upper bound and reciprocal quartic lower bound in the two spatial endpoints, uniformly on bounded time and inverse-temperature windows.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_quartic_bounds_ae",
@@ -677,7 +711,7 @@
       "title": "CDRP Chapman–Kolmogorov identity",
       "coverage": {
         "status": "certified",
-        "scope": "CDRP Chapman–Kolmogorov identity and integrability of the kernel product on one common full-probability event.",
+        "scope": "The Green kernel satisfies Chapman–Kolmogorov with integrable kernel products for all ordered times and all inverse temperatures on a common full-probability event.",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_chapman_kolmogorov",
@@ -689,11 +723,19 @@
     {
       "id": "lemma-4.1",
       "label": "Lemma 4.1",
-      "title": "Brownian bridge laws and the zero-temperature polymer law",
+      "title": "Brownian bridge moment bounds and centering",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "For $p>1$ Lean proves the Brownian bridge increment and supremum moment bounds. Subtracting the line joining the endpoints gives the zero-endpoint bridge law. The Brownian coordinate law is constructed, and the bridge is identified as the point-to-point polymer at zero inverse temperature.",
         "links": [
+          {
+            "label": "GreensCDRP.brownianBridgeFiniteDim_increment_moment_le",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/FiniteDimIncrementMoment.lean"
+          },
+          {
+            "label": "GreensCDRP.brownianBridge_sup_moment_le",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/SupMoment.lean"
+          },
           {
             "label": "PathLaws.brownianBridgeLaw_endpoints_ae",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/Brownian/BrownianBridgeLawEndpointsAe.lean"
@@ -722,8 +764,8 @@
       "label": "Lemma 4.2",
       "title": "Finite-dimensional density bounds for CDRP point-to-point polymers",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "On bounded time and inverse-temperature windows, Lean proves the finite-dimensional density relative to the Brownian bridge, with the stated lower and upper product bounds in terms of the quartic endpoint weights.",
         "links": [
           {
             "label": "GreensCDRP.p2pFiniteDim_rnDeriv_bounds_ae",
@@ -737,8 +779,8 @@
       "label": "Lemma 4.3",
       "title": "Hölder seminorm moment bounds for CDRP point-to-point polymers",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Lean proves the centered path Hölder seminorm estimate on every positive-duration interval in the stated windows. The corrected uncentered estimate has a constant depending on a positive lower bound for the interval duration.",
         "links": [
           {
             "label": "GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_le_ae",
@@ -757,17 +799,17 @@
       "title": "Mixing and support heuristics for polymer paths",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Heuristic discussion of mixing and support",
+        "scope": "Heuristic discussion of mixing and unbounded support.",
         "links": []
       }
     },
     {
       "id": "proposition-5.1",
       "label": "Proposition 5.1",
-      "title": "Weak and total-variation convergence of CDRP polymer laws",
+      "title": "Partition function and polymer law convergence",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Partition functions converge under vague convergence with the stated Gaussian tail bound, including varying times and inverse temperature. Weak path-law convergence at fixed times allows the critical Gaussian exponent in part (ii). The corrected total variation criterion in part (iii) requires a strictly subcritical Gaussian exponent.",
         "links": [
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_tendsto_of_tendstoVaguely",
@@ -797,8 +839,8 @@
       "label": "Proposition 5.2",
       "title": "Karlin–McGregor identity and CDRP Green-function positivity",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The forward and backward Karlin–McGregor identities and both determinant positivity claims hold on a common full-probability event. The corrected backward identity requires no collision on $[r,t]$. The forward identity uses $[s,r]$.",
         "links": [
           {
             "label": "GreensCDRP.karlin_mcgregor_and_strict_total_positivity_ae",
@@ -829,7 +871,7 @@
       "title": "Stochastic heat equation existence and uniqueness",
       "coverage": {
         "status": "not_in_release",
-        "scope": "Not in this snapshot as a standalone Bertini–Cancrini theorem.",
+        "scope": "The standalone Bertini–Cancrini theorem is outside this snapshot.",
         "links": []
       }
     },
@@ -839,7 +881,7 @@
       "title": "Stochastic heat equation superposition for admissible initial measures",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean. The direct mild-solution theorem for admissible deterministic measures supplies the result used here. The cited Chen–Dalang theorem has no separate formalization in this snapshot.",
+        "scope": "Lean proves existence and uniqueness for deterministic admissible measure data in the adapted Walsh $L^2$ class. The cited Chen–Dalang theorem includes a separate stochastic-convolution continuity condition.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
@@ -851,10 +893,10 @@
     {
       "id": "lemma-a.3",
       "label": "Lemma A.3",
-      "title": "Existence of a continuous mild CDRP Green function",
+      "title": "Existence and uniqueness of a continuous mild CDRP Green function",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "restricted",
+        "scope": "At each fixed initial point and real inverse temperature, Lean proves continuous mild existence, indistinguishability in the adapted Walsh $L^2$ class, and pointwise agreement with the chaos series in the natural slab filtration.",
         "links": [
           {
             "label": "GreensCDRP.exists_continuous_mild_greenFunction",
@@ -869,7 +911,7 @@
       "title": "Continuous mild solutions for random initial data with exponential moment bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "scope": "For nonnegative random continuous data with the stated exponential moment and admissibility hypotheses, Lean proves continuous mild superposition through the initial time and uniqueness in the adapted Walsh $L^2$ class. The cited Bertini–Giacomin theorem additionally states an exponential second-moment bound for the solution.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_and_ae_continuousOn_Ici_of_exponentially_bounded_initial_moments",
@@ -897,10 +939,10 @@
     {
       "id": "lemma-a.5",
       "label": "Lemma A.5",
-      "title": "Mild-solution and continuity properties of CDRP superposition",
+      "title": "Mild-solution uniqueness for CDRP superposition",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "restricted",
+        "scope": "Lean proves that superposition gives the unique continuous mild solution in the adapted Walsh $L^2$ class for deterministic admissible measures and nonnegative random continuous densities with the stated moment, admissibility, and filtration hypotheses.",
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
@@ -930,8 +972,8 @@
       "label": "Theorem B.1",
       "title": "Isotropic and anisotropic Kolmogorov–Chentsov continuity criteria",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Lean proves the dyadic extension and continuous modification theorems, with the printed isotropic bound and a corrected anisotropic Hölder range.",
         "links": [
           {
             "label": "GreensCDRP.kolmogorov_chentsov_isotropic",
@@ -953,8 +995,8 @@
       "label": "Lemma C.1",
       "title": "Heat-kernel square integral identity",
       "coverage": {
-        "status": "supporting",
-        "scope": "Heat-kernel identity and integrability for every real intermediate time",
+        "status": "certified",
+        "scope": "The squared heat-bridge kernel is integrable for all real intermediate times, and its integral has the stated formula.",
         "links": [
           {
             "label": "GreensCDRP.integral_heat_square_all_real",
@@ -972,8 +1014,8 @@
       "label": "Lemma C.2",
       "title": "Brownian bridge square integral",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The squared bridge kernel integrated over space and the full time interval is $\\sqrt{\\pi t}/2$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq",
@@ -987,8 +1029,8 @@
       "label": "Lemma C.3",
       "title": "Bridge square integral near the initial time",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The squared bridge kernel for duration $t+h$ has the stated arcsine integral over the initial time interval $(0,t)$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_initial_time_interval",
@@ -1002,8 +1044,8 @@
       "label": "Lemma C.4",
       "title": "Bridge square integral near the terminal time",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The squared bridge kernel over the terminal interval $(t,t+h)$ has the stated arcsine integral and upper bound $4\\sqrt h$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_terminal_time_interval",
@@ -1017,8 +1059,8 @@
       "label": "Lemma C.5",
       "title": "Cross-space bridge product bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Lean proves both bounds on the integrated product of two bridge kernels with different spatial endpoints.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_endpoint_bounds",
@@ -1032,8 +1074,8 @@
       "label": "Corollary C.6",
       "title": "Bridge spatial-increment square bound",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The space-time integral of the squared difference of the two bridge kernels is bounded by the spatial endpoint displacement.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_space_increment_sq_le",
@@ -1047,8 +1089,8 @@
       "label": "Lemma C.7",
       "title": "Bridge product integral at two endpoint times",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The spatial integral of the bridge product at terminal times $t$ and $t+h$ has the stated formula, with the indicator of $0<r<t$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_at_two_end_times",
@@ -1062,8 +1104,8 @@
       "label": "Lemma C.8",
       "title": "Cross-time bridge product bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "Both integrated cross-time bounds are proved for $0<\\delta<1$ under the stated time constraints.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_time_bounds",
@@ -1077,8 +1119,8 @@
       "label": "Lemma C.9",
       "title": "Bridge time-increment square bound near zero",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The squared bridge time increment near zero has the stated bound $10h^{\\alpha/2}$ when $0\\le t\\le h^\\alpha$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_near_zero",
@@ -1092,8 +1134,8 @@
       "label": "Proposition C.10",
       "title": "Bridge time-increment square bounds",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The full interval estimate has order $h^{1/7}$. The corrected positive-gap estimate has order $\\sqrt h$ with the stated gap factor and applies to $0<\\delta\\le 1$.",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_lt_one",
@@ -1111,8 +1153,8 @@
       "label": "Lemma D.1",
       "title": "Complete separable metric structure for the initial-measure class",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The initial-measure class with the zero measure adjoined is complete and separable under the metric using vague and Gaussian tests.",
         "links": [
           {
             "label": "GreensCDRP.icm_union_zero_complete_separable_metric_family",
@@ -1126,8 +1168,8 @@
       "label": "Lemma D.2",
       "title": "Complete separable metric structure for continuous initial data",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean declarations. Standalone correspondence has not been verified.",
+        "status": "certified",
+        "scope": "The strictly positive continuous initial-function class is complete and separable under the stated metric.",
         "links": [
           {
             "label": "GreensCDRP.cicm_complete_separable_metric",
@@ -1164,7 +1206,7 @@
       "evidence": "2.16, proof"
     },
     {
-      "from": "theorem-2.16",
+      "from": "proposition-5.2",
       "to": "proposition-2.17",
       "evidence": "2.17, proof"
     }

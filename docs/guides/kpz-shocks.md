@@ -4,7 +4,13 @@ Alexander Dunlap and Evan Sorensen. [arXiv:2406.06502v3](https://arxiv.org/abs/2
 
 [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks) · [Static dependence map](../graphs/paper-results/kpz-shocks.md) · [Paper coverage](../coverage/kpz-shocks.md) · [Notation](../notation.md)
 
-The Lean development covers the stationary two-slope law, its pullback basin, and the tilted law seen from the shock. The evolution results use space-time white noise and its normalized Green field. Lean proves almost-sure existence and uniqueness of the physical evolution for that field. Statements about a supplied solution use its almost-sure agreement with this evolution. [Physical evolution](../../PathLaws/Frozen/KS/PhysicalEvolution/PhysicalEvolutionExistsUniqueAe.lean#L32) · [Shock declarations](https://github.com/cjanjigi/KPZ/tree/main/PathLaws/Frozen/KS)
+## Paper in brief
+
+Fix a slope $\theta>0$. The heights $h_+$ and $h_-$ evolve under the same KPZ noise from profiles with asymptotic slopes $+\theta$ and $-\theta$. When the initial gap $h_+(0,\cdot)-h_-(0,\cdot)$ is strictly increasing, it remains so, and its unique zero is the shock location $b_t$. The associated V-profile is $V=\log((e^{h_+}+e^{h_-})/2)$. The pinned stationary pair law is $\nu_\theta$; a density tilt of this law gives $\hat\nu_\theta$, the law seen from the shock.
+
+The paper proves tightness and pullback subsequential limits from V-shaped data, stationarity of the shock-centered tilted law, and Gaussian or GOE limits for height differences and shock locations under the stated stationary or flat initial data. The formalization establishes the pullback and stationarity results, the unique-crossing geometry, and a conditional limit theorem for the zero of the height difference. Identifying occupation limits as mixtures of the two Brownian drift laws, excluding invariant laws supported on V-shaped profiles, and proving the stated fluctuation limits remain outside this Lean snapshot. See the readable statements for [Theorem 1.7](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/VShapeLimits/VshapePullbackSubsequence.lean#L42), [Theorem 1.8](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/TiltedShockLaw/TiltedShockStationary.lean#L27), and [the conditional shock-zero limit](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/ZeroTendstoInDistribution.lean#L23).
+
+The evolution results use space-time white noise and its normalized Green field, for which the Cole–Hopf evolution exists and is almost surely unique. [Physical evolution](../../PathLaws/Frozen/KS/PhysicalEvolution/PhysicalEvolutionExistsUniqueAe.lean#L32) · [Shock declarations](https://github.com/cjanjigi/KPZ/tree/main/PathLaws/Frozen/KS)
 
 | Paper result | Lean coverage |
 | --- | --- |

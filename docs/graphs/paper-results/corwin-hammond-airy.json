@@ -35,21 +35,26 @@
       "id": "definition-2.13",
       "label": "Definition 2.13",
       "title": "Finite Dyson bridge ensemble and edge scaling",
+      "summary": "Coalescing ordered bridges and edge scaling",
       "coverage": {
-        "status": "supporting",
-        "scope": "Supporting Lean. Normalized ordered bridge laws, fixed-rank weak convergence as equally spaced endpoints coalesce, and the bridge-to-motion scaling adapter.",
+        "status": "restricted",
+        "scope": "The finite coalesced bridge law is constructed on an interval of any positive length. The ordered bridge laws with equally spaced pins at both ends converge weakly to it. Lean proves the identity relating the Brownian bridge and Brownian motion time scales for finite blocks.",
         "links": [
           {
-            "label": "Ordered bridge law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianOrderedBridgeLaw.lean"
+            "label": "Ordered bridge kernel",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianOrderedBridgeLaw.lean#L61"
           },
           {
-            "label": "Coalescence",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianCoalescedBridgeWeakLimit.lean"
+            "label": "Coalesced law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianCoalescedBridgePath.lean#L344"
           },
           {
-            "label": "Scaling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean"
+            "label": "Weak endpoint limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianCoalescedBridgeWeakLimit.lean#L83"
+          },
+          {
+            "label": "Finite-block edge-clock identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean#L191"
           }
         ]
       }
@@ -58,21 +63,21 @@
       "id": "theorem-3.1",
       "label": "Theorem 3.1",
       "title": "Airy line ensemble as an edge limit with the Brownian Gibbs property",
-      "summary": "Airy edge limit and Brownian Gibbs property",
+      "summary": "Airy line law, Dyson bridge convergence, and Gibbs resampling",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The Brownian melon laws in the Dauvergne–Ortmann–Virág normalization have a strictly ordered path limit with the Brownian Gibbs property. The bridge-to-motion adapter preserves a supplied weak limit of finite-block profile laws. The literal edge-scaled Dyson-bridge construction remains unassembled.",
+        "scope": "The rescaled Brownian melon laws in the Dauvergne–Ortmann–Virág normalization converge to a strictly ordered ensemble with the variance-two Brownian Gibbs property. The change of time preserves weak convergence of finite-block path laws. Convergence of the paper’s edge-scaled Dyson bridge laws remains unproved.",
         "links": [
           {
-            "label": "PathLaws.DL.rescaledMelon_actual_ordered_padded_path_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+            "label": "Actual melon path limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean#L343"
           },
           {
-            "label": "PathLaws.DL.melon_limit_block_gibbs",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean"
+            "label": "Full exterior Gibbs law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean#L426"
           },
           {
-            "label": "Bridge-to-motion scaling",
+            "label": "Weak-limit transfer",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean#L167"
           }
         ]
@@ -82,17 +87,18 @@
       "id": "proposition-3.6",
       "label": "Proposition 3.6",
       "title": "Weak convergence and nonintersection of the limiting ensemble",
+      "summary": "Limit of ensembles satisfying the paper’s hypotheses",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. For the zero-padded, rescaled Brownian melon laws, weak convergence and simultaneous strict ordering hold on the full countable path space. This establishes the limit in the Brownian melon normalization.",
+        "scope": "The proposition treats general sequences under its finite-window hypotheses. Lean proves weak convergence and simultaneous strict ordering for the padded, rescaled Brownian melon sequence on the countable path space.",
         "links": [
           {
-            "label": "PathLaws.DL.rescaledMelon_actual_padded_path_tightness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+            "label": "Path tightness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean#L204"
           },
           {
-            "label": "PathLaws.DL.rescaledMelon_actual_ordered_padded_path_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+            "label": "Actual melon path limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean#L343"
           }
         ]
       }
@@ -101,17 +107,18 @@
       "id": "proposition-3.7",
       "label": "Proposition 3.7",
       "title": "Brownian Gibbs property of the limiting ensemble",
+      "summary": "Resampling of the limit in Proposition 3.6",
       "coverage": {
         "status": "restricted",
-        "scope": "Restricted. The exterior Gibbs law is proved on each fixed interval for finite consecutive blocks of the Brownian melon limit. Weak convergence and strict order for those laws are supplied by the path-limit theorem.",
+        "scope": "The Brownian melon limit has the full exterior Gibbs law for each finite consecutive block on each fixed interval. The path-limit theorem supplies weak convergence and strict ordering for this application.",
         "links": [
           {
-            "label": "PathLaws.DL.melon_limit_topBlock_gibbs",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonLimitGibbs.lean"
+            "label": "Top-block Gibbs law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonLimitGibbs.lean#L272"
           },
           {
-            "label": "PathLaws.DL.melon_limit_block_gibbs",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean"
+            "label": "All-block Gibbs law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean#L426"
           }
         ]
       }
@@ -120,14 +127,14 @@
       "id": "theorem-3.8",
       "label": "Theorem 3.8",
       "title": "Construction of a limiting line ensemble",
-      "summary": "General limiting line ensemble construction",
+      "summary": "General existence, uniqueness, strict ordering, and Gibbs resampling",
       "coverage": {
         "status": "supporting",
-        "scope": "The general weak-limit theorem uses tightness for each row on compact windows and convergence of all finite joint row-time observations. Strict order and Gibbs resampling are available above for the Brownian melon sequence.",
+        "scope": "Compact-window row tightness and convergence of all finite joint evaluations give a unique weak limit with those evaluations. Strict ordering and resampling are proved separately for the Brownian melon sequence.",
         "links": [
           {
-            "label": "PathLaws.DL.lineEnsemble_weak_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryLinePathLimitAssembly.lean"
+            "label": "General weak-limit theorem",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryLinePathLimitAssembly.lean#L80"
           }
         ]
       }
@@ -135,15 +142,15 @@
     {
       "id": "proposition-3.12",
       "label": "Proposition 3.12",
-      "title": "Airy finite-dimensional distributions",
-      "summary": "Airy finite-dimensional convergence",
+      "title": "Verification of the convergence hypotheses for Dyson bridge ensembles",
+      "summary": "Gibbs, finite-dimensional convergence, and gap hypotheses for the endpoint perturbations in the paper",
       "coverage": {
         "status": "supporting",
-        "scope": "The rescaled Brownian melon grid laws converge jointly for every fixed finite rectangle of row-time observations. The proof uses rank tails and convergence of lower-rectangle probabilities.",
+        "scope": "The rescaled Brownian melon grid laws converge jointly at finite row-time rectangles. This proves the finite-dimensional convergence component in the melon setting.",
         "links": [
           {
-            "label": "PathLaws.DL.ordered_grid_weak_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianAiryOrderedGridWeakLimit.lean"
+            "label": "Ordered grid weak limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianAiryOrderedGridWeakLimit.lean#L135"
           }
         ]
       }
@@ -171,7 +178,17 @@
       "evidence": "3.1, proof"
     },
     {
+      "from": "proposition-3.6",
+      "to": "theorem-3.1",
+      "evidence": "3.1, proof"
+    },
+    {
       "from": "theorem-3.8",
+      "to": "theorem-3.1",
+      "evidence": "3.1, proof"
+    },
+    {
+      "from": "proposition-3.12",
       "to": "theorem-3.1",
       "evidence": "3.1, proof"
     }

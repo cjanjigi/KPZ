@@ -33,6 +33,7 @@
         "proposition-2.2",
         "proposition-2.3",
         "proposition-2.4",
+        "remark-2.5",
         "lemma-2.6",
         "proposition-2.8",
         "proposition-2.10",
@@ -93,7 +94,7 @@
       "summary": "For every $\\theta>0$, no invariant probability law for recentered KPZ on $\\mathcal C_{\\rm KPZ;0}$ is supported on $\\mathcal V(\\theta)$.",
       "coverage": {
         "status": "unfinished",
-        "scope": "Open. Lean proves the measurable V-profile decomposition, joint SHE invariance and pullback attraction used in the argument.  ·",
+        "scope": "Open. Lean proves the measurable V-profile decomposition, joint SHE invariance and pullback attraction used in the argument.",
         "links": [
           {
             "label": "V-profile decomposition",
@@ -156,7 +157,7 @@
       "summary": "For fixed $f_{\\mathsf V}\\in\\mathcal C_{\\rm KPZ}$ with $f_{\\mathsf V}(x)/|x|\\to\\theta>0$: (i) all recentered time marginals, including $t=0$, are tight; (ii) every weak subsequential occupation-law limit is $(1-\\zeta)\\mu_{-\\theta}+\\zeta\\mu_\\theta$, with $\\zeta\\in[0,1]$ allowed to depend on the subsequence. $U_T$ is independent.",
       "coverage": {
         "status": "restricted",
-        "scope": "Part (i) is proved for each fixed V-shaped KPZ profile and physical evolution for the normalized Green field. For part (ii), Lean identifies the independent uniform-time law with the occupation law and proves invariance of its weak subsequential limits. The two-drift mixture identification remains open.  ·  ·",
+        "scope": "Part (i) is proved for each fixed V-shaped KPZ profile and physical evolution for the normalized Green field. For part (ii), Lean identifies the independent uniform-time law with the occupation law and proves invariance of its weak subsequential limits. The two-drift mixture identification remains open.",
         "links": [
           {
             "label": "V-shaped tightness",
@@ -179,7 +180,7 @@
       "title": "Pullback subsequential limits for V-shaped initial profiles",
       "summary": "For fixed $\\theta>0$, on one full-probability event, every $f_{\\mathsf V}\\in\\mathcal V(\\theta)$ and every sequence $T_k\\uparrow\\infty$ have a possibly random subsequence and $\\xi\\in[0,1]$ such that the pullback recentered solutions converge in the KPZ topology to $\\log(\\xi e^{\\bar f_-}+(1-\\xi)e^{\\bar f_+})$.",
       "coverage": {
-        "status": "restricted",
+        "status": "certified",
         "scope": "Proved for each fixed positive slope and for a physical evolution of the normalized Green field. The shared limiting pair has law $\\nu_\\theta$ and is measurable from the past noise through zero. One full event works for all V-shaped profiles at that slope and all nondecreasing time sequences tending to infinity.",
         "links": [
           {
@@ -195,8 +196,8 @@
       "title": "Stationarity of the shock-centered tilted pair law",
       "summary": "The density-defined $\\hat\\nu_\\theta$ is a probability law. The pair has a unique shock location at every time, and recentering at that location preserves its law. The V-shaped third coordinate is determined by $V$.",
       "coverage": {
-        "status": "restricted",
-        "scope": "The density defines a probability law absolutely continuous with respect to $\\nu_\\theta$. Given $\\theta>0$, an initial pair of law $\\hat\\nu_\\theta$ independent of future white noise, and the physical evolutions of both heights and their V-profile, Lean proves the crossing and the pair and triple laws at all nonnegative times.  ·",
+        "status": "certified",
+        "scope": "The density defines a probability law absolutely continuous with respect to $\\nu_\\theta$. For $\\theta>0$, if the initial pair has law $\\hat\\nu_\\theta$ and is independent of future white noise, and both heights and their V-profile evolve as physical solutions, then the crossing is unique and the pair and triple laws are stationary at all nonnegative times.",
         "links": [
           {
             "label": "Normalized tilt",
@@ -216,7 +217,7 @@
       "summary": "$\\theta>0$. Under noise-independent $\\nu_\\theta$ data the unique shock satisfies $t^{-1/2}b_t\\Rightarrow N(0,(2\\theta)^{-1})$. Under deterministic $\\pm\\theta x$ the unique shock satisfies $t^{-1/3}b_t\\Rightarrow(X_1-X_2)/(4\\theta)$. Under noise-independent $\\hat\\nu_\\theta$ data both the Gaussian height-difference and shock limits hold.",
       "coverage": {
         "status": "unfinished",
-        "scope": "The fluctuation limits remain open. Lean proves uniqueness of the crossing for pairs in $\\mathcal X(\\theta)$, preservation of this class, and a conditional root limit given the intercept and deviation-envelope limits.  ·  ·",
+        "scope": "The fluctuation limits remain open. Lean proves uniqueness of the crossing for pairs in $\\mathcal X(\\theta)$, preservation of this class, and a conditional root limit given the intercept and deviation-envelope limits.",
         "links": [
           {
             "label": "Unique crossing",
@@ -239,8 +240,8 @@
       "title": "Markov and Feller properties of the projected evolution",
       "summary": "For $N\\in\\mathbb N$, continuous linear $g$ with $g[\\mathrm{const}(g[f])]=g[f]$, the projected coupled evolution is Markov and its transition operators preserve bounded continuous functions.",
       "coverage": {
-        "status": "supporting",
-        "scope": "Proved for a continuous centering map $g$ valued in a subspace $D$ of coordinate shifts and satisfying $g(f+c)=g(f)+c$ for $c\\in D$. The product realization takes the initial tuple independent of the regular Green sample.  ·",
+        "status": "certified",
+        "scope": "Proved for a continuous centering map $g$ valued in a subspace $D$ of coordinate shifts and satisfying $g(f+c)=g(f)+c$ for $c\\in D$. The Markov and Feller properties hold when the initial tuple is independent of the regular Green field.",
         "links": [
           {
             "label": "Markov property",
@@ -249,6 +250,10 @@
           {
             "label": "Feller property",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/ProjectedKernelFeller.lean#L31"
+          },
+          {
+            "label": "Projected semigroup",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/ProjectedKernelSemigroup.lean#L30"
           }
         ]
       }
@@ -259,7 +264,7 @@
       "title": "Evolution of a log-sum-exp mixture of KPZ solutions",
       "summary": "Log-sum-exp of two same-noise physical KPZ solutions is again the physical solution from the log-sum-exp initial data.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved on one full event for all KPZ input pairs and all ordered start and end times, with white noise and its normalized Green field.",
         "links": [
           {
@@ -275,7 +280,7 @@
       "title": "Preservation of the two-slope pair class",
       "summary": "If $\\theta>0$ and initial pair lies in $\\mathcal X(\\theta)$ at $s$, it remains there for every $t>s$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for each $\\theta>0$, on one full event for all pairs in $\\mathcal X(\\theta)$ and all start times and strictly later times.",
         "links": [
           {
@@ -291,8 +296,8 @@
       "title": "Space-time symmetries and shear invariance of the Green field",
       "summary": "As a continuous four-parameter process on $s<t$, $Z$ is invariant in law under every real space-time shift, the stated space and time reflections, and every real shear with its exponential factor.",
       "coverage": {
-        "status": "supporting",
-        "scope": "Proved for the whole field on $s<t$ at unit inverse temperature. The time-reflection theorem identifies the time-reflected law with the space-reflected law, which equals the original field law.  ·  ·  ·",
+        "status": "certified",
+        "scope": "Proved for the whole field on $s<t$ at unit inverse temperature. The time-reflection theorem identifies the time-reflected law with the space-reflected law, which equals the original field law.",
         "links": [
           {
             "label": "Shift",
@@ -314,12 +319,28 @@
       }
     },
     {
+      "id": "remark-2.5",
+      "label": "Remark 2.5",
+      "title": "Shear symmetry of the KPZ height process",
+      "summary": "Shear of the initial profile and of the white noise",
+      "coverage": {
+        "status": "certified",
+        "scope": "The height process with sheared initial data and its sheared counterpart agree in law.",
+        "links": [
+          {
+            "label": "Height-process shear symmetry",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/HeightShearIdentDistrib.lean#L33"
+          }
+        ]
+      }
+    },
+    {
       "id": "lemma-2.6",
       "label": "Lemma 2.6",
       "title": "Uniform forward restricted-integral shape limit",
       "summary": "On one full event: all $\\theta\\in\\mathbb R$, extended endpoints $-\\infty\\le\\lambda_1<\\lambda_2\\le\\infty$, and bounded terminal shift windows have the displayed uniform restricted-integral shape limit.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved with the source interval scaled by $t$ and both terminal time shift and terminal position in $[-C,C]$ for each $C\\ge0$, on one full event for all slopes and extended-endpoint intervals.",
         "links": [
           {
@@ -335,7 +356,7 @@
       "title": "Stationarity of Brownian initial data under pinned KPZ evolution",
       "summary": "Brownian-with-drift initial data independent of the noise retain law $\\mu_\\theta$ after pinning, for every $t>0$, $\\theta\\in\\mathbb R$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for every real drift under independence of the initial profile from future noise and almost-sure identification of the physical solution.",
         "links": [
           {
@@ -351,7 +372,7 @@
       "title": "Stationarity of the pinned two-slope pair law",
       "summary": "For $\\theta>0$, a noise-independent pair with law $\\nu_\\theta$ at any $s$ has the same joint recentered law at every $t>s$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for a pair of law $\\nu_\\theta$, independent as a pair of the future-noise sigma algebra at the initial time, under the physical-evolution hypothesis.",
         "links": [
           {
@@ -367,7 +388,7 @@
       "title": "Pullback attraction to the stationary pair law",
       "summary": "For fixed $\\theta>0$, one noise-dependent pair $\\bar f\\sim\\nu_\\theta$, on one full event, attracts every fixed input pair in $\\mathcal Y(\\theta)$ under pullback evolution, in the full pinned KPZ topology. Forward recentered laws consequently converge to $\\nu_\\theta$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved under the physical-evolution hypothesis. The same past-measurable pair attracts all inputs in the stated slope class on one full event, and the forward recentered laws converge weakly.",
         "links": [
           {
@@ -383,7 +404,7 @@
       "title": "Pullback attraction from the larger static initial-data class",
       "summary": "Pullback attraction extends to a larger static class.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved under the same evolution hypotheses when the exponentiated height in each coordinate belongs to the static initial-data class at its signed slope $-\\theta$ or $\\theta$.",
         "links": [
           {
@@ -399,7 +420,7 @@
       "title": "Spatial covariance of the queue transform",
       "summary": "$\\pi_x\\mathcal D[f]=\\mathcal D[\\pi_xf]$ for every $f\\in\\mathcal Y_0(\\theta)$, $x\\in\\mathbb R$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for every spatial center and pinned two-slope input.",
         "links": [
           {
@@ -415,7 +436,7 @@
       "title": "Averaging formula for the shock-centered tilted law",
       "summary": "For every bounded continuous test on the pinned pair space, averaging shock-centered vertical displacements of a $\\nu_\\theta$-pair converges to its $\\hat\\nu_\\theta$ expectation.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for each bounded continuous test on pinned pairs. The average over gap levels in $[0,L]$ of the expected centered test converges as $L$ tends to infinity to its expectation under the tilted law.",
         "links": [
           {
@@ -431,7 +452,7 @@
       "title": "Invariance of the shock center under common height shifts",
       "summary": "Adding the same real constant to both coordinates of any $f\\in\\mathcal X(\\theta)$ does not change its shock-centered pair.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for each initial pair in $\\mathcal X(\\theta)$ and every common shift.",
         "links": [
           {
@@ -447,8 +468,8 @@
       "title": "Law of shock-centered evolution from centered or uncentered data",
       "summary": "For random $f\\in\\mathcal X(\\theta)$ independent of the noise, evolution followed by shock centering has the same law whether or not $f$ was first shock centered, for every $t>0$.",
       "coverage": {
-        "status": "supporting",
-        "scope": "Proved for an almost surely admissible, almost-everywhere measurable pair independent of future noise, with the two evolutions identified as physical solutions. The shock-centered readouts have the same law for every fixed positive time.",
+        "status": "certified",
+        "scope": "Proved for an almost surely admissible, almost-everywhere measurable pair independent of future noise, with both evolutions identified as physical solutions. The resulting shock-centered pairs have the same law at each fixed positive time.",
         "links": [
           {
             "label": "Shock-centered equality in law",
@@ -506,7 +527,7 @@
       "title": "Half-line SHE representation of restricted polymer partition functions",
       "summary": "The restricted polymer partition functions solve the corresponding half-line SHE with exponential initial data and zero boundary.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "For white noise and its normalized Green field, each sign and real slope parameter have a continuous mild solution that represents the restricted polymer partition function.",
         "links": [
           {
@@ -522,7 +543,7 @@
       "title": "Independence of the two half-line SHE solutions",
       "summary": "The two half-line solutions are measurable from their respective restricted noises and hence independent.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for the two half-line mild solutions with slopes $\\pm\\theta$. Each is measurable from its raw half-line noise, and there is a common full event of identification with the two restricted polymer fields.",
         "links": [
           {
@@ -538,8 +559,8 @@
       "title": "Approximate mild equation for grid-restricted partition functions",
       "summary": "Each grid-restricted partition function satisfies the displayed approximate mild equation.",
       "coverage": {
-        "status": "supporting",
-        "scope": "Proved for each positive mesh scale and real slope parameter. Lean constructs a measurable adapted grid field and the Walsh integral identity for fixed positive time and positive spatial endpoint.",
+        "status": "certified",
+        "scope": "For each positive mesh scale and real slope, the adapted grid field satisfies the Walsh integral identity at each fixed positive time and spatial point. The corrected formula integrates the initial data over the positive half-line and uses the field before the cut in the whole-line Walsh term.",
         "links": [
           {
             "label": "Grid mild equation",
@@ -554,7 +575,7 @@
       "title": "Measurable decomposition of V-shaped profiles into a pair",
       "summary": "For each $\\theta>0$, a deterministic measurable $\\mathbf A:\\mathcal V(\\theta)\\to\\mathcal X(\\theta)$ satisfies $V\\mathbf A=\\mathrm{id}$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for every $\\theta>0$.",
         "links": [
           {
@@ -570,7 +591,7 @@
       "title": "Half-line comparison of the V-profile with its dominant height",
       "summary": "For an ordered pair in $\\mathcal X(\\theta)$, if the plus height dominates at zero, the recentered V-profile is within $\\log2$ of the plus profile on $x\\ge0$; with opposite dominance, the minus statement holds on $x\\le0$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved under the strictly increasing gap condition in $\\mathcal X(\\theta)$.",
         "links": [
           {
@@ -602,7 +623,7 @@
       "title": "Conditional scaling limit for the unique shock location",
       "summary": "If each fixed-time $\\mathcal J(t,\\cdot)$ is a.s. continuous, strictly increasing, has slope $2\\theta>0$ at both ends, $t^{-\\alpha}\\mathcal J(t,0)\\Rightarrow Y$ for $\\alpha>0$ and finite $Y$, and every envelope $t^{-\\alpha}M_{t,\\varepsilon,\\theta}\\to0$ in probability, then its unique zero satisfies $t^{-\\alpha}b_t\\Rightarrow-Y/(2\\theta)$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved with fixed-time almost-sure continuity, strict increase and two-end slope $2\\theta$, pointwise measurability, the scaled intercept limit and a negligible envelope for every $0<\\varepsilon<2\\theta$. The zero is almost-everywhere measurable at each time.",
         "links": [
           {
@@ -667,7 +688,7 @@
       "title": "Modulus-of-continuity tail bound from coordinate-increment tails",
       "summary": "Exponential coordinate-increment tails for a continuous random function on a rectangle imply the stated logarithmically corrected modulus tail, with the displayed exponent and constant dependence. $d$ is finite, interval lengths positive, $\\alpha_i\\in(0,1)$, $\\beta_i,r_i>0$, and $C,c>0$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for measurable continuous fields on positive-dimensional rectangles under the coordinate-increment premises. The bound uses the covering factor $\\prod_i(1+b_i/r_i)$ for side lengths $b_i$ and increment scales $r_i$, with the minimum coordinate tail exponent.",
         "links": [
           {
@@ -683,7 +704,7 @@
       "title": "Negative moments of a Brownian exponential integral",
       "summary": "For any two-sided Brownian diffusivity and every $\\alpha,\\lambda>0$, $\\mathbb E[(\\int_{-1}^0 e^{B(y)+\\lambda y}\\,dy)^{-\\alpha}]<\\infty$.",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Proved for a two-sided zero-drift Brownian path with the stated diffusivity and for every $\\alpha,\\lambda>0$.",
         "links": [
           {
