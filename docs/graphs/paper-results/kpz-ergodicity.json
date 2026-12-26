@@ -447,15 +447,23 @@
       "title": "Properties of the coupled Busemann profiles",
       "coverage": {
         "status": "supporting",
-        "scope": "The construction gives Brownian marginals and monotonicity in slope. The statement about failure of independent increments as a process in slope has no standalone Lean proof here.",
+        "scope": "The Brownian marginals and dense jumps are proved. With stationary, independent increments in slope, the variance of a sum of equal slope increments would grow linearly, while the Brownian marginals bound it uniformly. The increments would then be deterministic and the process continuous in slope. This contradiction gives the nonindependence claim from the proved results.",
         "links": [
           {
-            "label": "Busemann family",
+            "label": "Brownian marginals",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Fields.lean#L144"
           },
           {
-            "label": "Dense slope discontinuities",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L109"
+            "label": "Stationary slope increments",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Construction.lean#L102"
+          },
+          {
+            "label": "Dense jumps",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Asymptotics.lean#L99"
+          },
+          {
+            "label": "Horizon law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Theorems/Preservation.lean#L75"
           }
         ]
       }
@@ -738,14 +746,18 @@
       "title": "Forward ratio limits by time reflection",
       "coverage": {
         "status": "supporting",
-        "scope": "The backward point and line limits and the Green function reflection theorem give the ingredients for the forward limits. There is no separate forward theorem here.",
+        "scope": "The forward point- and line-source limits follow by time reflection of the proved backward limits. Reflect the observation and source times, interchange the Green endpoints, and reflect the initial profile into terminal data.",
         "links": [
           {
-            "label": "Backward ratio limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean"
+            "label": "Backward point limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L110"
           },
           {
-            "label": "Time reflection",
+            "label": "Backward line limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L158"
+          },
+          {
+            "label": "Green time reflection",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L150"
           }
         ]
@@ -1004,9 +1016,18 @@
       "label": "Remark 3.40",
       "title": "Dependence on the observation times",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "The separate construction of a cocycle with a common event for all observation times remains open.",
-        "links": []
+        "status": "restricted",
+        "scope": "The two-parameter Green evolution composes at all ordered times on one event. The time-shift cocycle identity is proved for each fixed shift on its own full event. A perfect cocycle for a single shift-invariant realization and the corresponding all-time attraction theorem remain open in Lean.",
+        "links": [
+          {
+            "label": "Evolution composition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Evolution/Composition.lean#L43"
+          },
+          {
+            "label": "Fixed-shift cocycle",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SHECocycle/SheCocycleFixedShift.lean#L14"
+          }
+        ]
       }
     },
     {
@@ -1015,15 +1036,19 @@
       "title": "Synchronization in Cole–Hopf heights",
       "coverage": {
         "status": "supporting",
-        "scope": "Lean proves the Cole–Hopf conjugacy and supplies continuous height path laws. The two height synchronization statements are not assembled separately.",
+        "scope": "The exponential and logarithm identify the pinned density and height spaces by a homeomorphism and intertwine their evolutions. The sampled synchronization results transfer under these two identities. For forward convergence in probability, the stationary target law is tight.",
         "links": [
           {
-            "label": "Cole–Hopf conjugacy",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/HeightEvolutionConjugacy.lean"
+            "label": "Cole–Hopf homeomorphisms",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StateSpaces/ExpLogHomeomorphisms.lean#L38"
           },
           {
-            "label": "Height path laws",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/HeightMarkovContinuousPaths.lean"
+            "label": "Evolution conjugacy",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/HeightEvolutionConjugacy.lean#L43"
+          },
+          {
+            "label": "Synchronization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean"
           }
         ]
       }
@@ -1701,11 +1726,15 @@
       "title": "Mutual singularity of backward polymers at different slopes",
       "coverage": {
         "status": "supporting",
-        "scope": "The speed theorem gives distinct full-probability speed events for different slopes. The mutual-singularity consequence and the weak limit on the whole backward path space are not stated separately.",
+        "scope": "Different slopes give disjoint full-measure speed events and hence mutually singular whole-path laws. The weak convergence on the whole backward path space follows from the proved compact-window total variation limits and the weak convergence criterion for exhaustion by bounded windows.",
         "links": [
           {
-            "label": "Backward polymer speed",
+            "label": "Speed and window limits",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SemiInfinitePolymers.lean#L41"
+          },
+          {
+            "label": "Half-line weak convergence criterion",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Provider/PolymerLimits/BackwardPolymerContinuity.lean#L34"
           }
         ]
       }
@@ -1758,11 +1787,15 @@
       "label": "Remark 9.5",
       "title": "Forward polymer laws by time reflection",
       "coverage": {
-        "status": "supporting",
-        "scope": "Time reflection of the Green field provides the symmetry used for forward polymer laws. The forward analogue on the semi-infinite path space remains open here.",
+        "status": "restricted",
+        "scope": "The finite forward law is proved in the Green function development for a point start and an admissible terminal measure. The semi-infinite counterpart is obtained mathematically by pushing the backward law through time reversal after reflecting the Green field. That transport is not assembled as a Lean theorem.",
         "links": [
           {
-            "label": "Green function reflection",
+            "label": "Endpoint-measure laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L321"
+          },
+          {
+            "label": "Green time reflection",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L150"
           },
           {
@@ -1775,11 +1808,24 @@
     {
       "id": "remark-9.6",
       "label": "Remark 9.6",
-      "title": "Earlier finite-dimensional laws for forward polymers",
+      "title": "Finite-dimensional densities and whole-path singularity",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "The correspondence with Lean has not been checked.",
-        "links": []
+        "status": "restricted",
+        "scope": "The proved finite-dimensional densities give absolute continuity on interior meshes relative to the Brownian bridge, and for point-to-line polymers relative to Brownian motion. Whole-path singularity relative to the corresponding Brownian law has no matching theorem in the repository.",
+        "links": [
+          {
+            "label": "Point-to-point densities",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/IsP2PPolymer.lean#L33"
+          },
+          {
+            "label": "Brownian bridge at zero inverse temperature",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/IsP2PPolymerBrownianBridgeLawZeroInverseTemperature.lean#L35"
+          },
+          {
+            "label": "Endpoint measures",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L321"
+          }
+        ]
       }
     },
     {
@@ -1815,12 +1861,16 @@
       "label": "Remark 9.8",
       "title": "Large deviations of the backward-polymer endpoint",
       "coverage": {
-        "status": "supporting",
-        "scope": "The one-endpoint estimate is a specialization of the finite-dimensional large deviation theorem.",
+        "status": "certified",
+        "scope": "The one-time large deviation principle is the mesh with one observation in Lemma 9.7. The proof of the speed theorem explicitly uses the resulting exponential one-time deviation bound.",
         "links": [
           {
-            "label": "Finite-dimensional large deviations",
+            "label": "Finite-mesh large deviations",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean"
+          },
+          {
+            "label": "One-time tail bound",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Provider/PolymerSpeed/BackwardPolymerSpeed.lean#L239"
           }
         ]
       }
@@ -1828,11 +1878,16 @@
     {
       "id": "remark-9.9",
       "label": "Remark 9.9",
-      "title": "Conjectural path large deviations for backward polymers",
+      "title": "Weak path upper bound and conjectural path large deviations",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "The compact-open path upper bound in the remark and the full path large deviation principle remain open in Lean.",
-        "links": []
+        "status": "supporting",
+        "scope": "The finite-dimensional upper bounds are proved. The compact-set path upper bound additionally uses compactness of the projected path sets and identification of the supremum of the mesh costs with the path energy. The full path large deviation principle remains open.",
+        "links": [
+          {
+            "label": "Finite-dimensional large deviations",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean#L40"
+          }
+        ]
       }
     },
     {
@@ -1895,16 +1950,20 @@
       "label": "Remark 11.2",
       "title": "Feller continuity for admissible initial laws",
       "coverage": {
-        "status": "supporting",
-        "scope": "The finite-dimensional law continuity on the finer Gaussian-integrability quotient spaces remains to be proved separately. Lean proves samplewise continuity of the normalized continuous-profile evolution and constructs the Radon-quotient transition semigroup.",
+        "status": "restricted",
+        "scope": "The shock development proves Feller continuity of the pinned KPZ transition kernel on the ergodicity height space. This is the continuous-density quotient after the Cole–Hopf homeomorphism. The finite-dimensional assertion follows by iteration of the Feller kernels or by samplewise continuity and bounded convergence. For admissible initial measures, the Green continuity theorem provides the corresponding proof after passing to the quotient. No separate weak-continuity theorem on that measure quotient was found.",
         "links": [
           {
-            "label": "Continuous evolution",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Main/Evolution/SHECocycleAux.lean#L22"
+            "label": "Pinned scalar Feller theorem",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/PinnedScalarFeller.lean#L26"
           },
           {
-            "label": "Markov laws",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/SheMarkovLaws.lean#L51"
+            "label": "Cole–Hopf homeomorphism",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StateSpaces/ExpLogHomeomorphisms.lean#L38"
+          },
+          {
+            "label": "Continuous initial-measure flow",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L245"
           }
         ]
       }

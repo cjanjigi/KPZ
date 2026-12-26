@@ -128,8 +128,12 @@
       "title": "Forcing integration-by-parts identity for the mollified KPZ flow",
       "coverage": {
         "status": "restricted",
-        "scope": "Lean proves the forcing identity integrated against the spatial test function, in the matched mollifier model with Brownian data and bounded $C^1$ functions with bounded derivative. The declaration constructs the required insertion versions and proves their integrability. The paper states the forcing identity pointwise in the spatial location.",
+        "scope": "Lean proves the forcing identity integrated against the spatial test function, in the matched mollifier model with Brownian data and bounded $C^1$ functions with bounded derivative. The declaration constructs the required insertion versions and proves their integrability. The paper states the forcing identity pointwise in the spatial location. The proof first establishes the fixed-location identity within the same matched-mollifier model.",
         "links": [
+          {
+            "label": "Fixed-location calculation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/IBP/Forcing.lean#L283"
+          },
           {
             "label": "Forcing identity",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K5Forcing/ForcingIbp.lean#L13"
@@ -162,7 +166,7 @@
         "links": [
           {
             "label": "Cauchy–Schwarz estimate",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Cancellation/FirstMeeting.lean#L419"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K8FirstMeeting/FirstMeetingCauchySchwarz.lean#L13"
           },
           {
             "label": "Uniform inverse moments",
@@ -196,8 +200,12 @@
       "title": "Stopped-product identity under the four-path Gibbs law",
       "coverage": {
         "status": "supporting",
-        "scope": "Under the four-path Gibbs tilt for the averaged Brownian initial reward, Lean writes the normalized stopped product as the expectation of the product of drift-plus-martingale terms. The source Gibbs law uses a deterministic initial profile.",
+        "scope": "Under the four-path Gibbs tilt for the averaged Brownian initial reward, Lean writes the normalized stopped product as the expectation of the product of drift-plus-martingale terms. The source Gibbs law uses a deterministic initial profile. A general Feynman–Kac result proves the stopped-product identity for smooth terminal weights with the stated derivative bounds.",
         "links": [
+          {
+            "label": "General stopped-product identity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/BI/P19StoppedProduct/FeynmanKacStoppedProduct.lean#L13"
+          },
           {
             "label": "Stopped-product identity",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K10Gibbs/FourPathGibbsStoppedProduct.lean#L13"

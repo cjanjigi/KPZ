@@ -300,18 +300,26 @@
     {
       "id": "remark-2.10",
       "label": "Remark 2.10",
-      "title": "Whole-field Hopf–Cole uniqueness comparison",
+      "title": "Whole-field Hopf–Cole uniqueness",
       "coverage": {
         "status": "supporting",
-        "scope": "Lean proves fixed-data mild uniqueness for deterministic admissible measures, including the exponential of an admissible initial height, and joint continuity of the height map. The whole-field indistinguishability conclusion is separate.",
+        "scope": "Fixed-data mild uniqueness, the Polish initial-height space and joint continuity prove the inputs to the countable-dense-set argument for whole-field indistinguishability. The implementation also proves indistinguishability of the normalized Green kernel and uniqueness of the physical evolution from that kernel. The claim compares jointly continuous fields of mild solutions for all initial heights, initial times and inverse temperatures.",
         "links": [
           {
-            "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean"
+            "label": "Fixed-data mild uniqueness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean#L25"
           },
           {
-            "label": "GreensCDRP.GreensFunction.Reading.height_continuous_ae",
+            "label": "Polish height space",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L59"
+          },
+          {
+            "label": "Joint height continuity",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L269"
+          },
+          {
+            "label": "Normalized Green uniqueness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/IsNormalizedGreenFieldAeEqOfSameNoise.lean#L18"
           }
         ]
       }
@@ -319,13 +327,17 @@
     {
       "id": "remark-2.11",
       "label": "Remark 2.11",
-      "title": "Feller property comparison for the KPZ solution map",
+      "title": "Feller continuity of the KPZ solution map",
       "coverage": {
-        "status": "supporting",
-        "scope": "Lean proves almost-sure joint continuity of the KPZ solution map. The separate bounded-continuous-observable expectation limit in the Feller statement has no linked declaration.",
+        "status": "restricted",
+        "scope": "Dunlap–Sorensen’s projected kernel theorem proves the case of unit inverse temperature by taking one height coordinate and zero centering. The original height topology is used. For arbitrary inverse temperature the expectation limit follows from the Green height continuity theorem and bounded convergence.",
         "links": [
           {
-            "label": "GreensCDRP.GreensFunction.Reading.height_continuous_ae",
+            "label": "Projected Feller theorem",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/ProjectedKernelFeller.lean#L31"
+          },
+          {
+            "label": "Joint height continuity",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean#L269"
           }
         ]

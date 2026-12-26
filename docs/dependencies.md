@@ -17,6 +17,10 @@ These are selected connections between results from different papers. Follow the
 | O’Connell, [Theorem 3.1(1) and Corollary 4.1](coverage/oconnell-toda.md) | KPZ line ensemble, [Propositions 3.2 and 3.4](coverage/corwin-hammond-kpz.md) | The zero-drift Toda diffusion and its polymer coordinate give the finite ensemble. Its Whittaker transition law is used in the proof of exponential Brownian Gibbs resampling. |
 | Airy line ensemble, [Brownian melon limit formalized alongside Theorem 3.1](../PathLaws/LastPassage/CHActualAiryPathLimit.lean#L343) | Directed landscape, [Brownian melon limit (2.1) and Airy sheet construction (§8)](coverage/directed-landscape.md) | The Lean developments share the Brownian melon edge limit in the Dauvergne–Ortmann–Virág convention. The Airy sheet construction uses that limit. |
 
+## Feller results across three papers
+
+[Dunlap and Sorensen’s projected Feller theorem](../PathLaws/Frozen/KS/ProjectedFeller/ProjectedKernelFeller.lean#L31) uses continuity of the Cole–Hopf evolution from the Green function paper. With one height coordinate and zero centering it gives the unit-temperature case of Green Remark 2.11. With centering at zero it gives the [Feller property on the pinned height space](../PathLaws/Frozen/KS/ProjectedFeller/PinnedScalarFeller.lean#L26) used by the ergodicity formalization. The [Cole–Hopf homeomorphism](../KPZErgodicity/Frozen/Main/StateSpaces/ExpLogHomeomorphisms.lean#L38) gives the corresponding continuous-density quotient in Remark 11.2.
+
 ## Applications still open in Lean
 
 | Input | Application in the paper | Remaining work |
