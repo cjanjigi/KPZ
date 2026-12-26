@@ -6,7 +6,7 @@
     "Alan Hammond"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/corwin-hammond-kpz.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/corwin-hammond-kpz.md",
@@ -49,7 +49,7 @@
         "links": [
           {
             "label": "Markov theorem",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean"
           }
         ]
       }
@@ -59,12 +59,12 @@
       "label": "Proposition 3.4",
       "title": "Finite-ensemble exponential Brownian Gibbs resampling",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. Fixed compact interval at positive times and first-curve resampling of the zero-drift ensemble. Arbitrary blocks of lines remain open.",
+        "status": "supporting",
+        "scope": "For the zero-drift O’Connell–Yor ensemble, the kernel covers arbitrary finite sets of rows on a fixed interval at positive times, using the full exterior and the normalized tilt by the incident Toda bonds.",
         "links": [
           {
-            "label": "Conditional Gibbs law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYGibbs/OcyTopCurveGibbs.lean"
+            "label": "PathLaws.Polymer.OCY.ocy_full_block_gibbs",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Provider/KM/OCYGibbs/OcyBlockGibbs.lean"
           }
         ]
       }
@@ -74,9 +74,18 @@
       "label": "Proposition 3.7",
       "title": "Top-curve convergence to the narrow-wedge solution",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed as a standalone source correspondence. See the  for semi-discrete-to-SHE inputs.",
-        "links": []
+        "status": "supporting",
+        "scope": "Supporting Lean. There is fixed-endpoint common-noise $L^2$ convergence of scaled kernels and convergence of the one-point narrow-wedge Laplace tests. The proposition concerns weak convergence of the spatial path law on compact intervals.",
+        "links": [
+          {
+            "label": "KPZHorizon.exists_ocy_scaling_coupling_impl",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/OCY/ScalingLimit.lean"
+          },
+          {
+            "label": "KPZErgodicity.GridTail.ocy_laplace_tendsto_she",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Integrable/OcyNarrowWedgeScaling.lean"
+          }
+        ]
       }
     }
   ],

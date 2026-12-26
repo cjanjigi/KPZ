@@ -8,7 +8,7 @@
     "Evan Sorensen"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-horizon.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/kpz-horizon.md",
@@ -97,14 +97,14 @@
     {
       "id": "1.1",
       "label": "1.1",
-      "title": "pinned KPZ (SHE) jointly invariant law",
+      "title": "Jointly stationary and time-ergodic pinned KPZ law",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. Finite-projection invariance is sealed. Joint uniqueness and total ergodicity remain open here.",
+        "status": "supporting",
+        "scope": "For white noise with its normalized Green field and a nonempty strictly ordered drift tuple, Lean constructs a measurable common-noise evolution and its unique jointly stationary and time-ergodic law in the prescribed slope class. The initial tuple is independent of the forcing. The law has the Brownian simplex representation and the stated Brownian marginals.",
         "links": [
           {
-            "label": "KPZHorizon.she_horizon_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/SheHorizonInvariant.lean#L19"
+            "label": "KPZHorizon.busedrift_invariant_height_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/InvariantHeight/BusedriftInvariantHeightLaw.lean#L29"
           }
         ]
       }
@@ -143,30 +143,30 @@
     {
       "id": "1.3",
       "label": "1.3",
-      "title": "dense jumps of the KPZ horizon",
+      "title": "Dense drift jumps of the KPZ horizon",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Draft proof obligation and supporting declarations",
+        "status": "supporting",
+        "scope": "One measurable full event under the positive-temperature horizon law gives a shared countably infinite dense discontinuity set for all nonzero spatial edges.",
         "links": [
           {
             "label": "KPZHorizon.horizon_jumps_every_edge",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HorizonJumps/HorizonJumpsEveryEdge.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonJumps/HorizonJumpsEveryEdge.lean#L14"
           },
           {
             "label": "PathLaws.Monotone.mem_jumpSet_iff_rational_jump_crossing",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MeasurableJumpSet/MemJumpSetIffRationalJumpCrossing.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/MemJumpSetIffRationalJumpCrossing.lean#L18"
           },
           {
             "label": "PathLaws.Monotone.rational_jump_crossing_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MeasurableJumpSet/RationalJumpCrossingUnique.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/RationalJumpCrossingUnique.lean#L17"
           },
           {
             "label": "PathLaws.Monotone.exists_measurable_rational_jump_code",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MeasurableJumpSet/ExistsMeasurableRationalJumpCode.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/ExistsMeasurableRationalJumpCode.lean#L18"
           },
           {
             "label": "PathLaws.Monotone.countable_jumpSet",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/MeasurableJumpSet/CountableJumpSet.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KH/MeasurableJumpSet/CountableJumpSet.lean#L17"
           }
         ]
       }
@@ -176,9 +176,14 @@
       "label": "1.4",
       "title": "SHE Busemann exceptional directions",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed",
-        "links": []
+        "status": "supporting",
+        "scope": "On the completed canonical noise space with its normalized Green field, the exceptional directions of the scaled cocycle are almost surely countable and dense for each original-noise representative.",
+        "links": [
+          {
+            "label": "KPZHorizon.she_busemann_dense_jumps",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonJumps/SheBusemannDenseJumps.lean#L23"
+          }
+        ]
       }
     },
     {
@@ -471,30 +476,30 @@
     {
       "id": "2.11",
       "label": "2.11",
-      "title": "(i)–(iii) milestone 1; (iv) later (uses 3.2, 4.3)",
+      "title": "Horizon symmetries",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Draft proof obligation and supporting declarations",
+        "status": "supporting",
+        "scope": "Spatial reanchoring, scaling, drift-increment stationarity and reflection invariance. Reflection reverses the spatial coordinate and uses the left limit at the reversed drift.",
         "links": [
           {
             "label": "KPZHorizon.horizon_translation_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Horizon/HorizonTranslationInvariance.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonTranslationInvariance.lean#L23"
           },
           {
             "label": "KPZHorizon.horizon_scaling_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Horizon/HorizonScalingInvariance.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonScalingInvariance.lean#L25"
           },
           {
             "label": "KPZHorizon.horizon_drift_increment_stationarity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Horizon/HorizonDriftIncrementStationarity.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonDriftIncrementStationarity.lean#L24"
           },
           {
             "label": "KPZHorizon.horizon_reflection_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/HorizonReflection/HorizonReflectionInvariance.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/HorizonReflection/HorizonReflectionInvariance.lean#L14"
           },
           {
             "label": "KPZHorizon.horizonReanchorFamily",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/Horizon/HorizonReanchorFamily.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/Horizon/HorizonReanchorFamily.lean#L20"
           }
         ]
       }
@@ -583,21 +588,31 @@
     {
       "id": "3.2",
       "label": "3.2",
-      "title": "SHE Busemann process (ergodicity campaign input)",
+      "title": "SHE Busemann process",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. See the Busemann construction gaps in the ergodicity guide.",
-        "links": []
+        "status": "supporting",
+        "scope": "Given canonical white noise and its normalized Green field, provides the signed family at positive inverse temperature, with Green reconstruction, deterministic-cut past measurability and the point and static ratio limit statements.",
+        "links": [
+          {
+            "label": "KPZHorizon.exists_she_busemann_process",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/Busemann/ExistsSheBusemannProcess.lean#L46"
+          }
+        ]
       }
     },
     {
       "id": "3.3",
       "label": "3.3",
-      "title": "SHE Busemann uniqueness",
+      "title": "Uniqueness of the invariant SHE density law",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed",
-        "links": []
+        "status": "supporting",
+        "scope": "For a jointly measurable positive tuple pinned to one at zero and in the static slope class, assuming joint invariance and independence of the entire tuple from the common future noise, produces a measurable continuous realization with the exponentiated Busemann law on the canonical reference space.",
+        "links": [
+          {
+            "label": "KPZHorizon.she_invariant_law_unique",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/InvariantLaw/SheInvariantLawUnique.lean#L28"
+          }
+        ]
       }
     },
     {
@@ -833,27 +848,27 @@
       "title": "SHE joint invariance",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed finite-projection invariance at each fixed positive time.",
+        "scope": "Given a measurable horizon sample independent of the Green field at the stated inverse temperature, constructs a measurable normalized boundary output on a full-measure subtype. Its finite-projection law agrees with the horizon projection at each fixed positive time.",
         "links": [
           {
             "label": "KPZHorizon.she_horizon_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/SheHorizonInvariant.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheHorizonInvariant.lean#L19"
           },
           {
             "label": "KPZHorizon.she_invar_rescaled_boundary_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarRescaledBoundaryLaw.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarRescaledBoundaryLaw.lean#L22"
           },
           {
             "label": "KPZHorizon.sheInvarTemperature",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarTemperature.lean#L12"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarTemperature.lean#L12"
           },
           {
             "label": "KPZHorizon.sheInvarDrift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarDrift.lean#L12"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/SheInvarDrift.lean#L12"
           },
           {
             "label": "KPZHorizon.is_normalized_she_boundary",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZHorizon/Frozen/SHE/HorizonInvariant/IsNormalizedSheBoundary.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/HorizonInvariant/IsNormalizedSheBoundary.lean#L13"
           }
         ]
       }
@@ -861,14 +876,14 @@
     {
       "id": "4.3",
       "label": "4.3",
-      "title": "SHE Busemann = KPZ horizon",
+      "title": "SHE Busemann and KPZ horizon process law",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed. Full field identification remains to be reconciled.",
+        "status": "supporting",
+        "scope": "On the completed canonical noise space with its normalized Green field, gives a measurable càdlàg version for each original-noise representative. The version has the law of $\\beta$ times the given horizon and agrees on one full event with the Busemann spatial profiles at directions $\\beta\\lambda$.",
         "links": [
           {
-            "label": "PathLaws.Cadlag.isCadlag_of_pointwise_one_sided_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KH/Cadlag/IsCadlagOfPointwiseOneSidedLimits.lean#L19"
+            "label": "KPZHorizon.she_busemann_horizon_law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Frozen/SHE/BusemannHorizon/SheBusemannHorizonLaw.lean#L28"
           }
         ]
       }

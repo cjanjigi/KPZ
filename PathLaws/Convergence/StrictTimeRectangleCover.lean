@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Convergence.StrictTimeCompactExhaustion
 public import PathLaws.LastPassage.BrownianTemporalGridSequence
+public import Mathlib.CategoryTheory.Countable
 
 @[expose] public section
 

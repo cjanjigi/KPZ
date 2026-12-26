@@ -2,9 +2,9 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import GreensCDRP.Frozen.Assumptions.CICMTopology
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.Topology.CICM.Basic
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Run 028 r2 hint probe for Q18 (module U, formerly N): the reviewer's fprobe4 proofs of U1–U5
 (N1–N5 there), against the r2 interfaces of A9 and H2. -/

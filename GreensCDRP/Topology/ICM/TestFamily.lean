@@ -3,9 +3,10 @@ module
 public import GreensCDRP.Frozen.Assumptions.ICMTestFamily
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.MeasureTheory.GaussianWeight
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Approximation by an admissible test family (ruling D10)

@@ -4,6 +4,7 @@ public import KPZErgodicity.Frozen.AppendixC.Extension.State
 public import KPZErgodicity.AppendixC.Provider.Extension.ContinuousProfileValue
 public import KPZErgodicity.State.NormalizedProfiles
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Rational evaluations determine the Borel field of the normalized state in `sec:unique`. -/
 

@@ -5,7 +5,6 @@ public import GreensCDRP.MeasureTheory.FormalTVIntegral
 public import GaussianAnalysis.HeatKernel.GaussianShiftBound
 public import GreensCDRP.Frozen.Polymer.IsM2MPolymer
 public import GreensCDRP.Convergence.PartitionKernel
-import Mathlib
 
 /-! Analytic steps in the Dirac-boundary limit of `prop:conv:TV`, with E8. -/
 

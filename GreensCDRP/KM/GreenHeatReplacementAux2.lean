@@ -7,6 +7,7 @@ public import GreensCDRP.Noise.SigmaBasic
 public import GreensCDRP.WalshChaos.RnFieldMeasurable
 public import GreensCDRP.InitialConditions.GreenComposition
 public import GreensCDRP.InitialConditions.HeatConvolution
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 -- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.OCYTransform
 public import PathLaws.Polymer.OCY.Ensemble
 

@@ -1,7 +1,8 @@
 module
 
 public import GreensCDRP.Frozen.Assumptions.ICMTestFamily
-import Mathlib
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-! Run 028 r2 calibration of provider item Q08: the reviewer's warning-free fprobe6 text,
 unchanged except for this docstring. It is the hint text for Q08. -/

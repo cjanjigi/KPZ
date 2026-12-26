@@ -44,7 +44,7 @@ theorem busemann_one_sided_envelope_exists
       ∀ᵐ ω ∂HermiteSobolev.completedMeasure P.1,
         busemann_one_sided_envelope (B ω) (lam0 ω) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_one_sided_envelope_exists_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

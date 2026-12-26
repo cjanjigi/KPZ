@@ -2,7 +2,6 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.ICMTopology
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
-import Mathlib
 import GreensCDRP.MeasureTheory.GaussianWeight
 
 /-! Run 028 r2 hint probe for Q06 (module D): the reviewer's fprobe8 proofs of D1–D6 and

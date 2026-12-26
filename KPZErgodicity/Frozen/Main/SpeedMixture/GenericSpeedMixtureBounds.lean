@@ -82,7 +82,7 @@ theorem generic_speed_mixture_bounds
               (genericSpeedLaw t (Q t x)) ∧
             genericSpeedMixture t (Q t x) (genericBusemannReadout F γ) .minus x y < ⊤ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_speed_mixture_bounds_provider ι Pnoise W hW hrecall Z hZ B hB M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

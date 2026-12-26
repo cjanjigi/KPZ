@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Polymer.OCY.TodaWhittaker
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

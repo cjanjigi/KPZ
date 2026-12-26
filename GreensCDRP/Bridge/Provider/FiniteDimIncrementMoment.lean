@@ -4,6 +4,7 @@ public import GreensCDRP.Bridge.Provider.FiniteDimIncrementLaw
 public import PathLaws.Brownian.Existence.OneSided
 public import GaussianAnalysis.Probability.GaussianAbsoluteMoments
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-! The affine-increment argument of `lem:BBest`, including L18. -/
 

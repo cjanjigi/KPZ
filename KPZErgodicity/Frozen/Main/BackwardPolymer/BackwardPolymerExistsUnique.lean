@@ -53,7 +53,7 @@ theorem backward_polymer_exists_unique
           ∀ α : ℝ≥0, 0 < α → α < 1 / 2 →
             ∀ᵐ X ∂Q.toMeasure, backward_path_locally_holder t α X :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_exists_unique_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

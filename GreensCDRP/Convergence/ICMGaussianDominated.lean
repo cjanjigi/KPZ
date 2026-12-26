@@ -4,6 +4,7 @@ public import GreensCDRP.Frozen.Assumptions.ICMTopology
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import GreensCDRP.Topology.ICM.Basic
 import GaussianAnalysis.HeatKernel.PolynomialGaussianWeight
+public import Mathlib.Algebra.Order.Ring.Star
 
 /-! Gaussian domination for the boundary integrals in `thm:polyreg`. -/
 

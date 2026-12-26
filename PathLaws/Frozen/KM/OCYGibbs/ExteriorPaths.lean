@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 
 @[expose] public section

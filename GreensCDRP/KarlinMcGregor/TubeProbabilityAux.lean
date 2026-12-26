@@ -13,6 +13,7 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Tactic
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Auxiliary interval, collision, and mixture facts for `prop:KMG`. -/
 

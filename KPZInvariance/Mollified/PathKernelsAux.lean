@@ -2,7 +2,6 @@ module
 
 public import KPZInvariance.Mollified.PathKernelsBase
 public import GaussianAnalysis.Analysis.L2Differentiation
-
 public import KPZInvariance.Setting
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -18,7 +17,6 @@ public import PathLaws.Brownian.BridgeDisintegration
 public import GreensCDRP.Noise.SpaceTimeNoise
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.ContinuousMap.Compact
-
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
@@ -37,6 +35,9 @@ public import KPZInvariance.Frozen.BI.K2PathKernels.MollifiedSlope
 public import KPZInvariance.Frozen.BI.K2PathKernels.MollifiedHeight
 public import KPZInvariance.Frozen.BI.K2PathKernels.MollifiedHeightIntegrable
 public import KPZInvariance.Frozen.BI.K2PathKernels.RescaleHasCompactSupport
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+
 
 @[expose] public section
 

@@ -64,7 +64,7 @@ theorem extended_cocycle_growth
       ∀ t : ℝ, Tendsto (cocycleSpatialGrowthError (F p lam sig) lam t)
         (Filter.comap (fun x : {x : ℝ // x ≠ 0} => |x.1|) atTop) (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.extended_cocycle_growth_provider ι P W hW hrecall Z hZ BM hBM D hdense ν hconstructed F hF
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

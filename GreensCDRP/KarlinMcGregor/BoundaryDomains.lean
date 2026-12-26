@@ -7,6 +7,7 @@ public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import GreensCDRP.InitialConditions.Provider.Finite
 import GreensCDRP.Setting.Provider.ICMMDirac
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Boundary values in the transition kernels of `prop:KMG`. -/
 

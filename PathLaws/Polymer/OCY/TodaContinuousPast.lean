@@ -1,6 +1,11 @@
 module
 
 public import PathLaws.Polymer.OCY.EnsembleAux
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

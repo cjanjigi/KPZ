@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
 public import PathLaws.Frozen.KM.OCYGibbs.SegmentPaths
 public import PathLaws.Frozen.KM.OCYGibbs.FreeTopBridge

@@ -6,6 +6,7 @@ public import KPZErgodicity.AppendixB.Provider.IntegrableEdges
 public import ErgodicTheory.CocycleDrift
 public import ErgodicTheory.CubicalMaximal
 public import ErgodicTheory.Shape.UniformLatticeLimit
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-! The conditional drift and independently proved lattice estimate used by `lm:Bus54`. -/
 

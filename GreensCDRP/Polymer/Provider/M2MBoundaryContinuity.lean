@@ -8,6 +8,7 @@ import GreensCDRP.Chaos.Positivity.Positive
 import GreensCDRP.Continuity.Provider.RnPolynomialBounds
 import GreensCDRP.InitialConditions.JointPointwiseContinuity
 import Mathlib.Tactic
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Boundary coordinate expectations for the CDRP (`thm:polyreg(iv)`). -/
 

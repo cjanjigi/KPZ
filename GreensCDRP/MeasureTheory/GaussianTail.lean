@@ -4,7 +4,6 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.Support
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.MeasureTheory.GaussianWeight
 

@@ -3,6 +3,7 @@ module
 public import PathLaws.Provider.KM.OCYGibbs.ExistsUniqueTopBridgeTilt
 public import PathLaws.Brownian.BridgeDisintegrationAux
 public import PathLaws.Polymer.OCY.TodaTopBridge
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

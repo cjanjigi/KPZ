@@ -10,6 +10,7 @@ public import PathLaws.Brownian.Existence.OneSided
 public import PathLaws.Brownian.Provider.BridgeEndpoints
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-! Endpoint support from the bridge density and first-moment limits in `eq:p2pIC`,
 with the maximum-based domination of amended L19. -/

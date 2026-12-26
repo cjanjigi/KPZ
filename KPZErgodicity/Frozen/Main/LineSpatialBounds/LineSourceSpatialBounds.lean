@@ -70,7 +70,7 @@ theorem line_source_spatial_bounds
                       ratio ≤ lineSpatialBoundMultiplier eps lam y *
                         Real.exp (extendedBusemann p kappa ((t,x),(t,y)))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.line_source_spatial_bounds_provider ι P W hW hrecall Z hZ BM hBM D hdense ν hconstructed
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

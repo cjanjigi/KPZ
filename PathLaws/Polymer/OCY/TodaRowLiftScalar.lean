@@ -3,6 +3,8 @@ module
 public import PathLaws.Polymer.OCY.EnsembleAux
 public import PathLaws.Brownian.FeynmanKacRegularity.ContinuousPaths
 public import PathLaws.Brownian.FeynmanKacRegularity.PathCalculus
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import GreensCDRP.Polymer.GridProjection
 public import GreensCDRP.Polymer.EndpointGridMarginal
 public import GreensCDRP.Polymer.GridScheffeAux
 public import GreensCDRP.Frozen.Polymer.IsP2PPolymer
+public import Mathlib.CategoryTheory.Countable
 
 /-! Finite-dimensional continuity in `prop:polyexist(iv)`. -/
 

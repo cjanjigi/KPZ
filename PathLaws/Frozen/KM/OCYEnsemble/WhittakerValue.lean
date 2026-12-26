@@ -1,9 +1,10 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import PathLaws.Frozen.KM.OCYEnsemble.TriangleCoordinates
 public import PathLaws.Frozen.KM.OCYEnsemble.WhittakerEnergy
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

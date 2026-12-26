@@ -1,6 +1,7 @@
 module
 
 public import KPZErgodicity.Main.Busemann.GreenShearTransfer
+public import Mathlib.Algebra.Order.Star.Real
 
 @[expose] public section
 

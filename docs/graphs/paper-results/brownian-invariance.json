@@ -6,7 +6,7 @@
     "Jeremy Quastel"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/brownian-invariance.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/brownian-invariance.md",
@@ -39,6 +39,13 @@
         "lemma-4.3",
         "lemma-4.4"
       ]
+    },
+    {
+      "id": "section-other",
+      "title": "Further results",
+      "members": [
+        "drifted-profile-and-future-noise"
+      ]
     }
   ],
   "results": [
@@ -48,11 +55,15 @@
       "title": "White-noise invariance and pinned Brownian heights",
       "coverage": {
         "status": "restricted",
-        "scope": "Sealed pinned-height path-law invariance, with the initial Brownian path and forcing independent. The Burgers derivative interpretation is explained in the guide.",
+        "scope": "For independent two-sided standard Brownian initial height and white-noise forcing on a complete probability space with the corresponding normalized Green field, the slope pairings of a measurable positive output agreeing almost surely with the SHE superposition at fixed $s<t$ are jointly centered Gaussian. Their covariance is the spatial $L^2$ inner product of the test functions. Lean also constructs a measurable positive output and proves its pinned-height law.  ·",
         "links": [
           {
+            "label": "Gaussian test pairings",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K16aSlope/SlopePairingFinFamilyGaussian.lean#L13"
+          },
+          {
             "label": "Pinned-height law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K18MainTheorem/BrownianNormalizedSuperpositionIdentDistrib.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K16bPinnedHeight/ExistsBrownianPinnedHeightProfileLaw.lean#L13"
           }
         ]
       }
@@ -193,6 +204,25 @@
           {
             "label": "Drift estimates",
             "url": "https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f/KPZInvariance/Frozen/BI/K11BDriftUniform"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drifted-profile-and-future-noise",
+      "label": "Drifted profile and future noise",
+      "title": "",
+      "coverage": {
+        "status": "supporting",
+        "scope": "For fixed $s<t$ and drift $\\lambda$ under the same noise and Green-field hypotheses, a measurable continuous version of the normalized SHE superposition has the law of $\\exp(B(x)+\\lambda x)$. The slice construction supplies measurable input and output versions and the product law of output and future noise.  ·",
+        "links": [
+          {
+            "label": "Normalized profile law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K18MainTheorem/BrownianNormalizedSuperpositionIdentDistrib.lean#L17"
+          },
+          {
+            "label": "Joint-law construction",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/Frozen/BI/K18MainTheorem/ExistsBrownianInvariantJointVersions.lean#L21"
           }
         ]
       }

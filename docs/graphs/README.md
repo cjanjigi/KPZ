@@ -2,6 +2,8 @@
 
 Select a result to see its Lean status, links to the declarations where available, and the recorded results it uses or is used by. The viewer has a searchable list and expandable sections. Arrows show selected uses in the written proofs.
 
+The [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) traces direct imports and importers for individual modules. Use it to find the implementation behind a paper result or the files that rely on a module.
+
 | Paper | Interactive map | Static map | Coverage table |
 | --- | --- | --- | --- |
 | The directed landscape | [Open](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape) | [Dependence map](paper-results/directed-landscape.md) | [Coverage](../coverage/directed-landscape.md) |
@@ -35,5 +37,7 @@ Edit the numbered coverage tables in `docs/coverage/` to update Lean status and 
 node scripts/build-paper-maps.mjs
 node scripts/build-paper-maps.mjs --check
 ```
+
+After imports or module paths change, regenerate and check the module map with `node scripts/build-import-map.mjs` and `node scripts/build-import-map.mjs --check`.
 
 Use the [coverage key](../status.md) for status definitions and the [continuation guide](../continuation.md) to pick up open proof work.

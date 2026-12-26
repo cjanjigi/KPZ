@@ -3,7 +3,9 @@ module
 public import KPZErgodicity.Frozen.Main.BackwardPolymer.BackwardPolymerWindowLaw
 public import PathLaws.Convergence.CompactBoxPathGluing
 import PathLaws.Extension.Provider.KolmogorovExtension
-import Mathlib
+public import Mathlib.CategoryTheory.Countable
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Continuous half-line window gluing for `sem-pol.a`. -/
 

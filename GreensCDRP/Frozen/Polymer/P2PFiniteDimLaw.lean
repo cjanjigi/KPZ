@@ -20,6 +20,8 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Measure.WithDensity
 
 @[expose] public section
 

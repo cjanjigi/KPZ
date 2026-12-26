@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Polymer.OCY.TodaRowLiftLocalizedStep
 public import PathLaws.Polymer.OCY.TodaRowLiftPathPrefix
+public import Mathlib.CategoryTheory.Countable
 
 @[expose] public section
 

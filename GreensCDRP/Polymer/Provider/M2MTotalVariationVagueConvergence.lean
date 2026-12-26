@@ -7,7 +7,7 @@ import GreensCDRP.Polymer.InteriorGreenTest
 import GreensCDRP.Convergence.Provider.PartitionConvergence
 import GreensCDRP.Convergence.DiracTestConvergence
 import GreensCDRP.Setting.Provider.ICMMDirac
-import Mathlib
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Dirac-boundary total variation convergence in `prop:conv:TV`, with E8. -/
 

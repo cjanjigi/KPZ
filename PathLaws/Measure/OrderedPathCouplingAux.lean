@@ -64,9 +64,97 @@ private theorem graph_condKernel {A B : Type*} [MeasurableSpace A]
       (measurableSet_eq_fun (hf.comp measurable_snd) measurable_fst)).2
     exact ae_of_all μ fun _ => rfl
 
+/- Internal Kimi Low attribution: this conditional-law lift is part of Lean's finite-label
+formalization of the Skorokhod step before DOV L:sheet-lem. The draft supplied the
+intermediate joint measure and its almost-everywhere observation equality. -/
+/-- The conditional-law lift in Lean's finite-label formalization of the Skorokhod step
+before DOV L:sheet-lem preserves the complete joint law of the observations. -/
+theorem exists_joint_observation_coupling_lift {A B S T : Type*}
+    [MeasurableSpace A] [StandardBorelSpace A]
+    [MeasurableSpace B] [StandardBorelSpace B]
+    [MeasurableSpace S] [MeasurableEq S] [MeasurableSpace T] [MeasurableEq T]
+    (μ : Measure A) (ν : Measure B) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {f : A → S} {g : B → T} (hf : Measurable f) (hg : Measurable g)
+    (π : Measure (S × T)) [IsProbabilityMeasure π]
+    (hfst : π.fst = μ.map f) (hsnd : π.snd = ν.map g)
+    : ∃ Γ : Measure (A × B), IsProbabilityMeasure Γ ∧ Γ.fst = μ ∧ Γ.snd = ν ∧
+      Γ.map (Prod.map f g) = π := by
+  classical
+  have : Nonempty A := nonempty_of_isProbabilityMeasure μ
+  have : Nonempty B := nonempty_of_isProbabilityMeasure ν
+  let ρ := μ.map (fun x => (f x, x))
+  let σ := ν.map (fun y => (g y, y))
+  let κ : Kernel (S × T) A := ρ.condKernel.comap Prod.fst measurable_fst
+  let η : Kernel (S × T) B := σ.condKernel.comap Prod.snd measurable_snd
+  -- Sample the two conditional laws independently over each observation pair drawn from π.
+  let Γ := (κ ×ₖ η) ∘ₘ π
+  have hμ := graph_condKernel μ hf
+  have hν := graph_condKernel ν hg
+  -- The graph disintegrations recover the original laws and identify each observation.
+  have hμ' : ∀ᵐ p ∂π, ∀ᵐ x ∂ρ.condKernel p.1, f x = p.1 := by
+    apply ae_of_ae_map (μ := π) (p := fun s => ∀ᵐ x ∂ρ.condKernel s, f x = s)
+      measurable_fst.aemeasurable
+    change ∀ᵐ s ∂π.fst, ∀ᵐ x ∂ρ.condKernel s, f x = s
+    rw [hfst]
+    exact hμ.2
+  have hν' : ∀ᵐ p ∂π, ∀ᵐ y ∂σ.condKernel p.2, g y = p.2 := by
+    apply ae_of_ae_map (μ := π) (p := fun t => ∀ᵐ y ∂σ.condKernel t, g y = t)
+      measurable_snd.aemeasurable
+    change ∀ᵐ t ∂π.snd, ∀ᵐ y ∂σ.condKernel t, g y = t
+    rw [hsnd]
+    exact hν.2
+  refine ⟨Γ, inferInstance, ?_, ?_, ?_⟩
+  -- The first projection integrates out η and recovers μ from the first marginal of π.
+  · change (Γ.map Prod.fst) = μ
+    rw [Measure.map_comp _ _ measurable_fst]
+    rw [← Kernel.fst_eq]
+    rw [Kernel.fst_prod, comp_comap_eq_comp_map]
+    change ρ.condKernel ∘ₘ π.fst = μ
+    rw [hfst]
+    exact hμ.1
+  -- The second projection integrates out κ and recovers ν from the second marginal of π.
+  · change (Γ.map Prod.snd) = ν
+    rw [Measure.map_comp _ _ measurable_snd]
+    rw [← Kernel.snd_eq]
+    rw [Kernel.snd_prod, comp_comap_eq_comp_map]
+    change σ.condKernel ∘ₘ π.snd = ν
+    rw [hsnd]
+    exact hν.1
+  · let M := π ⊗ₘ (κ ×ₖ η)
+    -- M retains the sampled observation pair alongside the conditionally sampled original pair.
+    let : MeasurableEq (S × T) := ⟨by
+      simpa only [Set.diagonal, Prod.ext_iff, Set.ofPred_and] using
+        (measurableSet_eq_fun (measurable_fst.comp measurable_fst)
+          (measurable_fst.comp measurable_snd) :
+          MeasurableSet {p : (S × T) × (S × T) | p.1.1 = p.2.1}).inter
+        (measurableSet_eq_fun (measurable_snd.comp measurable_fst)
+          (measurable_snd.comp measurable_snd) :
+          MeasurableSet {p : (S × T) × (S × T) | p.1.2 = p.2.2})⟩
+    have hobs : ∀ᵐ q ∂M, Prod.map f g q.2 = q.1 := by
+      apply Measure.ae_compProd_of_ae_ae
+      · exact measurableSet_eq_fun ((hf.prodMap hg).comp measurable_snd) measurable_fst
+      · filter_upwards [hμ', hν'] with p hp hq
+        have hm : MeasurableSet {q : A × B | Prod.map f g q = p} :=
+          measurableSet_eq_fun (hf.prodMap hg) measurable_const
+        rw [Kernel.prod_apply]
+        apply (Measure.ae_prod_iff_ae_ae hm).2
+        filter_upwards [hp] with x hx
+        filter_upwards [hq] with y hy
+        simp only [Prod.map_apply, hx, hy]
+    calc
+      Γ.map (Prod.map f g) = M.snd.map (Prod.map f g) := by rw [Measure.snd_compProd]
+      _ = M.map (Prod.map f g ∘ Prod.snd) := Measure.map_map (hf.prodMap hg) measurable_snd
+      _ = M.map Prod.fst := by
+        apply Measure.map_congr
+        filter_upwards [hobs] with q hq
+        simpa only [Function.comp_apply] using hq
+      _ = π := Measure.fst_compProd π (κ ×ₖ η)
+
+/-! The relation-preserving form follows by pulling the observation relation back
+along the map whose law is preserved above. -/
 /-- A coupling of measurable observations lifts to a coupling of the original probability
-measures, preserving any measurable relation between the observations. This is the
-conditional-law gluing step for the dense-mesh argument in `lm:Q-mono`. -/
+measures while preserving any measurable observation relation; this is the relation
+corollary of the conditional-law lift before DOV L:sheet-lem. -/
 theorem exists_coupling_lift {A B S T : Type*}
     [MeasurableSpace A] [StandardBorelSpace A]
     [MeasurableSpace B] [StandardBorelSpace B]
@@ -78,52 +166,13 @@ theorem exists_coupling_lift {A B S T : Type*}
     {R : Set (S × T)} (hR : MeasurableSet R) (hπ : ∀ᵐ p ∂π, p ∈ R) :
     ∃ Γ : Measure (A × B), IsProbabilityMeasure Γ ∧ Γ.fst = μ ∧ Γ.snd = ν ∧
       ∀ᵐ p ∂Γ, (f p.1, g p.2) ∈ R := by
-  classical
-  have : Nonempty A := nonempty_of_isProbabilityMeasure μ
-  have : Nonempty B := nonempty_of_isProbabilityMeasure ν
-  let ρ := μ.map (fun x => (f x, x))
-  let σ := ν.map (fun y => (g y, y))
-  let κ : Kernel (S × T) A := ρ.condKernel.comap Prod.fst measurable_fst
-  let η : Kernel (S × T) B := σ.condKernel.comap Prod.snd measurable_snd
-  let Γ := (κ ×ₖ η) ∘ₘ π
-  have hμ := graph_condKernel μ hf
-  have hν := graph_condKernel ν hg
-  refine ⟨Γ, inferInstance, ?_, ?_, ?_⟩
-  · change (Γ.map Prod.fst) = μ
-    rw [Measure.map_comp _ _ measurable_fst]
-    rw [← Kernel.fst_eq]
-    rw [Kernel.fst_prod, comp_comap_eq_comp_map]
-    change ρ.condKernel ∘ₘ π.fst = μ
-    rw [hfst]
-    exact hμ.1
-  · change (Γ.map Prod.snd) = ν
-    rw [Measure.map_comp _ _ measurable_snd]
-    rw [← Kernel.snd_eq]
-    rw [Kernel.snd_prod, comp_comap_eq_comp_map]
-    change σ.condKernel ∘ₘ π.snd = ν
-    rw [hsnd]
-    exact hν.1
-  · have hμ' : ∀ᵐ p ∂π, ∀ᵐ x ∂ρ.condKernel p.1, f x = p.1 := by
-      apply ae_of_ae_map (μ := π) (p := fun s => ∀ᵐ x ∂ρ.condKernel s, f x = s)
-        measurable_fst.aemeasurable
-      change ∀ᵐ s ∂π.fst, ∀ᵐ x ∂ρ.condKernel s, f x = s
-      rw [hfst]
-      exact hμ.2
-    have hν' : ∀ᵐ p ∂π, ∀ᵐ y ∂σ.condKernel p.2, g y = p.2 := by
-      apply ae_of_ae_map (μ := π) (p := fun t => ∀ᵐ y ∂σ.condKernel t, g y = t)
-        measurable_snd.aemeasurable
-      change ∀ᵐ t ∂π.snd, ∀ᵐ y ∂σ.condKernel t, g y = t
-      rw [hsnd]
-      exact hν.2
-    have hm : MeasurableSet {p : A × B | (f p.1, g p.2) ∈ R} :=
-      hR.preimage (hf.prodMap hg)
-    apply Measure.ae_comp_of_ae_ae hm
-    filter_upwards [hμ', hν', hπ] with p hp hq hpq
-    rw [Kernel.prod_apply]
-    apply (Measure.ae_prod_iff_ae_ae hm).2
-    filter_upwards [hp] with x hx
-    filter_upwards [hq] with y hy
-    simpa only [hx, hy] using hpq
+  obtain ⟨Γ, hprob, hfstΓ, hsndΓ, hmap⟩ :=
+    exists_joint_observation_coupling_lift μ ν hf hg π hfst hsnd
+  refine ⟨Γ, hprob, hfstΓ, hsndΓ, ?_⟩
+
+  have hrel : ∀ᵐ q ∂Γ.map (Prod.map f g), q ∈ R := by simpa [hmap] using hπ
+  -- Pull the relation on the observation law back along the observation map.
+  exact (ae_map_iff (hf.prodMap hg).aemeasurable hR).1 hrel
 
 /-- Finite ordered observation couplings extend to a coupling satisfying every observation
 inequality on a countable index set. The observation functions are continuous on Polish

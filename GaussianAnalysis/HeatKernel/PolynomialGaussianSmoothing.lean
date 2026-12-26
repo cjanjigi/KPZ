@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib
 import GaussianAnalysis.HeatKernel.PolynomialGaussianWeight
 
 /-!

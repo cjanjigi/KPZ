@@ -4,7 +4,6 @@ public import KPZErgodicity.Frozen.AppendixC.Extension.Normalize
 import KPZErgodicity.AppendixC.Provider.Extension.ContinuousProfileValue
 import GreensCDRP.Topology.Provider.CICMTopologyPolish
 import GreensCDRP.Topology.CICM.Coordinates
-import Mathlib
 
 @[expose] public section
 

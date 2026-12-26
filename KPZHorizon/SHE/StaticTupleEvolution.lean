@@ -7,6 +7,7 @@ public import GreensCDRP.Mild.FieldMeasurable
 public import PathLaws.Frozen.KH.Queues.PositiveTemperature
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Measurable normalized SHE tuples for H `ZZf` and `thm:SHE_Buse_unique`. -/
 

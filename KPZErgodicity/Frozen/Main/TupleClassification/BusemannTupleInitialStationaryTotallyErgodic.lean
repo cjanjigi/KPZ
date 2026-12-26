@@ -82,7 +82,7 @@ theorem busemann_tuple_initial_stationary_totally_ergodic
           (HermiteSobolev.completedMeasure P.1)
           (busemannTupleClassLaw P.1 B lam 0) S) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_tuple_initial_stationary_totally_ergodic_provider ι P W hW hrecall Z hZ B hB n lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

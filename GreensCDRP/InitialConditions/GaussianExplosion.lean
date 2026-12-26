@@ -6,10 +6,10 @@ public import GreensCDRP.Frozen.Assumptions.IsNormalizedGreenField
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib
 import GreensCDRP.Continuity.RnPolynomialBounds
 import GreensCDRP.GaussianAdapters.HeatKernel
 import GaussianAnalysis.HeatKernel.PolynomialGaussianSmoothing
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Explosion beyond the Gaussian threshold (`prop:IC:ICMsharp`). -/
 

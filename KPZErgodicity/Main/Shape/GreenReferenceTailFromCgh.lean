@@ -5,6 +5,7 @@ public import KPZErgodicity.Main.Shape.CghGuardedModulus
 public import KPZErgodicity.Main.Shape.GreenGridOscillationTransfer
 public import KPZErgodicity.Main.Shape.GreenReferenceBoundedTail
 public import PathLaws.Brownian.Existence.OneSided
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

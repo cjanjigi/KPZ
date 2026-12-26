@@ -45,7 +45,7 @@ theorem brownian_height_stationary_totally_ergodic
       (∀ r : ℝ, MeasurePreserving (tupleTimeShift r) R R) ∧
       ∀ r : ℝ, r ≠ 0 → Ergodic (tupleTimeShift r) R :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.brownian_height_stationary_totally_ergodic_provider M Q hQ lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

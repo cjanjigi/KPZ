@@ -72,7 +72,7 @@ theorem busemann_height_tuple_stationary_totally_ergodic
         (busemannHeightTuplePathLaw P.1 B lam) =
           heightTuplePathLaw M (busemannHeightTupleLaw P.1 B lam 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_height_tuple_stationary_totally_ergodic_provider ι P W hW hrecall Z hZ B hB n lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

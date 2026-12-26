@@ -2,6 +2,7 @@ module
 
 public import KPZErgodicity.Main.Green.StationaryMeanCalibrationEnvelope
 public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 @[expose] public section
 

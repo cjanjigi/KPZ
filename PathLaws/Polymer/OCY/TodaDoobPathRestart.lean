@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Polymer.OCY.TodaDoobSemigroup
 public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

@@ -5,6 +5,7 @@ import GreensCDRP.Chaos.Positivity.NegativeMoment
 import GreensCDRP.Chaos.Positivity.Positive
 import GreensCDRP.Chaos.Law.Root
 import Mathlib.Tactic
+public import Mathlib.Order.CompletePartialOrder
 
 /-! # Exponential bounds for negative CDRP moments
 

@@ -63,7 +63,7 @@ theorem ergodic_scalar_eq_brownian_of_spatial_invariance
         ∃ lam : ℝ, (∀ᵐ q ∂ν, has_class_log_slopes q lam lam) ∧
           ν = brownianClassLaw Q lam :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_scalar_eq_brownian_of_spatial_invariance_provider M Q hQ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

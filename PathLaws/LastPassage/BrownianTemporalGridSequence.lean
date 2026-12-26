@@ -2,6 +2,7 @@ module
 
 public import PathLaws.LastPassage.BrownianTemporalGridCompactCover
 public import PathLaws.LastPassage.BrownianTemporalGridFieldLaw
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

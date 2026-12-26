@@ -1,6 +1,7 @@
 module
 
 public import PathLaws.Polymer.OCY.TodaGroundState
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

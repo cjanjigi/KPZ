@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KH.SemiDiscreteKernel.ZSd
 public import PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 public import PathLaws.Frozen.KM.OCYEnsemble.InputPaths
@@ -26,6 +25,8 @@ public import PathLaws.Frozen.KM.OCYEnsemble.TodaGeneratorValue
 public import PathLaws.Frozen.KM.OCYEnsemble.IsConservativeTransitionSemigroup
 public import PathLaws.Frozen.KM.OCYEnsemble.HasTransitionKernels
 public import PathLaws.Frozen.KM.OCYEnsemble.HasTodaGenerator
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

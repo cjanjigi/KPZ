@@ -41,7 +41,7 @@ theorem generic_polymer_exists_unique
         ∀ (t y : ℝ) (α : ℝ≥0), 0 < α → α < 1 / 2 →
           ∀ᵐ X ∂(Q t y).toMeasure, backward_path_locally_holder t α X :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_polymer_exists_unique_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -3,7 +3,6 @@ module
 public import GreensCDRP.Frozen.Assumptions.ICMDistanceFamily
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GreensCDRP.Topology.ICM.Basic

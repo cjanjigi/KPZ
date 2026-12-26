@@ -1,7 +1,7 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
+public import Mathlib.Probability.Kernel.Composition.Comp
 
 @[expose] public section
 

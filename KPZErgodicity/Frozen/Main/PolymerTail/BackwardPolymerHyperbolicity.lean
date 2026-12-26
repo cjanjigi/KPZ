@@ -75,7 +75,7 @@ theorem backward_polymer_hyperbolicity
             (backwardPolymerPastLaw r.1 t r.2 (backwardPolymerConditionalLaw t (Q t y) A)))
             (backwardPolymerPastFilter t) (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_hyperbolicity_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

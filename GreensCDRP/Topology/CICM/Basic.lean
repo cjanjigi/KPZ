@@ -2,7 +2,6 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.CICM
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib
 import GreensCDRP.MeasureTheory.GaussianWeight
 
 /-!

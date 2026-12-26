@@ -4,6 +4,7 @@ public import KPZErgodicity.Main.Green.StationaryMeanWalshMesh
 public import KPZErgodicity.Main.Green.StationaryMeanDriftMoments
 public import GreensCDRP.Walsh.PullOut
 public import GreensCDRP.Walsh.MeanZeroDeterministic
+public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
 

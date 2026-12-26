@@ -43,7 +43,7 @@ theorem busemann_eternal_domain_ae
       HermiteSobolev.completedMeasure P.1 E = 1 ∧
       ∀ ω ∈ E, B ω ∈ busemannEternalDomain (Z ω) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_eternal_domain_ae_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

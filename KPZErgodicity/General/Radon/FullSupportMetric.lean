@@ -2,6 +2,7 @@ module
 
 public import KPZErgodicity.General.Radon.VagueMetric
 public import KPZErgodicity.Frozen.AppendixD.DFullSupport
+public import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-!
 The full-support metric in `lem:subspace`: rational atomic perturbations,

@@ -1,6 +1,8 @@
 module
 
 public import ErgodicTheory.Shape.RayOscillation
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Hölder estimates and a local modulus for the independent lattice input to `lm:Bus54`. -/
 

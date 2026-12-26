@@ -4,6 +4,7 @@ public import KPZErgodicity.Main.Shape.CghOcyUnitTemperature
 public import PathLaws.Polymer.OCY.EnsembleAux
 public import PathLaws.Brownian.TwoSided
 public import PathLaws.LastPassage.BrownianChamberDoobScaling
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

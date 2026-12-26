@@ -147,6 +147,40 @@ private lemma card_filter_append {a b : ℕ} (P : (Fin a → Bool) → Prop) [De
   · intro p _
     ext j <;> simp [Fin.append_left, Fin.append_right]
 
+/-- Corwin–Hammond, §6 (author PDF, pp. 44–45): the number of Boolean words of
+length `s + t` with `k` up-steps in the first `s` positions and `r` up-steps
+overall is the product of the two block counts. -/
+theorem card_walk_bridge_split (s t k r : ℕ) (hkr : k ≤ r) :
+    (univ.filter (fun w : Fin (s + t) → Bool =>
+      (univ.filter (fun i : Fin s => w (Fin.castAdd t i) = true)).card = k ∧
+      (univ.filter (fun i : Fin (s + t) => w i = true)).card = r)).card =
+      s.choose k * t.choose (r - k) := by
+  classical
+  -- Split the total up-step count into its prefix and suffix contributions.
+  have hsplit (w : Fin (s + t) → Bool) :
+      (univ.filter (fun i : Fin (s + t) => w i = true)).card =
+        (univ.filter (fun i : Fin s => w (Fin.castAdd t i) = true)).card +
+          (univ.filter (fun i : Fin t => w (Fin.natAdd s i) = true)).card := by
+    simp only [Finset.card_filter]
+    exact Fin.sum_univ_add (fun i => if w i = true then 1 else 0)
+  -- Re-express the full-word condition as the required suffix count.
+  have hfilter :
+      univ.filter (fun w : Fin (s + t) → Bool =>
+        (univ.filter (fun i : Fin s => w (Fin.castAdd t i) = true)).card = k ∧
+        (univ.filter (fun i : Fin (s + t) => w i = true)).card = r) =
+      univ.filter (fun w : Fin (s + t) → Bool =>
+        (univ.filter (fun i : Fin s => w (Fin.castAdd t i) = true)).card = k ∧
+        (univ.filter (fun i : Fin t => w (Fin.natAdd s i) = true)).card = r - k) := by
+    ext w
+    simp only [mem_filter, mem_univ, true_and]
+    rw [hsplit]
+    omega
+  -- The append count factors into the two fixed-cardinality block counts.
+  rw [hfilter, card_filter_append
+    (fun a : Fin s → Bool => (univ.filter (fun i => a i = true)).card = k)
+    (fun b : Fin t → Bool => (univ.filter (fun i => b i = true)).card = r - k)]
+  rw [card_filter_card_eq_choose, card_filter_card_eq_choose]
+
 /-- The multi-time counting identity: for times `0 = t_0 ≤ t_1 ≤ ⋯ ≤ t_{k+1} = L` and sites with
 `s_0 = 0`, the proportion of words of length `L` with `S(t_j) = s_j` for all `j` is the product of
 the block probabilities. -/
@@ -266,6 +300,18 @@ theorem walkProbability_eq_choose (m : ℕ) (z : ℤ) :
     · rw [abs_le]; constructor <;> omega
     · exact ⟨c, by omega⟩
 
+/-- The binomial formula `walkProbability_eq_choose` is positive at every feasible endpoint. -/
+theorem walkProbability_pos {m : ℕ} {z : ℤ} (hz : |z| ≤ (m : ℤ))
+    (hparity : Even ((m : ℤ) + z)) : 0 < walkProbability m z := by
+  -- The feasible binomial coefficient has an index between zero and `m`.
+  rw [walkProbability_eq_choose]
+  simp only [hz, hparity, and_self, ite_true]
+  apply div_pos _ (by positivity)
+  have hindex : (((m : ℤ) + z) / 2).toNat ≤ m := by
+    rw [abs_le] at hz
+    omega
+  exact_mod_cast Nat.choose_pos hindex
+
 /-- The return probability at an even time is positive. -/
 theorem walkProbability_zero_pos {m : ℕ} (hm : Even m) : 0 < walkProbability m 0 := by
   have hg : |(0 : ℤ)| ≤ (m : ℤ) ∧ Even ((m : ℤ) + 0) := ⟨by simp, by simpa using hm⟩
@@ -299,16 +345,21 @@ theorem abs_walkPosition_le_and_even {m : ℕ} {e : Fin m → Bool} (he : e ∈ 
   rw [Nat.cast_min]
   exact le_min h1 h2
 
-/-- The visit-probability formula: for times `i_1 ≤ ⋯ ≤ i_k ≤ m` and arbitrary sites, the
-proportion of bridges of length `m` that are at `z_j` at time `i_j` for every `j` is
-`walkVisitProbability m k i z`. For odd `m` both sides are `0`. -/
-theorem walkVisitProbability_eq_card_div (m k : ℕ) (i : Fin k → ℕ) (z : Fin k → ℤ)
+/-- The finite counting identity `card_constraints_div` gives the conditional visit law for
+an arbitrary endpoint, including infeasible endpoints where both ratios are zero. -/
+theorem walkVisitProbability_endpoint_eq_card_div (m k : ℕ) (i : Fin k → ℕ)
+    (z : Fin k → ℤ) (zEnd : ℤ)
     (hi : Monotone i) (him : ∀ j, i j ≤ m) :
-    walkVisitProbability m k i z =
-      (((walkBridges m).filter (fun e => ∀ j, walkPosition e (i j) = z j)).card : ℝ) /
-        ((walkBridges m).card : ℝ) := by
+    (let t : Fin (k + 2) → ℕ := Fin.cons 0 (Fin.snoc i m)
+     let s : Fin (k + 2) → ℤ := Fin.cons 0 (Fin.snoc z zEnd)
+     (∏ j : Fin (k + 1), walkProbability (t j.succ - t j.castSucc)
+       (s j.succ - s j.castSucc)) / walkProbability m zEnd) =
+      (((univ.filter (fun e : Fin m → Bool => walkPosition e m = zEnd)).filter
+        (fun e => ∀ j, walkPosition e (i j) = z j)).card : ℝ) /
+        ((univ.filter (fun e : Fin m → Bool => walkPosition e m = zEnd)).card : ℝ) := by
+  -- Extend the observation times and sites by the initial and final values.
   set t : Fin (k + 2) → ℕ := Fin.cons 0 (Fin.snoc i m) with htdef
-  set s : Fin (k + 2) → ℤ := Fin.cons 0 (Fin.snoc z 0) with hsdef
+  set s : Fin (k + 2) → ℤ := Fin.cons 0 (Fin.snoc z zEnd) with hsdef
   have hsnoc : Monotone (Fin.snoc i m : Fin (k + 1) → ℕ) := by
     rw [Fin.monotone_iff_le_succ]
     intro j
@@ -323,24 +374,38 @@ theorem walkVisitProbability_eq_card_div (m k : ℕ) (i : Fin k → ℕ) (z : Fi
   have ht : Monotone t := by
     rw [htdef]
     exact monotone_vecCons.2 ⟨Nat.zero_le _, hsnoc⟩
+  -- Apply the existing product count and identify its constrained words.
   have hmain := card_constraints_div k m t s ht rfl
     (by rw [htdef, show Fin.last (k + 1) = (Fin.last k).succ from rfl, Fin.cons_succ,
       Fin.snoc_last]) rfl
   have hfilter : univ.filter (fun e : Fin m → Bool => ∀ j, walkPosition e (t j) = s j) =
-      (walkBridges m).filter (fun e => ∀ j, walkPosition e (i j) = z j) := by
+      (univ.filter (fun e : Fin m → Bool => walkPosition e m = zEnd)).filter
+        (fun e => ∀ j, walkPosition e (i j) = z j) := by
     ext e
-    simp only [walkBridges, mem_filter, mem_univ, true_and]
+    simp only [mem_filter, mem_univ, true_and]
     rw [Fin.forall_fin_succ]
     simp only [htdef, hsdef, Fin.cons_zero, Fin.cons_succ, walkPosition_zero', true_and]
     rw [Fin.forall_fin_succ']
     simp only [Fin.snoc_castSucc, Fin.snoc_last]
     tauto
   rw [hfilter] at hmain
-  unfold walkVisitProbability
-  simp only []
-  rw [← htdef, ← hsdef, ← hmain]
-  unfold walkProbability walkBridges
+  -- Cancel the common positive power of two, even when the endpoint count vanishes.
+  dsimp only
+  rw [← hmain]
+  unfold walkProbability
   rw [div_div_div_cancel_right₀ (by positivity)]
+
+/-- The visit-probability formula: for times `i_1 ≤ ⋯ ≤ i_k ≤ m` and arbitrary sites, the
+proportion of bridges of length `m` that are at `z_j` at time `i_j` for every `j` is
+`walkVisitProbability m k i z`. For odd `m` both sides are `0`. -/
+theorem walkVisitProbability_eq_card_div (m k : ℕ) (i : Fin k → ℕ) (z : Fin k → ℤ)
+    (hi : Monotone i) (him : ∀ j, i j ≤ m) :
+    walkVisitProbability m k i z =
+      (((walkBridges m).filter (fun e => ∀ j, walkPosition e (i j) = z j)).card : ℝ) /
+        ((walkBridges m).card : ℝ) := by
+  -- Specialize the endpoint law to return to zero.
+  simpa only [walkVisitProbability, walkBridges] using
+    walkVisitProbability_endpoint_eq_card_div m k i z 0 hi him
 
 /-- The uniform average over bridges is simple random walk conditioned to return to `0`:
 `𝔼_{bridges} F = (2^{-m} ∑_e 1_{S_e(m) = 0} F(e)) / p_m(0)`. For odd `m` both sides are `0`. -/

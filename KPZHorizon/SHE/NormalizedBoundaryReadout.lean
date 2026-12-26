@@ -4,6 +4,8 @@ public import GreensCDRP.SHE.SolutionFromData
 public import GreensCDRP.Frozen.SHE.SheGreen
 public import KPZHorizon.Frozen.SHE.HorizonInvariant.IsNormalizedSheBoundary
 public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-! Continuous normalized SHE readouts for H `873` and KH-E54. -/
 

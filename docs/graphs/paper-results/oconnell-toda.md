@@ -23,7 +23,7 @@ flowchart LR
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-2"></a>§2 · Whittaker integral and quantum Toda ground state | Supporting Lean<br>[Whittaker integral](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaWhittaker.lean)<br>[Ground state](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaGroundState.lean) | — |
+| <a name="result-2"></a>§2 · Whittaker integral, Toda ground state, and Plancherel | Supporting Lean<br>[Whittaker integral](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaWhittaker.lean)<br>[Ground state](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaGroundState.lean)<br>[Whittaker Plancherel](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Whittaker/ForwardRange.lean) | — |
 
 ## Diffusion and path transform
 
@@ -31,17 +31,17 @@ flowchart LR
 | --- | --- | --- |
 | <a name="result-3-path-transform"></a>§3, path transform · O’Connell path transform on continuous paths | Supporting Lean<br>[Existence and uniqueness](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/ExistsUniqueOcyTransform.lean)<br>[Measurability](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/MeasurableOcyTransform.lean) | — |
 | <a name="result-theorem-3.1-1"></a>Theorem 3.1(1) · Markov property and Toda generator | Restricted<br>[Markov theorem](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean) | [§2](#result-2), [§3, path transform](#result-3-path-transform), [§8](#result-8) |
-| <a name="result-theorem-3.1-2"></a>Theorem 3.1(2) · Hidden triangle conditioned on the transformed history | Supporting Lean<br>[Finite-start hidden history](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaFiniteStartObservedHistory.lean) | — |
-| <a name="result-theorem-3.1-3"></a>Theorem 3.1(3) · Conditional law of the Brownian endpoint and Whittaker transform ratio | Not in this snapshot | — |
-| <a name="result-theorem-3.1-4"></a>Theorem 3.1(4) · Spectral formula for the one-time entrance density | Not in this snapshot | — |
+| <a name="result-theorem-3.1-2"></a>Theorem 3.1(2) · Hidden triangle conditioned on the transformed history | Supporting Lean<br>[Finite-start hidden history](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Polymer/OCY/TodaFiniteStartObservedHistory.lean)<br>[Finite-start triangle law](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean) | — |
+| <a name="result-theorem-3.1-3"></a>Theorem 3.1(3) · Conditional law of the Brownian endpoint and Whittaker transform ratio | Supporting Lean<br>[entranceLaw_whittaker_characteristic](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/TodaSpectralEntrance.lean) | — |
+| <a name="result-theorem-3.1-4"></a>Theorem 3.1(4) · Spectral formula for the one-time entrance density | Restricted<br>[ocy_zero_drift_spectral_law](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean) | — |
 
 ## Partition function
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
 | <a name="result-4-first-coordinate-identity"></a>§4, first-coordinate identity · Unit-temperature polymer partition function | Supporting Lean<br>[First-coordinate identity](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean) | — |
-| <a name="result-corollary-4.1"></a>Corollary 4.1 · Partition function as a coordinate of the Toda diffusion | Restricted<br>[First-coordinate identity](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean)<br>[Markov theorem](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean) | [Theorem 3.1(1)](#result-theorem-3.1-1), [Theorem 3.1(4)](#result-theorem-3.1-4), [§4, first-coordinate identity](#result-4-first-coordinate-identity) |
-| <a name="result-corollary-4.2"></a>Corollary 4.2 · Contour-integral Laplace transform | Not in this snapshot | [Corollary 4.1](#result-corollary-4.1) |
+| <a name="result-corollary-4.1"></a>Corollary 4.1 · Partition function as a coordinate of the Toda diffusion | Supporting Lean<br>[First-coordinate identity](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyFirstCurveEqLogZSd.lean)<br>[Markov theorem](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean)<br>[Spectral density](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/SpectralEntranceAssembly.lean) | [Theorem 3.1(1)](#result-theorem-3.1-1), [Theorem 3.1(4)](#result-theorem-3.1-4), [§4, first-coordinate identity](#result-4-first-coordinate-identity) |
+| <a name="result-corollary-4.2"></a>Corollary 4.2 · Laplace transform as a multiple integral along shifted vertical contours | Not in this snapshot | [Corollary 4.1](#result-corollary-4.1) |
 
 ## Matsumoto–Yor theorem
 

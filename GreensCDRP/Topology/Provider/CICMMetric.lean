@@ -4,7 +4,6 @@ public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.Bases
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.Topology.MetricOfDist
 import GreensCDRP.Topology.CICM.Basic

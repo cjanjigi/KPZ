@@ -4,6 +4,7 @@ public import PathLaws.LastPassage.BrownianPublicTwoTimeTail
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import Mathlib.MeasureTheory.Integral.Layercake
 public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 @[expose] public section
 

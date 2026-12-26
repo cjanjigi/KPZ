@@ -3,6 +3,8 @@ module
 public import ErgodicTheory.Shape.InterpolationGradient
 public import ErgodicTheory.Shape.RadialKernel
 public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Piecewise FTC on rays and polar integration for the independent lattice input to `lm:Bus54`. -/
 

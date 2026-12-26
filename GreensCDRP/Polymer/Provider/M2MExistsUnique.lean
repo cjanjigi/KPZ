@@ -6,7 +6,6 @@ import GreensCDRP.Polymer.Provider.P2PExistsUnique
 import GreensCDRP.Polymer.Provider.P2PContinuity
 import GreensCDRP.InitialConditions.Provider.Finite
 import GreensCDRP.Analysis.HeatMeasurable
-import Mathlib
 
 @[expose] public section
 

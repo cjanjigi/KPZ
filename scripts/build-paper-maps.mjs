@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const docs = new URL('../docs/', import.meta.url);
-const snapshot = '83ea99685e3882836ca01efc9af37edb7784da4f';
+const snapshot = '8436b871f';
 const repo = 'https://github.com/cjanjigi/KPZ';
 const papers = {
   'directed-landscape': {
@@ -36,7 +36,7 @@ const papers = {
       '2.10': 'Whole-field uniqueness', '2.11': 'Feller continuity', '2.12': 'Conservation of asymptotic slopes',
       '2.13': 'Point-to-point polymer laws', '2.14': 'Measure-to-measure polymer laws',
       '2.15': 'Polymer-law regularity', '2.16': 'Strict total positivity', '2.17': 'Stochastic monotonicity',
-      '5.2': 'Karlin–McGregor and strict total positivity',
+      '3.12': 'CDRP Chapman–Kolmogorov identity', '5.2': 'Karlin–McGregor and strict total positivity',
     },
     dependencies: {'2.9': '2.8', '2.10': '2.9 A.5', '2.11': '2.9', '2.16': '5.2', '2.17': '2.16'},
   },
@@ -130,13 +130,15 @@ const plain = text => text.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '').replaceAll('
   .replaceAll('&#124;', '|').replaceAll(/`|\*\*/g, '').replace(/\s+([.,])/g, '$1').trim();
 
 function statusFor(slug, label, number, scope, links) {
-  const open = /unfinished|draft proof obligation|remains incomplete/i;
+  const open = /^(?:unfinished|draft proof obligation)|remains incomplete/i;
   const absent = /not in this snapshot|out(side| of) (the )?(selected |finished )?(scope|campaign)|deferred/i;
-  if (slug === 'kpz-shocks') return ['2.4', '2.8'].includes(number) ? 'supporting' : 'not_in_release';
-  if ((slug === 'directed-landscape' && number === '3.2') || (slug === 'greens-cdrp' && number === '2.16')) return 'certified';
+  if (slug === 'directed-landscape' && ['1.3', '3.2', '8.2', '8.3', '9.2', '10.9'].includes(number)) return 'certified';
+  if (slug === 'greens-cdrp' && ['2.16', '3.12'].includes(number)) return 'certified';
   if (slug === 'dynkin' && ['Theorem 3.1', 'Theorem 3.2', 'Lemma 3.1'].includes(label)) return 'certified';
   if (slug === 'brownian-invariance' && number === '2.1') return 'restricted';
   if (/^Restricted|^Partial/i.test(scope)) return 'restricted';
+  if (slug === 'kpz-shocks' && ['1.1', '1.2', '1.3', '1.4', '1.9', '3.1', '3.2', '3.3', '4.3', '5.2', '5.3', '5.4', '5.5'].includes(number)) return 'unfinished';
+  if (slug === 'kpz-shocks' && ['1.6', '1.7', '1.8'].includes(number)) return 'restricted';
   if (open.test(scope)) return 'unfinished';
   if (absent.test(scope) && !links.length) return 'not_in_release';
   if (links.length && !/^Not assessed/i.test(scope)) return 'supporting';

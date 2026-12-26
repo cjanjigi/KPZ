@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Weighted capped series

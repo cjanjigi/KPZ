@@ -4,6 +4,7 @@ public import GreensCDRP.Bridge.Provider.FiniteDimIncrementLaw
 public import GreensCDRP.Bridge.Provider.SupMoment
 public import PathLaws.Brownian.Existence.OneSided
 public import GreensCDRP.Polymer.BridgeWeightMomentAux
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 @[expose] public section
 

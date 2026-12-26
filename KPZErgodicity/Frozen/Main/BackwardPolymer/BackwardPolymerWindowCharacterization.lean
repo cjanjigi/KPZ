@@ -59,7 +59,7 @@ theorem backward_polymer_window_characterization
             (backwardPolymerBoundaryMeasure (B ω) lam sig r) y
             (backwardPolymerWindowLaw r t Q) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_window_characterization_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

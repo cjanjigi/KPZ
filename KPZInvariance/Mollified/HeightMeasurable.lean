@@ -1,6 +1,8 @@
 module
 
 public import KPZInvariance.Mollified.PathKernelsAux
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

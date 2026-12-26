@@ -42,7 +42,7 @@ theorem stationary_extension_properties
     ∀ t : ℝ, Measure.map (fun γ => genericProfile γ t) ν =
       Measure.map (fun f : AppendixCExtension.State => f.1.1) P :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.stationary_extension_properties_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

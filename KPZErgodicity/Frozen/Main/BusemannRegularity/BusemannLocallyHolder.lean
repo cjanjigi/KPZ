@@ -46,7 +46,7 @@ theorem busemann_locally_holder
         0 < alpha → alpha < 1 / 4 → 0 < gamma → gamma < 1 / 2 →
           is_locally_holder_cocycle (B ω lam sig) alpha gamma :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_locally_holder_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

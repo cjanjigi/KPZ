@@ -3,7 +3,6 @@ module
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import GreensCDRP.Frozen.Assumptions.CICMTopology
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GreensCDRP.MeasureTheory.GaussianTail

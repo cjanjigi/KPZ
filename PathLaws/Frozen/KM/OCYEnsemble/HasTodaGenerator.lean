@@ -1,8 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaGeneratorValue
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Probability.Kernel.Defs
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.InputPaths
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
 @[expose] public section
 

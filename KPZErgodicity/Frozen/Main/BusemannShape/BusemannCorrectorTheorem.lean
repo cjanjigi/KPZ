@@ -50,7 +50,7 @@ theorem busemann_corrector
           Tendsto (correctorCompactError (busemannCorrector (B ω) p heq) K)
             (Filter.comap (fun ε : Set.Ioi (0 : ℝ) => ε.1) (𝓝[>] 0)) (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_corrector_provider ι P W hW hrecall Z hZ B hB p
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

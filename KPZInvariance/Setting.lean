@@ -27,6 +27,7 @@ public import GreensCDRP.Frozen.MildSolutions.BG.IsIndistinguishableOn
 public import KPZInvariance.Frozen.BI.K1Setting.InitialFiltration
 public import KPZInvariance.Frozen.BI.K1Setting.InitialProfile
 public import KPZInvariance.Frozen.BI.K1Setting.Setting
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

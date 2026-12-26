@@ -4,6 +4,7 @@ public import GreensCDRP.Frozen.Assumptions.ICMTopology
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import GreensCDRP.Convergence.ICMGaussianBound
 import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Star.Real
 
 /-! # Polynomial Gaussian bounds for converging ICM data -/
 

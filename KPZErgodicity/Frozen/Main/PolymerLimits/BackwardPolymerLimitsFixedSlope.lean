@@ -61,7 +61,7 @@ theorem backward_polymer_limits_fixed_slope
             point_polymer_window_limit (Z ω) s t y hst p Q ∧
             line_polymer_window_limit (Z ω) s t y hst f Q :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_limits_fixed_slope_provider ι P W hW hrecall Z hZ B hB lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

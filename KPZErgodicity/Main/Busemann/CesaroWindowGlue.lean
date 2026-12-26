@@ -2,7 +2,9 @@ module
 
 public import KPZErgodicity.Main.Busemann.ExtendedSpace
 import PathLaws.Extension.Provider.KolmogorovExtension
-import Mathlib
+public import Mathlib.CategoryTheory.Countable
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Compatible actual future windows, following `compatible_windows_homeomorph`. -/
 

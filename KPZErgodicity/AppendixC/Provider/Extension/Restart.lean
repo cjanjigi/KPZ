@@ -5,7 +5,6 @@ public import KPZErgodicity.Frozen.AppendixC.Extension.Sols
 public import KPZErgodicity.Frozen.AppendixC.Extension.JointS
 import KPZErgodicity.AppendixC.Provider.Extension.PhysicalSolutionRegularAe
 import GreensCDRP.InitialConditions.Provider.Semigroup
-import Mathlib
 
 @[expose] public section
 

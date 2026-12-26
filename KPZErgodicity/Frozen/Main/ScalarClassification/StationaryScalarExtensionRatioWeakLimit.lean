@@ -109,7 +109,7 @@ theorem stationary_scalar_extension_ratio_weak_limit
                       (∀ r, (laws r : Measure C(ScalarRatioWindow m, ℝ)) = Measure.map (R r) η) ∧
                       Tendsto laws (Filter.comap Subtype.val atBot) (𝓝 L)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.stationary_scalar_extension_ratio_weak_limit_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

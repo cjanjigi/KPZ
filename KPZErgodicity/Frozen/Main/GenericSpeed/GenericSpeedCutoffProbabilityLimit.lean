@@ -29,7 +29,7 @@ theorem generic_speed_cutoff_probability_limit
     Tendsto (fun r : ℝ => Q.toMeasure.real (genericLowerSpeedCutoff lam (eps : ℝ) r))
       atBot (𝓝 (Q.toMeasure.real (genericLowerSpeedEvent lam))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_speed_cutoff_probability_limit_provider Q lam eps heps
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

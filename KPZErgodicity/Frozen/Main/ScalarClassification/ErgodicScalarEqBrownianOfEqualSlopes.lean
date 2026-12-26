@@ -58,7 +58,7 @@ theorem ergodic_scalar_eq_brownian_of_equal_slopes
         ν ≠ Measure.dirac cemeteryClass → ∀ lam : ℝ,
         (∀ᵐ q ∂ν, has_class_log_slopes q lam lam) → ν = brownianClassLaw Q lam :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_scalar_eq_brownian_of_equal_slopes_provider M Q hQ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

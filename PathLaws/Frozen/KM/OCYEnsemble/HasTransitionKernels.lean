@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 public import PathLaws.Frozen.KM.OCYEnsemble.OCYTransform
 public import PathLaws.Frozen.KM.OCYEnsemble.BrownianInputLaw
@@ -8,6 +7,8 @@ public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePoint
 public import PathLaws.Frozen.KM.OCYEnsemble.PastRestriction
 public import PathLaws.Frozen.KM.OCYEnsemble.BrownianInputLawProbability
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Probability.Kernel.CondDistrib
 
 @[expose] public section
 

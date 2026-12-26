@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import GreensCDRP.Topology.ICM.Basic
 import GreensCDRP.Analysis.WeightedSeries
 import Mathlib.Tactic
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Uniform Gaussian-integral bounds for converging ICM data

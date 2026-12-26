@@ -4,6 +4,7 @@ public import KPZErgodicity.Main.Green.StationaryMeanCalibrationCovariance
 public import KPZErgodicity.Main.Green.StationaryMeanAux
 public import PathLaws.Brownian.DriftedLawsAux
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 @[expose] public section
 

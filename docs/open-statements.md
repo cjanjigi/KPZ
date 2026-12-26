@@ -1,10 +1,10 @@
-# Unfinished frozen statements
+# Proof placeholders in the first public snapshot
 
-These statements have frozen interfaces and unfinished proof bodies at the snapshot. This inventory comes from the development manifests. Some obligations have partial implementations elsewhere in the library.
+This inventory records the 64 placeholders at [`83ea996`](https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f). The linked files in the current tree now contain proof bodies. See the [current coverage guide](status.md) for their scope.
 
 ## KPZErgodicity
 
-62 draft theorems.
+62 theorems had draft bodies in the first snapshot.
 
 - [`KPZErgodicity.backward_polymer_exists_unique`](../KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerExistsUnique.lean)
 - [`KPZErgodicity.backward_polymer_window_characterization`](../KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerWindowCharacterization.lean)
@@ -71,7 +71,7 @@ These statements have frozen interfaces and unfinished proof bodies at the snaps
 
 ## KPZHorizon
 
-2 draft theorems.
+2 theorems had draft bodies in the first snapshot.
 
 - [`KPZHorizon.horizon_jumps_every_edge`](../KPZHorizon/Frozen/HorizonJumps/HorizonJumpsEveryEdge.lean)
 - [`KPZHorizon.horizon_reflection_invariance`](../KPZHorizon/Frozen/HorizonReflection/HorizonReflectionInvariance.lean)

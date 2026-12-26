@@ -54,7 +54,7 @@ theorem generic_speed_law_properties
         genericSpeedPushforward t (Q t x) {⊥, ⊤} = 0 ∧
         IsProbabilityMeasure (genericSpeedLaw t (Q t x)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_speed_law_properties_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

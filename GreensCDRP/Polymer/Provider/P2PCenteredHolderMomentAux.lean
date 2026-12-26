@@ -4,6 +4,8 @@ public import GreensCDRP.Frozen.Polymer.IsP2PPolymer
 public import PathLaws.Brownian.Provider.CenteredBridgeLaw
 public import GreensCDRP.Polymer.IntervalGrid
 import Mathlib.Tactic
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Finite-grid adapters for `lem:Qbridge(ii)`. -/
 

@@ -7,6 +7,7 @@ public import GreensCDRP.Polymer.Provider.M2MInteriorContinuityAux
 import GreensCDRP.Continuity.Provider.RnPolynomialBounds
 import GreensCDRP.Chaos.Positivity.Positive
 import Mathlib.Tactic
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Interior coordinate regularity for measure-to-measure polymers. -/
 

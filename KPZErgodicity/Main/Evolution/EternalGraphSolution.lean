@@ -6,7 +6,6 @@ import KPZErgodicity.AppendixC.Provider.Extension.PhysicalSolutionIntegralAe
 import KPZErgodicity.State.NormalizedProfiles
 import GreensCDRP.Frozen.InitialConditions.Semigroup
 import GreensCDRP.Topology.CICM.Basic
-import Mathlib
 
 /-! The constructed invariant-graph path solves the eternal SHE (`lm:u-f`, KM-E7). -/
 

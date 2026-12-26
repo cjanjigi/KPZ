@@ -2,6 +2,8 @@ module
 
 public import KPZErgodicity.Main.GreenReconstruction.SlopeLawsDistinct
 public import KPZErgodicity.Frozen.Main.BusemannCovariance.SignedCocycleShift
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

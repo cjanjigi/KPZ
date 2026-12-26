@@ -25,6 +25,9 @@ import GreensCDRP.WalshChaos.RnFieldMeasurable
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import GreensCDRP.InitialConditions.HeatConvolution
 import GreensCDRP.WalshChaos.RnFieldCommonEvent
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # The superposition is a mild solution for Bertini–Giacomin data, given positivity

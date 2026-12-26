@@ -49,7 +49,7 @@ theorem static_busemann_limit_fixed_slope
         ∀ g ∈ staticInitialDataClass lam,
           is_line_busemann_limit (Z ω) (B ω) ⟨lam,hlam⟩ (AppendixC.stationaryDatum g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.static_busemann_limit_fixed_slope_provider ι P W hW hrecall Z hZ B hB lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

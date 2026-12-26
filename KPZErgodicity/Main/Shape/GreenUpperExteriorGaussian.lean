@@ -1,6 +1,10 @@
 module
 
 public import KPZErgodicity.Main.Shape.GreenDampedSummable
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

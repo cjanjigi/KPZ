@@ -53,7 +53,7 @@ theorem backward_polymer_ratio_limit
           ∀ᵐ X ∂Q.toMeasure, ∃ value : ℝ,
             is_polymer_ratio_limit (Z ω) t y s x X value :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_ratio_limit_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

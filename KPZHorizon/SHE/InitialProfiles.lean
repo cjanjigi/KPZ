@@ -6,6 +6,7 @@ public import KPZHorizon.Frozen.SHE.InitialData.SheBrownianInitialProfile
 public import PathLaws.Brownian.TwoSided
 public import PathLaws.Brownian.MaximalTail
 public import KPZInvariance.SettingAux
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

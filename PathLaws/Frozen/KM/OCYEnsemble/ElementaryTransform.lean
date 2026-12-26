@@ -1,8 +1,10 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

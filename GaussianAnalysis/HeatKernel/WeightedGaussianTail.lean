@@ -2,7 +2,6 @@ module
 
 public import GaussianAnalysis.HeatKernel.DensityConvolution
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib
 import GaussianAnalysis.Probability.GaussianAbsoluteMoments
 import GaussianAnalysis.HeatKernel.PolynomialGaussianWeight
 

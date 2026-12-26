@@ -4,6 +4,7 @@ public import PathLaws.LastPassage.FiniteSimplex
 public import PathLaws.Frozen.DL.FiniteLastPassage.LastPassage
 public import PathLaws.LastPassage.BrownianPublicTwoTimeTail
 import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 
@@ -66,28 +67,30 @@ private def normalizedLength {k : ℕ} (f : RowProfiles k) (xy : TimeInterval)
     (f j (PathLaws.Simplex.withEndpoints k xy.val.1 xy.val.2 (affineTuple xy u) j.succ) -
      f j (PathLaws.Simplex.withEndpoints k xy.val.1 xy.val.2 (affineTuple xy u) j.castSucc))
 
-private theorem continuous_normalizedLength {k : ℕ} (f : RowProfiles k) :
-    Continuous (fun p : TimeInterval × (Fin k → ℝ) => normalizedLength f p.1 p.2) := by
+private theorem continuous_normalizedLength {k : ℕ} :
+    Continuous (fun p : (RowProfiles k × TimeInterval) × (Fin k → ℝ) =>
+      normalizedLength p.1.1 p.1.2 p.2) := by
   -- Endpoint-extended coordinates are endpoint projections or affine coordinates.
-  have hc (j : Fin (k + 2)) : Continuous (fun p : TimeInterval × (Fin k → ℝ) =>
-      PathLaws.Simplex.withEndpoints k p.1.val.1 p.1.val.2 (affineTuple p.1 p.2) j) := by
+  have hc (j : Fin (k + 2)) : Continuous (fun p : (RowProfiles k × TimeInterval) × (Fin k → ℝ) =>
+      PathLaws.Simplex.withEndpoints k p.1.2.val.1 p.1.2.val.2 (affineTuple p.1.2 p.2) j) := by
     refine Fin.cases ?_ (fun i => ?_) j
-    · exact continuous_fst.subtype_val.fst
+    · exact continuous_fst.snd.subtype_val.fst
     · refine Fin.lastCases ?_ (fun i => ?_) i
       · simpa only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_last] using
-          (continuous_fst.subtype_val.snd : Continuous (fun p : TimeInterval × (Fin k → ℝ) => p.1.val.2))
+          (continuous_fst.snd.subtype_val.snd : Continuous (fun p : (RowProfiles k × TimeInterval) × (Fin k → ℝ) => p.1.2.val.2))
       · simp only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc, affineTuple]
         fun_prop
-  -- Continuous row evaluation and finite sums give joint continuity.
+  -- Joint evaluation of the varying row and argument preserves continuity.
   apply continuous_finsetSum
   intro j _
-  exact ((f j).continuous.comp (hc j.succ)).sub ((f j).continuous.comp (hc j.castSucc))
+  exact ((continuous_eval).comp (((continuous_apply j).comp continuous_fst.fst).prodMk (hc j.succ))).sub
+    ((continuous_eval).comp (((continuous_apply j).comp continuous_fst.fst).prodMk (hc j.castSucc)))
 
-/-- The last-passage value of DOV §2.1, E:jump, is continuous in its ordered endpoints. -/
-theorem continuous_lastPassage_endpoints {k : ℕ} (f : RowProfiles k) :
-    Continuous (fun xy : TimeInterval => lastPassage f xy) := by
+/-- The last-passage value of DOV §2.1, E:jump, is jointly continuous in profiles and ordered endpoints. -/
+theorem continuous_lastPassage {k : ℕ} :
+    Continuous (fun p : RowProfiles k × TimeInterval => lastPassage p.1 p.2) := by
   -- The affine map takes the fixed compact unit simplex onto each weak simplex.
-  have hrange (xy : TimeInterval) :
+  have hrange (f : RowProfiles k) (xy : TimeInterval) :
       (normalizedLength f xy) '' jumpSimplex k unitInterval = Set.range (pathLength f xy) := by
     ext z
     constructor
@@ -97,10 +100,17 @@ theorem continuous_lastPassage_endpoints {k : ℕ} (f : RowProfiles k) :
       obtain ⟨u, hu, heq⟩ := affine_surjective xy v
       refine ⟨u, hu, ?_⟩
       simp only [normalizedLength, pathLength, heq]
-  -- The supremum over a fixed compact set varies continuously.
-  have h := (isCompact_jumpSimplex_ordinary k unitInterval).continuous_sSup (f := normalizedLength f)
-    (continuous_normalizedLength f)
+  -- The supremum over the fixed compact set varies continuously.
+  have h := (isCompact_jumpSimplex_ordinary k unitInterval).continuous_sSup
+    (f := fun p : RowProfiles k × TimeInterval => normalizedLength p.1 p.2)
+    continuous_normalizedLength
   simpa only [hrange, lastPassage] using h
+
+/-- The last-passage value of DOV §2.1, E:jump, is continuous in its ordered endpoints. -/
+theorem continuous_lastPassage_endpoints {k : ℕ} (f : RowProfiles k) :
+    Continuous (fun xy : TimeInterval => lastPassage f xy) := by
+  -- Specialize joint continuity to the constant row profile.
+  exact continuous_lastPassage.comp (continuous_const.prodMk continuous_id)
 
 /-- The centered grid readout `brownianPublicGridReadout` is continuous on its spatial box. -/
 theorem continuous_brownianPublicGridReadout {Ω : Type*}

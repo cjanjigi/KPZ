@@ -1,6 +1,8 @@
 module
 
 public import KPZErgodicity.Main.Shape.GreenShapeUpperSum
+public import Mathlib.Data.Int.Star
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

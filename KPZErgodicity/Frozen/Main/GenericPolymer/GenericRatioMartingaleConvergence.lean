@@ -57,7 +57,7 @@ theorem generic_ratio_martingale_convergence
             Tendsto (fun r => ∫ X, |genericRatioMartingale γ s x t y r X - L X|
               ∂(Q t y).toMeasure) (genericRatioTimeFilter γ s t y) (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_ratio_martingale_convergence_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

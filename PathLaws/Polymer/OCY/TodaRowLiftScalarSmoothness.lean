@@ -4,6 +4,7 @@ public import PathLaws.Polymer.OCY.TodaRowLiftScalar
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

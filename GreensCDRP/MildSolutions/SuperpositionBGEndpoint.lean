@@ -9,7 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.ContinuousOn
 import GreensCDRP.InitialConditions.DensityInitialLimit
-import Mathlib
 
 /-!
 # Continuity at the initial time under the BG condition

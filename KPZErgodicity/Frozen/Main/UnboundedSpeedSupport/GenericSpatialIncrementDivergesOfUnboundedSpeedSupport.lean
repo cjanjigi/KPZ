@@ -48,7 +48,7 @@ theorem generic_spatial_increment_diverges_of_unbounded_speed_support
           ∀ mu : ℝ, 0 < mu →
             Tendsto (genericSeparatedIncrementInf γ mu) genericSpatialScalingFilter (𝓝 ⊤) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_spatial_increment_diverges_of_unbounded_speed_support_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

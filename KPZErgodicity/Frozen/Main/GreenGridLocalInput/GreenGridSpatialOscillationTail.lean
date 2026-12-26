@@ -24,7 +24,7 @@ theorem green_grid_spatial_oscillation_tail
           P {ω | ∃ hz : green_positive (Z ω), u ≤ greenGridSpatialOscillation ⟨Z ω, hz⟩ d} ≤
             ENNReal.ofReal (A * Real.exp (-c * u)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.green_grid_spatial_oscillation_tail_provider P W hW Z hZ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

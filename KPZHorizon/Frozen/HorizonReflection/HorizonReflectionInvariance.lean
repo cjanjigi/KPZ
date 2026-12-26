@@ -15,7 +15,7 @@ theorem horizon_reflection_invariance (β : PositiveTemperature)
     (μ : Measure HorizonPath) (hμ : is_kpz_horizon_law β μ) :
     IdentDistrib horizonReflectedFamily (fun F : HorizonPath => F.1) μ μ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZHorizon.horizon_reflection_invariance_provider β μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

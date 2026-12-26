@@ -81,7 +81,8 @@ local instance : LocallyCompactSpace ↥GreensCDRP.strictTimeOrderedQuadruples :
   (isOpen_lt (continuous_fst : Continuous (fun p : ℝ × ℝ × ℝ × ℝ => p.1))
     continuous_snd.snd.fst).locallyCompactSpace
 
-private theorem law_of_finite_evaluations {Ω : Type*} [MeasurableSpace Ω]
+/-- Finite evaluation laws determine the continuous law; see `PathLaws.identDistrib_continuous_of_fin_eval`. -/
+theorem law_of_finite_evaluations {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P]
     {F G : Ω → C(↥GreensCDRP.strictTimeOrderedQuadruples, ℝ)}
     (h : ∀ n (p : Fin n → ↥GreensCDRP.strictTimeOrderedQuadruples),
@@ -96,13 +97,15 @@ private theorem law_of_finite_evaluations {Ω : Type*} [MeasurableSpace Ω]
       (h 1 (fun _ => p)).aemeasurable_snd)
   exact PathLaws.identDistrib_continuous_of_fin_eval hmF hmG h
 
-private theorem law_congr {Ω A : Type*} [MeasurableSpace Ω] [MeasurableSpace A]
+/-- Transfer a law across almost-everywhere equal representatives; see `IdentDistrib.of_ae_eq`. -/
+theorem law_congr {Ω A : Type*} [MeasurableSpace Ω] [MeasurableSpace A]
     {P : Measure Ω} {f g f' g' : Ω → A} (h : IdentDistrib f g P P)
     (hf : f' =ᵐ[P] f) (hg : g' =ᵐ[P] g) : IdentDistrib f' g' P P :=
   ((IdentDistrib.of_ae_eq h.aemeasurable_fst hf.symm).symm.trans h).trans
     (IdentDistrib.of_ae_eq h.aemeasurable_snd hg.symm)
 
-private theorem green_vector_representation {Ω : Type*} [MeasurableSpace Ω]
+/-- Restore the heat factor in the chaos representation; see `KPZHorizon.GreenLaw.chaos_expansion`. -/
+theorem green_vector_representation {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {Z : GreensCDRP.NormalizedGreenField Ω}
     {V : ℝ → ℝ → ℝ → ℝ → ℝ → Lp ℝ 2 P}
     (hrep : ∀ (s x t y β : ℝ) (h : s ≤ t),

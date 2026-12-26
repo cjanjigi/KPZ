@@ -2,10 +2,10 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import Mathlib.Topology.MetricSpace.Basic
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.Topology.MetricOfDist
 import GreensCDRP.Topology.CICM.Basic
+public import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # The CICM distance

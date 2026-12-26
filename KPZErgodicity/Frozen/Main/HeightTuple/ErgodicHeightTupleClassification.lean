@@ -65,7 +65,7 @@ theorem ergodic_height_tuple_classification
           ((∀ i, am i ≠ -ap i ∨ am i = 0 ∧ ap i = 0) →
             (∀ i, am i = ap i) ∧ ν = busemannHeightTupleLaw P.1 B am 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_height_tuple_classification_provider ι P W hW hrecall Z hZ B hB n
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

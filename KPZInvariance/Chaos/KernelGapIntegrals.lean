@@ -15,6 +15,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.Separation.CompletelyRegular
 /-! # Squared heat transitions and chronological gap integrals; [BI-6.1]. -/
 @[expose] public section
 open MeasureTheory ProbabilityTheory Set Filter

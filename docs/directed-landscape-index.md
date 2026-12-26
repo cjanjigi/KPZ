@@ -1,6 +1,6 @@
 # Merged directed-landscape work
 
-The table follows the first-parent history of the private development snapshot, newest first. Each row links to current Lean files changed by that merge. These are development checkpoints. The [construction handoff](directed-landscape.md) describes theorem coverage and open dependencies.
+The table records earlier development checkpoints, newest first. Each row links to the Lean files changed at that checkpoint. See the [formalization guide](directed-landscape.md) for the current construction theorems and the [coverage table](coverage/directed-landscape.md) for their relationship to the paper.
 
 | Development task | Source checkpoint | Lean files at the snapshot |
 | --- | --- | --- |

@@ -52,7 +52,7 @@ theorem backward_polymer_speed
         is_backward_polymer (Z ω) (B ω) lam sig t y Q →
           Q.toMeasure {X | has_backward_polymer_speed t X (-lam)} = 1 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_speed_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

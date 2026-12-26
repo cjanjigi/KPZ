@@ -218,22 +218,23 @@ local instance {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilit
   change μ Set.univ = 1
   exact measure_univ⟩
 
-/-- The literal finite continuum readouts converge jointly along one strictly
-increasing original-index subsequence to evaluations of the same glued path law,
-by `brownian_global_interpolant_finite_subseq`,
-`brownianFiniteContinuum_tendstoInMeasure`, and Slutsky (DOV §11). -/
-theorem brownian_continuum_finite_distributions_subseq {Ω : Type*} [MeasurableSpace Ω]
+/-- Given finite interpolant limits, completion and the floor comparison yield
+finite continuum limits, by `brownianFiniteContinuum_tendstoInMeasure` and
+`tendstoInDistribution_of_tendstoInMeasure_sub` (DOV §11). -/
+theorem brownian_continuum_finite_distributions_of_interpolant_limit
+    {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
-    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : iIndepFun W μ) :
-    ∃ P : ProbabilityMeasure C(X, ℝ), ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      ∀ (m : ℕ) (z : Fin m → X),
-        TendstoInDistribution
-          (fun n (ω : NullMeasurableSpace Ω μ) => brownianFiniteContinuumEvaluation W z (φ n) ω)
-          atTop (fun g : C(X, ℝ) => fun j => g (z j))
-          (fun _ => μ.completion) P.toMeasure := by
-  -- Retain the global law and the common original-index subsequence.
-  obtain ⟨P, φ, hφ, hlim⟩ := brownian_global_interpolant_finite_subseq μ W hW hind
-  refine ⟨P, φ, hφ, ?_⟩
+    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : iIndepFun W μ)
+    (P : ProbabilityMeasure C(X, ℝ)) (φ : ℕ → ℕ) (hφ : StrictMono φ)
+    (hlim : ∀ (m : ℕ) (z : Fin m → X),
+      Tendsto (fun n => (brownianJointLaw R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀
+        μ W hW (φ n)).map (finiteRestrictionEvaluation z)) atTop
+        (𝓝 (P.map (fun g => fun j => g (z j))))) :
+    ∀ (m : ℕ) (z : Fin m → X),
+      TendstoInDistribution
+        (fun n (ω : NullMeasurableSpace Ω μ) => brownianFiniteContinuumEvaluation W z (φ n) ω)
+        atTop (fun g : C(X, ℝ) => fun j => g (z j))
+        (fun _ => μ.completion) P.toMeasure := by
   intro m z
   let F := fun n (ω : Ω) => finiteRestrictionEvaluation z
     (brownianJointField R₀ a₀ b₀ c₀ d₀ hR₀ hab₀ hbc₀ hcd₀ W n ω)
@@ -277,5 +278,23 @@ theorem brownian_continuum_finite_distributions_subseq {Ω : Type*} [MeasurableS
   · exact hdiff
   · intro n
     exact (measurable_brownianFiniteContinuumEvaluation μ W hW z (φ n)).aemeasurable
+
+/-- The literal finite continuum readouts converge jointly along one strictly
+increasing original-index subsequence to evaluations of the same glued path law,
+by `brownian_global_interpolant_finite_subseq`,
+`brownianFiniteContinuum_tendstoInMeasure`, and Slutsky (DOV §11). -/
+theorem brownian_continuum_finite_distributions_subseq {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
+    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : iIndepFun W μ) :
+    ∃ P : ProbabilityMeasure C(X, ℝ), ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∀ (m : ℕ) (z : Fin m → X),
+        TendstoInDistribution
+          (fun n (ω : NullMeasurableSpace Ω μ) => brownianFiniteContinuumEvaluation W z (φ n) ω)
+          atTop (fun g : C(X, ℝ) => fun j => g (z j))
+          (fun _ => μ.completion) P.toMeasure := by
+  -- Extract the common interpolant limit, then use the completion and floor comparison.
+  obtain ⟨P, φ, hφ, hlim⟩ := brownian_global_interpolant_finite_subseq μ W hW hind
+  exact ⟨P, φ, hφ,
+    brownian_continuum_finite_distributions_of_interpolant_limit μ W hW hind P φ hφ hlim⟩
 
 end PathLaws.DL

@@ -9,12 +9,12 @@ public import GreensCDRP.Frozen.Assumptions.TerminalSuperposition
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib
 import GreensCDRP.Frozen.Assumptions.MeasureToMeasurePartitionFunction
 import GreensCDRP.Setting.Provider.ICMMDirac
 import GreensCDRP.InitialConditions.PartitionFinite
 import GreensCDRP.InitialConditions.DensityInitialLimit
 import GreensCDRP.Topology.InitialDataNeighborhoods
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Initial-time continuity for CICM densities

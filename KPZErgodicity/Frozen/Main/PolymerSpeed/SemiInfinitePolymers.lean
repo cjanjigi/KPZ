@@ -79,7 +79,7 @@ theorem semi_infinite_polymers
         ∀ Q : BackwardPolymerLaw t, is_backward_polymer (Z ω) (B ω) lam side t y Q →
           signed_polymer_window_limit (Z ω) (B ω) s t y lam side Q :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.semi_infinite_polymers_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -7,12 +7,13 @@ public import GreensCDRP.Frozen.Assumptions.IsNormalizedGreenField
 public import GreensCDRP.Frozen.Assumptions.TendstoVaguely
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-
 import GreensCDRP.Continuity.RnGrowth
 import GreensCDRP.Continuity.RnPolynomialFromGrowth
 import GreensCDRP.Convergence.PartitionWeightedLimit
 import GreensCDRP.InitialConditions.PartitionFinite
 import Mathlib.Tactic
+public import Mathlib.Order.CompletePartialOrder
+
 
 /-!
 # Partition convergence under vague convergence

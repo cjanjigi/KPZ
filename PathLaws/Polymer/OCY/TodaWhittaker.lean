@@ -1,6 +1,7 @@
 module
 
 public import PathLaws.Polymer.OCY.TodaMarkovAux
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 @[expose] public section
 

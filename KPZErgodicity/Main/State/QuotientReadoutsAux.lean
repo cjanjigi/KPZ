@@ -8,7 +8,7 @@ public import KPZErgodicity.State.NormalizedProfiles
 public import GreensCDRP.Topology.CICM.Coordinates
 public import GreensCDRP.Topology.CICM.Measure
 public import GreensCDRP.Topology.CICM.Analysis
-public import Mathlib
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

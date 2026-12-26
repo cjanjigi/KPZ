@@ -7,6 +7,7 @@ public import GreensCDRP.CanonicalNoise.Identification
 public import GaussianAnalysis.Isonormal.Completion
 public import HermiteSobolev.Frozen.Gaussian.CanonicalMeasure
 public import HermiteSobolev.Frozen.ProbabilitySpace.CompletedMeasure
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

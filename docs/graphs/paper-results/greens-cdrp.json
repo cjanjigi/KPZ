@@ -8,7 +8,7 @@
     "Timo Seppäläinen"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/greens-cdrp.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/greens-cdrp.md",
@@ -122,15 +122,23 @@
       "title": "The regular normalized Green field",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Paper-facing statements available",
         "links": [
           {
+            "label": "GreensCDRP.GreensFunction.Reading.exists_regular_green_ratio",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean"
+          },
+          {
+            "label": "GreensCDRP.GreensFunction.Reading.greenFunction_mild_unique",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/GreensFunction/Reading/Theorems.lean"
+          },
+          {
             "label": "GreensCDRP.exists_regular_normalizedGreenField",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Setting/ExistsRegularNormalizedGreenField.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Setting/ExistsRegularNormalizedGreenField.lean"
           },
           {
             "label": "GreensCDRP.greenFunction_mild_characterization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Setting/GreenFunctionMildCharacterization.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Setting/GreenFunctionMildCharacterization.lean"
           }
         ]
       }
@@ -145,23 +153,23 @@
         "links": [
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_scaling_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenScalingCovariance.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenScalingCovariance.lean"
           },
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_negation_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenNegationCovariance.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenNegationCovariance.lean"
           },
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_reflection_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenReflectionCovariance.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenReflectionCovariance.lean"
           },
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_shear_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenShearCovariance.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenShearCovariance.lean"
           },
           {
             "label": "GreensCDRP.greenFunction_and_normalizedGreen_shift_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenShiftCovariance.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/GreenFunctionAndNormalizedGreenShiftCovariance.lean"
           }
         ]
       }
@@ -176,15 +184,15 @@
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_terminal_shift_of_shear",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/NormalizedGreenFieldTerminalShiftOfShear.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/NormalizedGreenFieldTerminalShiftOfShear.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_terminal_path_stationary_of_shears",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Symmetry/NormalizedGreenFieldTerminalPathStationaryOfShears.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Symmetry/NormalizedGreenFieldTerminalPathStationaryOfShears.lean"
           },
           {
             "label": "GreensCDRP.IsStationaryPath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Assumptions/IsStationaryPath.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Assumptions/IsStationaryPath.lean"
           }
         ]
       }
@@ -199,7 +207,7 @@
         "links": [
           {
             "label": "GreensCDRP.dirac_endpoints_mem_icmm",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Setting/DiracEndpointsMemIcmm.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Setting/DiracEndpointsMemIcmm.lean"
           }
         ]
       }
@@ -214,23 +222,23 @@
         "links": [
           {
             "label": "GreensCDRP.superposition_initial_conditions_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/Combined.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/Combined.lean"
           },
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_eq_top_of_gaussian_threshold",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/MeasureToMeasurePartitionFunctionEqTopOfGaussianThreshold.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/MeasureToMeasurePartitionFunctionEqTopOfGaussianThreshold.lean"
           },
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_pos_lt_top",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/MeasureToMeasurePartitionFunctionPosLtTop.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/MeasureToMeasurePartitionFunctionPosLtTop.lean"
           },
           {
             "label": "GreensCDRP.superposition_cicm_initial_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/FunctionInitial.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/FunctionInitial.lean"
           },
           {
             "label": "GreensCDRP.superposition_holder_lt_top",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/Holder.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/Holder.lean"
           }
         ]
       }
@@ -265,7 +273,7 @@
         "links": [
           {
             "label": "GreensCDRP.superposition_joint_continuous_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Convergence/JointContinuity.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Convergence/JointContinuity.lean"
           }
         ]
       }
@@ -280,7 +288,7 @@
         "links": [
           {
             "label": "GreensCDRP.kpz_height_continuous_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KPZ/HeightContinuity.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KPZ/HeightContinuity.lean"
           }
         ]
       }
@@ -315,7 +323,7 @@
         "links": [
           {
             "label": "GreensCDRP.kpz_height_preserves_asymptotic_slopes_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KPZ/KpzHeightPreservesAsymptoticSlopesAe.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KPZ/KpzHeightPreservesAsymptoticSlopesAe.lean"
           }
         ]
       }
@@ -330,23 +338,23 @@
         "links": [
           {
             "label": "GreensCDRP.existsUnique_p2pPolymer_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2PExistsUnique.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2PExistsUnique.lean"
           },
           {
             "label": "GreensCDRP.isP2PPolymer_holder_endpoints_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2PHolderEndpoints.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2PHolderEndpoints.lean"
           },
           {
             "label": "GreensCDRP.p2pPolymer_condExp_segment_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2PMarkov.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2PMarkov.lean"
           },
           {
             "label": "GreensCDRP.continuous_p2pPolymer_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2PContinuity.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2PContinuity.lean"
           },
           {
             "label": "GreensCDRP.existsUnique_continuousPathLaw_of_increment_moment_bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/PathLaw/ExistsUniqueContinuousPathLawOfIncrementMomentBound.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/PathLaw/ExistsUniqueContinuousPathLawOfIncrementMomentBound.lean"
           }
         ]
       }
@@ -361,23 +369,23 @@
         "links": [
           {
             "label": "GreensCDRP.existsUnique_m2mPolymer_with_finiteDimLaw_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MExistsUniqueWithFiniteDimLaw.lean#L37"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MExistsUniqueWithFiniteDimLaw.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_holder_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MHolder.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MHolder.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_dirac_endpoints_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MDiracEndpoints.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MDiracEndpoints.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_condExp_segment_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MMarkov.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MMarkov.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_totalVariation_div_two_le_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2mPolymerTotalVariationDivTwoLeAe.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2mPolymerTotalVariationDivTwoLeAe.lean"
           }
         ]
       }
@@ -392,19 +400,19 @@
         "links": [
           {
             "label": "GreensCDRP.continuous_m2mPolymer_dirac_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MDiracContinuity.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MDiracContinuity.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_totalVariation_tendsto_of_icm_tendsto_of_formalTV_tendstoVaguely_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2mPolymerTotalVariationTendstoOfIcmTendstoOfFormalTVTendstoVaguelyAe.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2mPolymerTotalVariationTendstoOfIcmTendstoOfFormalTVTendstoVaguelyAe.lean"
           },
           {
             "label": "GreensCDRP.continuous_m2mPolymer_integral_eval_interior_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MInteriorContinuity.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MInteriorContinuity.lean"
           },
           {
             "label": "GreensCDRP.continuous_m2mPolymer_integral_eval_boundary_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MBoundaryContinuity.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MBoundaryContinuity.lean"
           }
         ]
       }
@@ -419,15 +427,15 @@
         "links": [
           {
             "label": "GreensCDRP.greenFunction_strict_total_positivity_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/StrictTotalPositivity.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/StrictTotalPositivity.lean"
           },
           {
             "label": "GreensCDRP.greenDeterminant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/GreenDeterminant.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/GreenDeterminant.lean"
           },
           {
             "label": "GreensCDRP.HasStrictlyTotallyPositiveGreenFunction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/HasStrictlyTotallyPositiveGreenFunction.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/HasStrictlyTotallyPositiveGreenFunction.lean"
           }
         ]
       }
@@ -442,7 +450,7 @@
         "links": [
           {
             "label": "GreensCDRP.polymer_stochastic_monotonicity_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/StochasticMonotonicity.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/StochasticMonotonicity.lean"
           }
         ]
       }
@@ -457,23 +465,23 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_shift_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/CovShift.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovShift.lean"
           },
           {
             "label": "GreensCDRP.chaos_time_reflection_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/CovTimeReflection.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovTimeReflection.lean"
           },
           {
             "label": "GreensCDRP.chaos_space_reflection_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/CovSpaceReflection.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovSpaceReflection.lean"
           },
           {
             "label": "GreensCDRP.chaos_shear_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/CovShear.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/CovShear.lean"
           },
           {
             "label": "GreensCDRP.chaos_scaling_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/ChaosScalingCovariance.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/ChaosScalingCovariance.lean"
           }
         ]
       }
@@ -488,7 +496,7 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_moment_bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/MomentBound.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/MomentBound.lean"
           }
         ]
       }
@@ -499,7 +507,7 @@
       "title": "",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed",
+        "scope": "Cited moment asymptotic",
         "links": []
       }
     },
@@ -513,7 +521,7 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_spatial_increment_moment_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/SpatialMoment.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/SpatialMoment.lean"
           }
         ]
       }
@@ -528,7 +536,7 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_inverse_temperature_increment_moment_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/ChaosInverseTemperatureIncrementMomentLe.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/ChaosInverseTemperatureIncrementMomentLe.lean"
           }
         ]
       }
@@ -543,11 +551,11 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_time_increment_moment_le_min_gap_lt_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/ChaosTimeIncrementMomentLeMinGapLtOne.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/ChaosTimeIncrementMomentLeMinGapLtOne.lean"
           },
           {
             "label": "GreensCDRP.chaos_time_increment_moment_le_min_gap_le_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/ChaosTimeIncrementMomentLeMinGapLeOne.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/ChaosTimeIncrementMomentLeMinGapLeOne.lean"
           }
         ]
       }
@@ -562,7 +570,7 @@
         "links": [
           {
             "label": "GreensCDRP.chaos_endpoint_increment_moment_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Chaos/EndpointMoment.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Chaos/EndpointMoment.lean"
           }
         ]
       }
@@ -573,27 +581,35 @@
       "title": "",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Includes fixed-temperature bounds with explicit moment-envelope factors",
         "links": [
           {
+            "label": "GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_v2",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureV2.lean"
+          },
+          {
+            "label": "GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_of_pos_time_gap_v2",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureOfPosTimeGapV2.lean"
+          },
+          {
             "label": "GreensCDRP.normalizedGreenField_holder_moment_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLe.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLe.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeFixedInverseTemperature.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeFixedInverseTemperature.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_of_pos_time_gap",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureOfPosTimeGap.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureOfPosTimeGap.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_holder_moment_le_of_pos_time_gap",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeOfPosTimeGap.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldHolderMomentLeOfPosTimeGap.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_inv_holder_moment_le_of_raised_order",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldInvHolderMomentLeOfRaisedOrder.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldInvHolderMomentLeOfRaisedOrder.lean"
           }
         ]
       }
@@ -603,9 +619,14 @@
       "label": "Lemma 3.9",
       "title": "",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed",
-        "links": []
+        "status": "supporting",
+        "scope": "Slab measurability and fixed-data indistinguishability for continuous mild solutions",
+        "links": [
+          {
+            "label": "GreensCDRP.isRnField_noiseFiltration_version",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/MildSolutions/RnVersion.lean"
+          }
+        ]
       }
     },
     {
@@ -614,19 +635,23 @@
       "title": "",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Includes fixed-temperature bounds with an additive constant for the diagonal",
         "links": [
           {
+            "label": "GreensCDRP.normalizedGreenField_sup_and_reciprocal_sup_moments_le_v2",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldSupAndReciprocalSupMomentsLeV2.lean"
+          },
+          {
             "label": "GreensCDRP.normalizedGreenField_growth_and_holder_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldGrowthAndHolderAe.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldGrowthAndHolderAe.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_sup_and_reciprocal_sup_moments_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldSupAndReciprocalSupMomentsLe.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldSupAndReciprocalSupMomentsLe.lean"
           },
           {
             "label": "GreensCDRP.normalizedGreenField_subpolynomial_bounds_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Field/NormalizedGreenFieldSubpolynomialBoundsAe.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Field/NormalizedGreenFieldSubpolynomialBoundsAe.lean"
           }
         ]
       }
@@ -641,7 +666,7 @@
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_quartic_bounds_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldQuarticBoundsAe.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/NormalizedGreenFieldQuarticBoundsAe.lean"
           }
         ]
       }
@@ -649,14 +674,14 @@
     {
       "id": "lemma-3.12",
       "label": "Lemma 3.12",
-      "title": "",
+      "title": "CDRP Chapman–Kolmogorov identity",
       "coverage": {
-        "status": "supporting",
+        "status": "certified",
         "scope": "Sealed declarations linked to this result",
         "links": [
           {
             "label": "GreensCDRP.greenFunction_chapman_kolmogorov",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/InitialConditions/GreenFunctionChapmanKolmogorov.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/GreenFunctionChapmanKolmogorov.lean"
           }
         ]
       }
@@ -671,23 +696,23 @@
         "links": [
           {
             "label": "PathLaws.brownianBridgeLaw_endpoints_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/Brownian/BrownianBridgeLawEndpointsAe.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/Brownian/BrownianBridgeLawEndpointsAe.lean"
           },
           {
             "label": "PathLaws.map_centeredPath_brownianBridgeLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/Brownian/CenteredBridgeLaw.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/Brownian/CenteredBridgeLaw.lean"
           },
           {
             "label": "GreensCDRP.existsUnique_brownian_coordinate_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/PathLaw/ExistsUniqueBrownianCoordinateLaw.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/PathLaw/ExistsUniqueBrownianCoordinateLaw.lean"
           },
           {
             "label": "GreensCDRP.isP2PPolymer_brownianBridgeLaw_zero_inverse_temperature",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Bridge/IsP2PPolymerBrownianBridgeLawZeroInverseTemperature.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/IsP2PPolymerBrownianBridgeLawZeroInverseTemperature.lean"
           },
           {
             "label": "GreensCDRP.brownianBridgeFiniteDim_map_increment_eq_gaussianReal",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Bridge/BrownianBridgeFiniteDimMapIncrementEqGaussianReal.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Bridge/BrownianBridgeFiniteDimMapIncrementEqGaussianReal.lean"
           }
         ]
       }
@@ -702,7 +727,7 @@
         "links": [
           {
             "label": "GreensCDRP.p2pFiniteDim_rnDeriv_bounds_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2PFiniteDimRNBounds.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2PFiniteDimRNBounds.lean"
           }
         ]
       }
@@ -717,11 +742,11 @@
         "links": [
           {
             "label": "GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_le_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2pPolymerLintegralPathHolderSeminormLeAe.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2pPolymerLintegralPathHolderSeminormLeAe.lean"
           },
           {
             "label": "GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_centeredPath_le_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/P2pPolymerLintegralPathHolderSeminormCenteredPathLeAe.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/P2pPolymerLintegralPathHolderSeminormCenteredPathLeAe.lean"
           }
         ]
       }
@@ -732,7 +757,7 @@
       "title": "",
       "coverage": {
         "status": "not_assessed",
-        "scope": "Not assessed",
+        "scope": "Heuristic discussion of mixing and support",
         "links": []
       }
     },
@@ -746,23 +771,23 @@
         "links": [
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_tendsto_of_tendstoVaguely",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Convergence/MeasureToMeasurePartitionFunctionTendstoOfTendstoVaguely.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Convergence/MeasureToMeasurePartitionFunctionTendstoOfTendstoVaguely.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_tendsto_of_tendstoVaguely_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MWeakConvergence.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MWeakConvergence.lean"
           },
           {
             "label": "GreensCDRP.m2mPolymer_totalVariation_tendsto_of_formalTV_tendstoVaguely_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Polymer/M2MTotalVariationVagueConvergence.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Polymer/M2MTotalVariationVagueConvergence.lean"
           },
           {
             "label": "PathLaws.isTightMeasureSet_continuousMap_Icc_iff",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/Convergence/Tightness.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/Convergence/Tightness.lean"
           },
           {
             "label": "PathLaws.tendsto_of_isTightMeasureSet_of_tendsto_finset_marginals",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/Convergence/TendstoOfIsTightMeasureSetOfTendstoFinsetMarginals.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/Convergence/TendstoOfIsTightMeasureSetOfTendstoFinsetMarginals.lean"
           }
         ]
       }
@@ -777,23 +802,23 @@
         "links": [
           {
             "label": "GreensCDRP.karlin_mcgregor_and_strict_total_positivity_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/KarlinMcgregorAndStrictTotalPositivityAe.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/KarlinMcgregorAndStrictTotalPositivityAe.lean"
           },
           {
             "label": "GreensCDRP.IsCoordinatewiseOrdered",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/IsCoordinatewiseOrdered.lean#L11"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/IsCoordinatewiseOrdered.lean"
           },
           {
             "label": "GreensCDRP.kmgIndependentLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/KmgIndependentLaw.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/KmgIndependentLaw.lean"
           },
           {
             "label": "GreensCDRP.kmgCollisionTimes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/KmgCollisionTimes.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/KmgCollisionTimes.lean"
           },
           {
             "label": "GreensCDRP.kmgFirstCollisionTime",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/KMG/KmgFirstCollisionTime.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/KMG/KmgFirstCollisionTime.lean"
           }
         ]
       }
@@ -803,8 +828,8 @@
       "label": "Theorem A.1",
       "title": "",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Out of scope in this campaign",
+        "status": "not_assessed",
+        "scope": "Cited Bertini–Cancrini existence and uniqueness theorem",
         "links": []
       }
     },
@@ -813,9 +838,14 @@
       "label": "Theorem A.2",
       "title": "",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed",
-        "links": []
+        "status": "supporting",
+        "scope": "Cited Chen–Dalang theorem. The direct superposition result for admissible deterministic measures is related.",
+        "links": [
+          {
+            "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean"
+          }
+        ]
       }
     },
     {
@@ -828,7 +858,7 @@
         "links": [
           {
             "label": "GreensCDRP.exists_continuous_mild_greenFunction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/ExistsContinuousMildGreenFunction.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/ExistsContinuousMildGreenFunction.lean"
           }
         ]
       }
@@ -843,23 +873,23 @@
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_and_ae_continuousOn_Ici_of_exponentially_bounded_initial_moments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIciOfExponentiallyBoundedInitialMoments.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIciOfExponentiallyBoundedInitialMoments.lean"
           },
           {
             "label": "GreensCDRP.HasExponentiallyBoundedInitialMoments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/HasExponentiallyBoundedInitialMoments.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/HasExponentiallyBoundedInitialMoments.lean"
           },
           {
             "label": "GreensCDRP.initialDensityMeasure",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/InitialDensityMeasure.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/InitialDensityMeasure.lean"
           },
           {
             "label": "GreensCDRP.IsSuperpositionProcess",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/IsSuperpositionProcess.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/IsSuperpositionProcess.lean"
           },
           {
             "label": "GreensCDRP.HasContinuousPathOn",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/HasContinuousPathOn.lean#L12"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/HasContinuousPathOn.lean"
           }
         ]
       }
@@ -874,23 +904,23 @@
         "links": [
           {
             "label": "GreensCDRP.superposition_isMildSolution_of_mem_icm",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionMildICM.lean"
           },
           {
             "label": "GreensCDRP.superposition_isMildSolution_and_ae_continuousOn_Ioi_of_exponentially_bounded_initial_moments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIoiOfExponentiallyBoundedInitialMoments.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIoiOfExponentiallyBoundedInitialMoments.lean"
           },
           {
             "label": "GreensCDRP.superposition_isMildSolution_and_ae_continuousOn_Ici_of_exponentially_bounded_initial_moments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIciOfExponentiallyBoundedInitialMoments.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/SuperpositionIsMildSolutionAndAeContinuousOnIciOfExponentiallyBoundedInitialMoments.lean"
           },
           {
             "label": "GreensCDRP.HasExponentiallyBoundedInitialMoments",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/HasExponentiallyBoundedInitialMoments.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/HasExponentiallyBoundedInitialMoments.lean"
           },
           {
             "label": "GreensCDRP.initialDensityMeasure",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/MildSolutions/BG/InitialDensityMeasure.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/MildSolutions/BG/InitialDensityMeasure.lean"
           }
         ]
       }
@@ -905,15 +935,15 @@
         "links": [
           {
             "label": "GreensCDRP.kolmogorov_chentsov_isotropic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/KolmogorovChentsovIsotropic.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/KolmogorovChentsovIsotropic.lean"
           },
           {
             "label": "GreensCDRP.kolmogorov_chentsov_anisotropic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/KolmogorovChentsovAnisotropic.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/KolmogorovChentsovAnisotropic.lean"
           },
           {
             "label": "GreensCDRP.kolmogorov_chentsov_isModification_of_ae_eq_on_dyadics",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Continuity/KolmogorovChentsovIsModificationOfAeEqOnDyadics.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Continuity/KolmogorovChentsovIsModificationOfAeEqOnDyadics.lean"
           }
         ]
       }
@@ -924,11 +954,15 @@
       "title": "",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations linked to this result",
+        "scope": "Heat-kernel identity and integrability for every real intermediate time",
         "links": [
           {
+            "label": "GreensCDRP.integral_heat_square_all_real",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Companions/HeatSquareIntegral.lean"
+          },
+          {
             "label": "GreensCDRP.integral_heat_sq_mul_heat_sq_div_heat_sq",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/HeatSquareIntegral.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/HeatSquareIntegral.lean"
           }
         ]
       }
@@ -943,7 +977,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/BridgeSquareIntegral.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/BridgeSquareIntegral.lean"
           }
         ]
       }
@@ -958,7 +992,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_initial_time_interval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/IntegralBridgeSqOverInitialTimeInterval.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/IntegralBridgeSqOverInitialTimeInterval.lean"
           }
         ]
       }
@@ -973,7 +1007,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_sq_over_terminal_time_interval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/IntegralBridgeSqOverTerminalTimeInterval.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/IntegralBridgeSqOverTerminalTimeInterval.lean"
           }
         ]
       }
@@ -988,7 +1022,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_endpoint_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/BridgeCrossSpace.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/BridgeCrossSpace.lean"
           }
         ]
       }
@@ -1003,7 +1037,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_space_increment_sq_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/BridgeIncrementSpace.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/BridgeIncrementSpace.lean"
           }
         ]
       }
@@ -1018,7 +1052,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_at_two_end_times",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/IntegralBridgeMulBridgeAtTwoEndTimes.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/IntegralBridgeMulBridgeAtTwoEndTimes.lean"
           }
         ]
       }
@@ -1033,7 +1067,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_mul_bridge_time_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/BridgeCrossTime.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/BridgeCrossTime.lean"
           }
         ]
       }
@@ -1048,7 +1082,7 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_near_zero",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/BridgeIncrementNearZero.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/BridgeIncrementNearZero.lean"
           }
         ]
       }
@@ -1063,11 +1097,11 @@
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_lt_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/IntegralBridgeTimeIncrementSqLeMinGapLtOne.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/IntegralBridgeTimeIncrementSqLeMinGapLtOne.lean"
           },
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_le_one",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Computations/IntegralBridgeTimeIncrementSqLeMinGapLeOne.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Computations/IntegralBridgeTimeIncrementSqLeMinGapLeOne.lean"
           }
         ]
       }
@@ -1082,7 +1116,7 @@
         "links": [
           {
             "label": "GreensCDRP.icm_union_zero_complete_separable_metric_family",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Topology/IcmUnionZeroCompleteSeparableMetricFamily.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Topology/IcmUnionZeroCompleteSeparableMetricFamily.lean"
           }
         ]
       }
@@ -1097,7 +1131,7 @@
         "links": [
           {
             "label": "GreensCDRP.cicm_complete_separable_metric",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/GreensCDRP/Frozen/Topology/CICMMetric.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/Topology/CICMMetric.lean"
           }
         ]
       }

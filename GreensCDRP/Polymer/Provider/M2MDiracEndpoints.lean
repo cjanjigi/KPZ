@@ -2,6 +2,7 @@ module
 
 public import GreensCDRP.Polymer.EndpointSupport
 public import GreensCDRP.Frozen.Polymer.IsM2MPolymer
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! # Dirac endpoint support for measure-to-measure polymers -/
 

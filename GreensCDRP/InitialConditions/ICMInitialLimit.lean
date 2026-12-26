@@ -10,7 +10,6 @@ public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib
 import GreensCDRP.Continuity.RnPolynomialBounds
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GreensCDRP.Topology.ICM.Basic

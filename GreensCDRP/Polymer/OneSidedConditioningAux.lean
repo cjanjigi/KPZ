@@ -6,6 +6,8 @@ public import GreensCDRP.Frozen.Polymer.M2MFiniteDimLaw
 public import Mathlib.Probability.Kernel.MeasurableIntegral
 public import Mathlib.MeasureTheory.Integral.Marginal
 public import GreensCDRP.Polymer.SegmentCylinderFactorizationAux
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Cylinder and product-integral adapters for the one-sided conditioning
 argument in the proof of `prop:KMG` (PLAN-KMG, C8). -/

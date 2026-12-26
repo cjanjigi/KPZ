@@ -5,12 +5,12 @@ public import KPZErgodicity.Frozen.AppendixC.Extension.IsInvariantInitial
 public import KPZErgodicity.Frozen.AppendixC.Extension.IsShiftInvariant
 public import KPZErgodicity.AppendixC.CompatibleWindows
 import PathLaws.Extension.Provider.KolmogorovExtension
-import Mathlib
 import KPZErgodicity.AppendixC.TransitionKernels
 import KPZErgodicity.AppendixC.Provider.Extension.ShiftedRestart
 import GreensCDRP.Noise.BandIndep
 import GreensCDRP.Noise.SigmaBasic
 import PathLaws.Independence.Join
+public import Mathlib.CategoryTheory.Countable
 
 /-! Stationary marginals, consistent future windows and the unique extension in `pr:bfP3(a)`. -/
 

@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Tactic
 import Mathlib.Topology.Order.Compact
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Initial-coordinate events in the mixture argument of `prop:conv:weak`. -/
 

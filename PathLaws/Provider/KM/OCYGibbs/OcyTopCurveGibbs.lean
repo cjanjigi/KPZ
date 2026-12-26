@@ -1,6 +1,7 @@
 module
 
 public import PathLaws.Polymer.OCY.OcyTopBridgeTiltLimit
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
 
 /-! Exterior data for the top-curve Gibbs law on the corrected interval. -/
 

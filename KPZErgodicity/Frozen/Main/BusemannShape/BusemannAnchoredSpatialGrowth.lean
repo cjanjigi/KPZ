@@ -46,7 +46,7 @@ theorem busemann_anchored_spatial_growth
         Tendsto (busemannAnchoredSpatialGrowthError (B ω lam sig) lam t)
           (Filter.comap (fun x : {x : ℝ // x ≠ 0} => |x.1|) atTop) (𝓝 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_anchored_spatial_growth_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

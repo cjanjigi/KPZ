@@ -6,6 +6,8 @@ public import PathLaws.Polymer.OCY.TodaRowLiftDirectionalBounds
 public import PathLaws.Polymer.OCY.TodaRowLiftKillingDerivativeBounds
 public import Mathlib.Analysis.Calculus.TaylorIntegral
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.ICMTopology
 public import Mathlib.Topology.MetricSpace.Polish
-import Mathlib
 import GreensCDRP.Topology.MetricOfDist
 import GreensCDRP.Topology.Provider.ICMTestFamilyExists
 import GreensCDRP.Topology.Provider.ICMMetricFamily

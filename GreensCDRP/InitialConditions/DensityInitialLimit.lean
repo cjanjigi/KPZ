@@ -7,13 +7,13 @@ public import GreensCDRP.Frozen.Assumptions.TerminalSuperposition
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib
 import GreensCDRP.Continuity.RnPolynomialBounds
 import GreensCDRP.WalshChaos.RnFieldCommonEvent
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GreensCDRP.GaussianAdapters.HeatKernel
 import GaussianAnalysis.HeatKernel.UniformApproximation
 import GaussianAnalysis.HeatKernel.PolynomialGaussianWeight
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # The density limit in `prop:IC:fcont`

@@ -1,7 +1,6 @@
 module
 
 public import GreensCDRP.Frozen.Assumptions.ICMDistanceFamily
-import Mathlib
 import GreensCDRP.Analysis.WeightedSeries
 import GreensCDRP.MeasureTheory.GaussianTail
 import GreensCDRP.Topology.ICM.Basic

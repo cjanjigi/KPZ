@@ -1,6 +1,9 @@
 module
 
 public import PathLaws.Polymer.OCY.Ensemble
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 @[expose] public section
 

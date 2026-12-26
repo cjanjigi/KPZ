@@ -1,6 +1,8 @@
 module
 
 public import ErgodicTheory.Shape.InterpolationGradient
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-! Scaled gradient integrals and finite lattice energy for the independent lattice input to `lm:Bus54`. -/
 

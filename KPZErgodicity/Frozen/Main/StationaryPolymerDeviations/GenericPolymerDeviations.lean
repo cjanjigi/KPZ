@@ -53,7 +53,7 @@ theorem generic_polymer_deviations
             (lamMinus = ⊥ → ∀ mu : ℝ, mu < 0 →
               genericDeviationLimsup Q mu 0 = ⊥)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_polymer_deviations_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

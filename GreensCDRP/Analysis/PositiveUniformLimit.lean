@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Order.Lattice
 
 /-!
 # Positive locally uniform limits

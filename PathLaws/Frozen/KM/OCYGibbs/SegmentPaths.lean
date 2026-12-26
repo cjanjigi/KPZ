@@ -1,6 +1,8 @@
 module
 
-public import Mathlib
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+public import Mathlib.Probability.ConditionalProbability
 
 @[expose] public section
 

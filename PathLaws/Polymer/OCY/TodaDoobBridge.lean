@@ -5,6 +5,7 @@ public import PathLaws.Brownian.BridgeOccupationAux
 public import PathLaws.Brownian.BridgePath
 public import PathLaws.BrownianBridgeGibbs.UpdateAux
 public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

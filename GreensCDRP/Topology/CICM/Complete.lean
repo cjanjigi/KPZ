@@ -2,7 +2,6 @@ module
 
 public import GreensCDRP.Frozen.Assumptions.CICM
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib
 import GreensCDRP.Analysis.PositiveUniformLimit
 import GreensCDRP.Topology.CICM.Basic
 import GreensCDRP.Topology.CICM.Analysis
@@ -11,6 +10,7 @@ import GreensCDRP.Topology.ICM.Basic
 import GreensCDRP.Topology.ICM.Complete
 import GreensCDRP.Topology.ICM.Convergence
 import GreensCDRP.Topology.Provider.ICMTestFamilyExists
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
 /-!
 # Limits of Cauchy sequences in `cicm`

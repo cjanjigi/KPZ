@@ -19,6 +19,7 @@ import GreensCDRP.Setting.Provider.ICMMDirac
 import GreensCDRP.Topology.ICM.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 namespace GreensCDRP

@@ -1,6 +1,12 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Logic.Equiv.Bool
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 /-! Multilinear interpolation for the independently proved lattice input cited by `lm:Bus54`. -/
 

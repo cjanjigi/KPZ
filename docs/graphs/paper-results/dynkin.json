@@ -5,7 +5,7 @@
     "E. B. Dynkin"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/dynkin.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/dynkin.md",

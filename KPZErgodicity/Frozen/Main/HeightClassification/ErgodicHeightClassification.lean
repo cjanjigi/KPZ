@@ -41,7 +41,7 @@ theorem ergodic_height_classification
       ((am ≠ -ap ∨ am = 0 ∧ ap = 0) →
         am = ap ∧ ν = brownianHeightLaw Q am) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_height_classification_provider M Q hQ ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

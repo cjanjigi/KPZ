@@ -5,7 +5,9 @@ public import GreensCDRP.Topology.Provider.ICMTestFamilyExists
 public import KPZErgodicity.Frozen.AppendixD.FullSupportTopology
 public import KPZErgodicity.Frozen.AppendixD.QuotientTestFamily
 public import GreensCDRP.MeasureTheory.GaussianWeight
-public import Mathlib
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Rat.Star
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 Compact tests for `sec:quotient`: canonical Radon objects, fixed-window witnesses,

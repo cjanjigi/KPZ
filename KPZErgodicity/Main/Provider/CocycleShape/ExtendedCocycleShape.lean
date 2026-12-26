@@ -8,6 +8,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
 public import KPZErgodicity.Frozen.Main.SignedCocycle.UnsignedBusemann
 public import HermiteSobolev.Symmetry.TestActions
 public import HermiteSobolev.Symmetry.L2Actions
+public import Mathlib.Data.PNat.Interval
+public import Mathlib.Topology.Instances.PNat
 
 @[expose] public section
 

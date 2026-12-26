@@ -6,6 +6,7 @@ public import GreensCDRP.Frozen.Assumptions.TimeSpaceBox
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import GreensCDRP.Continuity.RnFieldHolderInverseV2
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # CDRP restored version-2 provider

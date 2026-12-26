@@ -52,7 +52,7 @@ theorem generic_speed_cutoff_inequality
             (∫ X, genericRatioMartingale γ t x t 0 r X ∂(Q t 0).toMeasure) =
               Real.exp (genericCocycle γ t 0 t x) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_speed_cutoff_inequality_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -5,6 +5,7 @@ public import KPZErgodicity.Main.Provider.BusemannCovariance.BusemannShearJointL
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Fixed-slope spatial sign equality, following run `KM-PROVE-FIXED-SIGN-EQUALITY`.
 Only accepted reconstruction, spatial order, and shear-law interfaces are used. -/

@@ -2,6 +2,7 @@ module
 
 public import KPZErgodicity.Main.Shape.GreenShapeUpperSum
 public import KPZErgodicity.Main.Shape.GreenShapeLowerTransfer
+public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 

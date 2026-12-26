@@ -140,8 +140,8 @@ theorem centered_bridge_ball_zero_pos (T : ℝ≥0) (hT : (0 : ℝ) < T)
   rw [← Measure.map_apply mD Metric.isOpen_ball.measurableSet, hlaw] at ht
   exact ht
 
--- The deterministic straight line joining the bridge endpoints.
-private noncomputable def endpointInterpolant (T : ℝ≥0) (hT : (0 : ℝ) < T) (x y : ℝ) :
+/-- The deterministic straight line joining the bridge endpoints. -/
+noncomputable def endpointInterpolant (T : ℝ≥0) (hT : (0 : ℝ) < T) (x y : ℝ) :
     C(Icc (0 : ℝ) (T : ℝ), ℝ) :=
   ⟨fun u => x + ((u : ℝ) / T) * (y - x), by
     exact continuous_const.add ((continuous_subtype_val.div continuous_const
@@ -149,7 +149,7 @@ private noncomputable def endpointInterpolant (T : ℝ≥0) (hT : (0 : ℝ) < T)
 
 /-- A Brownian bridge assigns positive mass to every supremum-norm tube about
 its affine endpoint interpolant, by `centered_bridge_ball_zero_pos`. -/
-private theorem bridge_interpolant_tube_pos (T : ℝ≥0) (hT : (0 : ℝ) < T)
+theorem bridge_interpolant_tube_pos (T : ℝ≥0) (hT : (0 : ℝ) < T)
     (x y : ℝ) {r : ℝ} (hr : 0 < r) :
     0 < (brownianBridgeLaw hT x y standardWienerPathLaw :
       Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
@@ -181,8 +181,9 @@ private theorem bridge_interpolant_tube_pos (T : ℝ≥0) (hT : (0 : ℝ) < T)
   rw [hs]
   exact hp
 
--- Finitely many endpoint gaps give one positive lower bound for every pair.
-private theorem endpoint_interpolant_uniform_gap {n : ℕ} (hn : 0 < n)
+/-- Finitely many endpoint gaps give one positive lower bound for every pair of
+endpoint interpolants, as used in `ordered_bridge_paths_pos`. -/
+theorem endpoint_interpolant_uniform_gap {n : ℕ} (hn : 0 < n)
     (T : ℝ≥0) (hT : (0 : ℝ) < T) (x y : Fin n → ℝ)
     (hx : StrictMono x) (hy : StrictMono y) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ i j : Fin n, i < j → ∀ u,

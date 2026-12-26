@@ -39,7 +39,7 @@ theorem generic_polymer_tail_null_iff
             ((genericWholeLaw s (Q s x)).toMeasure G = 0 ↔
               (genericWholeLaw t (Q t y)).toMeasure G = 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_polymer_tail_null_iff_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

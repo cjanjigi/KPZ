@@ -62,7 +62,7 @@ theorem ergodic_scalar_classification
             ((am ≠ -ap ∨ am = 0 ∧ ap = 0) →
               am = ap ∧ ν = brownianClassLaw Q am)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_scalar_classification_provider M Q hQ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -14,6 +14,7 @@ import GreensCDRP.Convergence.PartitionConvergence
 import GreensCDRP.Setting.Provider.ICMMDirac
 import GreensCDRP.Topology.ICM.Basic
 import Mathlib.Tactic
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Positive-gap pointwise convergence under moving positions

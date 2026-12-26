@@ -1,6 +1,5 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.InputPaths
 public import PathLaws.Frozen.KM.OCYEnsemble.OCYTransform
 public import PathLaws.Frozen.KM.OCYEnsemble.BrownianInputLaw
@@ -8,6 +7,10 @@ public import PathLaws.Frozen.KM.OCYGibbs.SegmentPaths
 public import PathLaws.Frozen.KM.OCYGibbs.TopSegment
 public import PathLaws.Frozen.KM.OCYGibbs.ExteriorRestriction
 public import PathLaws.Frozen.KM.OCYEnsemble.BrownianInputLawProbability
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 @[expose] public section
 

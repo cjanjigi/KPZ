@@ -2,7 +2,6 @@ module
 
 public import KPZErgodicity.Frozen.AppendixD.VagueTopology
 public import KPZErgodicity.General.Radon.IntervalEvaluation
-public import Mathlib
 
 @[expose] public section
 

@@ -1,9 +1,9 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import PathLaws.Frozen.KM.OCYEnsemble.TriangleCoordinates
 public import PathLaws.Frozen.KM.OCYEnsemble.TriangleEntry
+public import Mathlib.Analysis.Complex.Exponential
 
 @[expose] public section
 

@@ -16,7 +16,7 @@ theorem horizon_jumps_every_edge (β : PathLaws.Queues.PositiveTemperature)
     ∃ E : Set HorizonPath, MeasurableSet E ∧ P E = 1 ∧
       ∀ F ∈ E, F ∈ horizonJumpEvent :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZHorizon.horizon_jumps_every_edge_provider β P hP
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

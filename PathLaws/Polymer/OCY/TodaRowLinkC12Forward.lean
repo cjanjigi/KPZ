@@ -2,6 +2,10 @@ module
 
 public import PathLaws.Polymer.OCY.TodaMovingC12Approximation
 public import PathLaws.Polymer.OCY.TodaRowLinkMovingTests
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

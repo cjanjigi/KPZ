@@ -91,7 +91,7 @@ theorem stationary_scalar_static_ratio_limit
                     is_line_busemann_limit (Z p.1) (B p.1) ⟨lam,hlam⟩
                       (AppendixC.stationaryDatum (positiveStaticProfile f))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.stationary_scalar_static_ratio_limit_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

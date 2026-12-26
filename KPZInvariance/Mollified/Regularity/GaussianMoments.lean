@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import GaussianAnalysis.Exponential.Wick
 public import KPZInvariance.Mollified.PathKernels
 public import PathLaws.Brownian.MaximalTail
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-! Gaussian and frozen-path moment estimates for [BI-5.2]. -/
 

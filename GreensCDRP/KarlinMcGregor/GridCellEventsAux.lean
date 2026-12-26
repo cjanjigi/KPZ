@@ -6,6 +6,7 @@ public import PathLaws.Brownian.Provider.CenteredBridgeLaw
 import Mathlib.Topology.Order.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Measurability and conditional multiplication for the cells in `prop:KMG`. -/
 

@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Polymer.OCY.TodaEntranceEnergyShift
 public import PathLaws.Polymer.OCY.TodaNormalizedRowLink
+public import Mathlib.Probability.Kernel.WithDensity
 
 @[expose] public section
 

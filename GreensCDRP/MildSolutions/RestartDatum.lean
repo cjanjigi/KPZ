@@ -35,7 +35,7 @@ private theorem heat_le_heat_zero_datum {τ : ℝ} (ξ : ℝ) (hτ : 0 < τ) : h
   linarith
 
 /-- The heat kernel at positive time is a probability density in its space variable. -/
-private theorem lintegral_heat_datum {τ : ℝ} (hτ : 0 < τ) (y : ℝ) :
+theorem lintegral_heat_datum {τ : ℝ} (hτ : 0 < τ) (y : ℝ) :
     ∫⁻ z : ℝ, ENNReal.ofReal (heat τ (z - y)) = 1 := by
   have hv : NNReal.mk τ hτ.le ≠ 0 := fun h => hτ.ne' (congrArg NNReal.toReal h)
   simp_rw [heat_eq_centered_gaussianPDFReal hτ, ProbabilityTheory.gaussianPDFReal_sub, zero_add]

@@ -1,6 +1,8 @@
 module
 
 public import ErgodicTheory.Shape.MultilinearInterpolation
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.MeasureTheory.Function.Floor
 
 /-! Measurability and corner-edge bounds for the gradient in the independent lattice input to `lm:Bus54`. -/
 

@@ -5,8 +5,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib
 import GreensCDRP.MeasureTheory.GaussianWeight
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
 /-!
 # Densities on the real line

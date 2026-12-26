@@ -55,7 +55,7 @@ theorem backward_polymer_finite_dimensional_ldp
         is_backward_polymer (Z ω) (B ω) lam sig t y Q →
           polymer_finite_dimensional_ldp t k τ lam Q :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_finite_dimensional_ldp_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

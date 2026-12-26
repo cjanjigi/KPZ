@@ -3,6 +3,7 @@ module
 public import PathLaws.Polymer.OCY.TodaRowLiftPositiveFactors
 public import PathLaws.Polymer.OCY.TodaRowLiftIdentification
 public import PathLaws.Brownian.MaximalTail
+public import Mathlib.Tactic.Linarith.NNRealPreprocessor
 
 @[expose] public section
 

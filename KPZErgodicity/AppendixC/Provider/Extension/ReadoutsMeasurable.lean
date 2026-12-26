@@ -6,6 +6,7 @@ public import KPZErgodicity.Frozen.AppendixC.Extension.JointS
 import KPZErgodicity.AppendixC.Provider.Extension.PhysicalSolutionMeasurable
 import KPZErgodicity.State.ProfileBorelCoordinates
 public import KPZErgodicity.AppendixC.FieldCarriers
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Measurable normalized-state and joint-path readouts for `app:extend`. -/
 

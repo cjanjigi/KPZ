@@ -2,6 +2,7 @@ module
 
 public import KPZErgodicity.Main.Green.StationaryMeanCalibrationTaylor
 public import KPZErgodicity.Main.Green.StationaryMeanCalibrationWickTwo
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 @[expose] public section
 

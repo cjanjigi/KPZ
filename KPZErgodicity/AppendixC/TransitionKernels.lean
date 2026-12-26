@@ -10,7 +10,6 @@ public import KPZErgodicity.AppendixC.Provider.Extension.ShiftedRestart
 public import KPZErgodicity.AppendixC.SlabFactorization
 import PathLaws.Measure.IndependentKernel
 import GreensCDRP.Noise.SigmaBasic
-import Mathlib
 
 /-! The physical transition laws and their Markov semigroup in `SHE-kernel` and `lm:SHE-MC`. -/
 

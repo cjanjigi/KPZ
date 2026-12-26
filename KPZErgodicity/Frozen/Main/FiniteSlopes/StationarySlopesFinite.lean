@@ -29,7 +29,7 @@ theorem stationary_slopes_finite
     (hslopes : is_deterministic_extended_slopes P lamMinus lamPlus) :
     ⊥ < lamMinus ∧ lamMinus < ⊤ ∧ ⊥ < lamPlus ∧ lamPlus < ⊤ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.stationary_slopes_finite_provider M P hP lamMinus lamPlus hslopes
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

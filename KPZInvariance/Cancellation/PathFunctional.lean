@@ -9,6 +9,8 @@ public import KPZInvariance.Mollified.PathKernels
 public import PathLaws.StochasticIntegral.L2
 public import PathLaws.StochasticIntegral.Ito
 public import PathLaws.Brownian.OccupationExponential.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

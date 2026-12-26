@@ -7,7 +7,8 @@ import GreensCDRP.Topology.ICM.Basic
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GaussianAnalysis.HeatKernel.PolynomialGaussianWeight
 import GreensCDRP.Analysis.WeightedSeries
-import Mathlib
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Weighted formal variation estimates for `prop:conv:TV`. -/
 

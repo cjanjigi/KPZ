@@ -8,7 +8,6 @@ public import GreensCDRP.Frozen.Assumptions.TerminalSuperposition
 public import GreensCDRP.Frozen.Assumptions.WhiteNoise
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib
 import GreensCDRP.Continuity.RnPolynomialBounds
 import GreensCDRP.Topology.ICM.Basic
 import GreensCDRP.GaussianAdapters.HeatKernel

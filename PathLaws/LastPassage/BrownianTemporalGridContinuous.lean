@@ -2,6 +2,7 @@ module
 
 public import PathLaws.LastPassage.BrownianTemporalGridInterpolation
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

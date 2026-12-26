@@ -5,6 +5,7 @@ public import KPZErgodicity.Main.Busemann.BrownianRatioBracket
 public import KPZErgodicity.Main.Busemann.GreenRealRatioLimit
 public import KPZErgodicity.Main.GreenReconstruction.FixedSignFull
 public import KPZErgodicity.Main.GreenReconstruction.SignedSideLimit
+public import Mathlib.Data.Rat.Star
 
 @[expose] public section
 

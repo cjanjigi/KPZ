@@ -41,7 +41,7 @@ theorem generic_polymer_tail_harmonic
             (genericWholeLaw t (Q t y)).toMeasure.real G =
               ∫ x, genericTailIntegrand γ Q G s t hst y x :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_polymer_tail_harmonic_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

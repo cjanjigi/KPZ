@@ -1,6 +1,11 @@
 module
 
 public import PathLaws.Polymer.OCY.Ensemble
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

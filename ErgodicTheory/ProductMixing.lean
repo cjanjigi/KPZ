@@ -21,7 +21,10 @@ private theorem real_iUnion {X : Type*} [MeasurableSpace X] (μ : Measure X)
   simp only [Measure.real, measure_iUnion hd hm, ENNReal.tsum_toReal_eq
     (fun _ => measure_ne_top μ _)]
 
-private theorem tendsto_on_pi {X I : Type*} [MeasurableSpace X]
+/-- Extend convergence of finite dominated measures to every measurable set.
+Assume convergence on a generating π-system and on the whole space. Reused by
+`tendsto_prod_inter_preimage` (source label `lm:marginal`). -/
+theorem tendsto_on_pi {X I : Type*} [MeasurableSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] (ν : I → Measure X)
     (ρ : Measure X) [IsFiniteMeasure ρ] (l : Filter I)
     (hν : ∀ i, ν i ≤ μ) {C : Set (Set X)}

@@ -58,7 +58,7 @@ theorem busemann_tuple_class_cut_product_law
     busemannTupleClassCutLaw P.1 Z B lam T =
       (busemannTupleClassLaw P.1 B lam T).prod (tupleFutureGreenLaw P.1 Z T) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.busemann_tuple_class_cut_product_law_provider ι P W hW hrecall Z hZ B hB n lam T
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

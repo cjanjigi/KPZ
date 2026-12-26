@@ -39,7 +39,7 @@ theorem generic_polymer_finite_speed
         ∀ t y : ℝ, (genericWholeLaw t (Q t y)).toMeasure
           {X | ∃ v : ℝ, is_realized_generic_speed X (v : EReal)} = 1 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_polymer_finite_speed_provider M P hP ν hν
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -3,6 +3,7 @@ module
 public import PathLaws.Polymer.OCY.TodaRowLiftTimeDerivative
 public import PathLaws.Polymer.OCY.TodaDoobSemigroup
 public import PathLaws.Polymer.OCY.TodaRowLiftTransitionSpatialDerivatives
+public import Mathlib.Topology.Compactness.DeltaGeneratedSpace
 
 @[expose] public section
 

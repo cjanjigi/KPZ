@@ -2,6 +2,7 @@ module
 
 public import PathLaws.Polymer.OCY.EnsembleAux
 public import PathLaws.Polymer.SemiDiscrete.KernelAux
+public import Mathlib.Data.Int.Star
 
 @[expose] public section
 

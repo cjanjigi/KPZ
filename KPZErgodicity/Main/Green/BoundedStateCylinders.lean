@@ -3,6 +3,9 @@ module
 public import KPZErgodicity.State.ProfileBorelCoordinates
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.MeasureTheory.Measure.RegularityCompacts
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Bounded rational coordinates of normalized profiles. -/
 

@@ -6,7 +6,7 @@
     "Evan Sorensen"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-shocks.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/kpz-shocks.md",
@@ -37,6 +37,7 @@
         "proposition-2.8",
         "proposition-2.10",
         "proposition-2.11",
+        "remark-2.12",
         "lemma-2.13",
         "lemma-2.14",
         "lemma-2.15",
@@ -91,9 +92,18 @@
       "title": "Exclusion of V-shaped invariant laws",
       "summary": "For every $\\theta>0$, no invariant probability law for recentered KPZ on $\\mathcal C_{\\rm KPZ;0}$ is supported on $\\mathcal V(\\theta)$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Pullback attraction, joint SHE invariance and a subdiffusive stationary-height variance bound.",
-        "links": []
+        "status": "unfinished",
+        "scope": "Open. Lean proves the measurable V-profile decomposition, joint SHE invariance and pullback attraction used in the argument.  ·",
+        "links": [
+          {
+            "label": "V-profile decomposition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/Mixing/DecompositionProperties.lean#L21"
+          },
+          {
+            "label": "Joint stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/PairAttraction/JointStationarity.lean#L49"
+          }
+        ]
       }
     },
     {
@@ -102,8 +112,8 @@
       "title": "Classification of extremal invariant laws",
       "summary": "Every extremal invariant probability law on the pinned KPZ space is $\\mu_\\rho$ for some deterministic $\\rho\\in\\mathbb R$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "V-shaped exclusion and the earlier extremal classification alternative.",
+        "status": "unfinished",
+        "scope": "Open. This classification uses the V-shaped exclusion of Theorem 1.1.",
         "links": []
       }
     },
@@ -113,9 +123,14 @@
       "title": "Stationary height fluctuations",
       "summary": "For $\\theta>0$, noise-independent initial pair with law $\\nu_\\theta$ gives $t^{-1/2}(h_+-h_-)(t,0)\\Rightarrow N(0,2\\theta)$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Joint SHE invariance and the stationary-height variance estimate.",
-        "links": []
+        "status": "unfinished",
+        "scope": "Open. Proposition 2.10 proves stationarity of the pinned pair.",
+        "links": [
+          {
+            "label": "Joint stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/PairAttraction/JointStationarity.lean#L49"
+          }
+        ]
       }
     },
     {
@@ -124,9 +139,14 @@
       "title": "Flat height fluctuations",
       "summary": "For deterministic initial heights $\\pm\\theta x$, $\\theta>0$, $t^{-1/3}(h_+-h_-)(t,0)\\Rightarrow(X_1-X_2)/2$, with independent GOE Tracy–Widom variables.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Flat KPZ fixed-point convergence, the flat GOE law and half-line solution theory.",
-        "links": []
+        "status": "unfinished",
+        "scope": "Open. The half-line SHE construction and independence are available. The flat KPZ limit and the localization step remain open here.",
+        "links": [
+          {
+            "label": "Independent half-line solutions",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/HalfLineSHE/PhiHalfLineIndep.lean#L37"
+          }
+        ]
       }
     },
     {
@@ -135,42 +155,82 @@
       "title": "Tightness and occupation measures",
       "summary": "For fixed $f_{\\mathsf V}\\in\\mathcal C_{\\rm KPZ}$ with $f_{\\mathsf V}(x)/|x|\\to\\theta>0$: (i) all recentered time marginals, including $t=0$, are tight; (ii) every weak subsequential occupation-law limit is $(1-\\zeta)\\mu_{-\\theta}+\\zeta\\mu_\\theta$, with $\\zeta\\in[0,1]$ allowed to depend on the subsequence. $U_T$ is independent.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Pullback attraction for tightness. Classification and stationary-law decomposition for the mixture conclusion.",
-        "links": []
+        "status": "restricted",
+        "scope": "Part (i) is proved for each fixed V-shaped KPZ profile and physical evolution for the normalized Green field. For part (ii), Lean identifies the independent uniform-time law with the occupation law and proves invariance of its weak subsequential limits. The two-drift mixture identification remains open.  ·  ·",
+        "links": [
+          {
+            "label": "V-shaped tightness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/VShapeLimits/VshapeTight.lean#L42"
+          },
+          {
+            "label": "Independent uniform time",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/RandomTimeLawEqOccupationLaw.lean#L31"
+          },
+          {
+            "label": "Occupation-limit invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/CoordinateCenterOccupationLimitInvariant.lean#L28"
+          }
+        ]
       }
     },
     {
       "id": "theorem-1.7",
       "label": "Theorem 1.7",
       "title": "Pullback subsequences",
-      "summary": "On one full-probability event, every continuous V-shaped $f_{\\mathsf V}$, and every sequence $T_k\\uparrow\\infty$, has a possibly random subsequence and $\\xi\\in[0,1]$ such that the pullback recentered solutions converge in the KPZ topology to $\\log(\\xi e^{\\bar f_-}+(1-\\xi)e^{\\bar f_+})$.",
+      "summary": "For fixed $\\theta>0$, on one full-probability event, every $f_{\\mathsf V}\\in\\mathcal V(\\theta)$ and every sequence $T_k\\uparrow\\infty$ have a possibly random subsequence and $\\xi\\in[0,1]$ such that the pullback recentered solutions converge in the KPZ topology to $\\log(\\xi e^{\\bar f_-}+(1-\\xi)e^{\\bar f_+})$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Jointly invariant positive-temperature initial law and pullback attraction.",
-        "links": []
+        "status": "restricted",
+        "scope": "Proved for each fixed positive slope and for a physical evolution of the normalized Green field. The shared limiting pair has law $\\nu_\\theta$ and is measurable from the past noise through zero. One full event works for all V-shaped profiles at that slope and all nondecreasing time sequences tending to infinity.",
+        "links": [
+          {
+            "label": "Pullback subsequences",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/VShapeLimits/VshapePullbackSubsequence.lean#L42"
+          }
+        ]
       }
     },
     {
       "id": "theorem-1.8",
       "label": "Theorem 1.8",
       "title": "Stationarity viewed from the shock",
-      "summary": "Intended assertion: the density-defined $\\hat\\nu_\\theta$ is a probability law; the pair has a unique shock location at every time; recentering at that location preserves its law. The V-shaped third coordinate is determined by $V$.",
+      "summary": "The density-defined $\\hat\\nu_\\theta$ is a probability law. The pair has a unique shock location at every time, and recentering at that location preserves its law. The V-shaped third coordinate is determined by $V$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Joint stationarity, identification of the tilted law and the shock-centered transition.",
-        "links": []
+        "status": "restricted",
+        "scope": "The density defines a probability law absolutely continuous with respect to $\\nu_\\theta$. Given $\\theta>0$, an initial pair of law $\\hat\\nu_\\theta$ independent of future white noise, and the physical evolutions of both heights and their V-profile, Lean proves the crossing and the pair and triple laws at all nonnegative times.  ·",
+        "links": [
+          {
+            "label": "Normalized tilt",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/TiltedShockLaw/NuHatThetaProbability.lean#L15"
+          },
+          {
+            "label": "Shock-frame stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/TiltedShockLaw/TiltedShockStationary.lean#L27"
+          }
+        ]
       }
     },
     {
       "id": "theorem-1.9",
       "label": "Theorem 1.9",
       "title": "Shock-location fluctuations",
-      "summary": "$\\theta>0$. Under noise-independent $\\nu_\\theta$ data: unique $b_t$, $t^{-1/2}b_t\\Rightarrow N(0,(2\\theta)^{-1})$. Under deterministic $\\pm\\theta x$: unique $b_t$, $t^{-1/3}b_t\\Rightarrow(X_1-X_2)/(4\\theta)$. Under noise-independent $\\hat\\nu_\\theta$: both the Gaussian height-difference and shock limits hold.",
+      "summary": "$\\theta>0$. Under noise-independent $\\nu_\\theta$ data the unique shock satisfies $t^{-1/2}b_t\\Rightarrow N(0,(2\\theta)^{-1})$. Under deterministic $\\pm\\theta x$ the unique shock satisfies $t^{-1/3}b_t\\Rightarrow(X_1-X_2)/(4\\theta)$. Under noise-independent $\\hat\\nu_\\theta$ data both the Gaussian height-difference and shock limits hold.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Stationary variance, restricted-integral shape and flat scaling estimates for the respective cases.",
-        "links": []
+        "status": "unfinished",
+        "scope": "The fluctuation limits remain open. Lean proves uniqueness of the crossing for pairs in $\\mathcal X(\\theta)$, preservation of this class, and a conditional root limit given the intercept and deviation-envelope limits.  ·  ·",
+        "links": [
+          {
+            "label": "Unique crossing",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ShockCenter/ShockZeroExistsUnique.lean#L16"
+          },
+          {
+            "label": "Preservation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GeometryEvolution/XPreservedAe.lean#L30"
+          },
+          {
+            "label": "Conditional zero limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/ZeroTendstoInDistribution.lean#L23"
+          }
+        ]
       }
     },
     {
@@ -179,9 +239,18 @@
       "title": "",
       "summary": "For $N\\in\\mathbb N$, continuous linear $g$ with $g[\\mathrm{const}(g[f])]=g[f]$, the projected coupled evolution is Markov and its transition operators preserve bounded continuous functions.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for a continuous centering map $g$ valued in a subspace $D$ of coordinate shifts and satisfying $g(f+c)=g(f)+c$ for $c\\in D$. The product realization takes the initial tuple independent of the regular Green sample.  ·",
+        "links": [
+          {
+            "label": "Markov property",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/ProjectedEvolutionMarkov.lean#L34"
+          },
+          {
+            "label": "Feller property",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/ProjectedKernelFeller.lean#L31"
+          }
+        ]
       }
     },
     {
@@ -190,9 +259,14 @@
       "title": "",
       "summary": "Log-sum-exp of two same-noise physical KPZ solutions is again the physical solution from the log-sum-exp initial data.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved on one full event for all KPZ input pairs and all ordered start and end times, with white noise and its normalized Green field.",
+        "links": [
+          {
+            "label": "Log-sum evolution",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GeometryEvolution/MixtureEvolvesAe.lean#L24"
+          }
+        ]
       }
     },
     {
@@ -201,20 +275,42 @@
       "title": "",
       "summary": "If $\\theta>0$ and initial pair lies in $\\mathcal X(\\theta)$ at $s$, it remains there for every $t>s$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for each $\\theta>0$, on one full event for all pairs in $\\mathcal X(\\theta)$ and all start times and strictly later times.",
+        "links": [
+          {
+            "label": "Preservation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GeometryEvolution/XPreservedAe.lean#L30"
+          }
+        ]
       }
     },
     {
       "id": "proposition-2.4",
       "label": "Proposition 2.4",
       "title": "",
-      "summary": "As a continuous four-parameter process on $s<t$, $Z$ is invariant in law under every real space-time shift, the stated space/time reflections, and every real shear with its exponential factor.",
+      "summary": "As a continuous four-parameter process on $s<t$, $Z$ is invariant in law under every real space-time shift, the stated space and time reflections, and every real shear with its exponential factor.",
       "coverage": {
         "status": "supporting",
-        "scope": "Green-field symmetries are available in the companion formalization. Check the exact coordinate transformations.",
-        "links": []
+        "scope": "Proved for the whole field on $s<t$ at unit inverse temperature. The time-reflection theorem identifies the time-reflected law with the space-reflected law, which equals the original field law.  ·  ·  ·",
+        "links": [
+          {
+            "label": "Shift",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/ContinuousGreenShiftIdentDistrib.lean#L22"
+          },
+          {
+            "label": "Space reflection",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/ContinuousGreenSpaceReflectionIdentDistrib.lean#L22"
+          },
+          {
+            "label": "Time reflection",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/ContinuousGreenTimeReflectionIdentDistrib.lean#L26"
+          },
+          {
+            "label": "Weighted shear",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/ContinuousGreenShearIdentDistrib.lean#L25"
+          }
+        ]
       }
     },
     {
@@ -223,9 +319,14 @@
       "title": "",
       "summary": "On one full event: all $\\theta\\in\\mathbb R$, extended endpoints $-\\infty\\le\\lambda_1<\\lambda_2\\le\\infty$, and bounded terminal shift windows have the displayed uniform restricted-integral shape limit.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Requires the restricted-integral shape with unbounded source intervals and compact terminal shifts.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved with the source interval scaled by $t$ and both terminal time shift and terminal position in $[-C,C]$ for each $C\\ge0$, on one full event for all slopes and extended-endpoint intervals.",
+        "links": [
+          {
+            "label": "Forward restricted-integral shape",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ForwardShape/ForwardShape.lean#L32"
+          }
+        ]
       }
     },
     {
@@ -235,8 +336,13 @@
       "summary": "Brownian-with-drift initial data independent of the noise retain law $\\mu_\\theta$ after pinning, for every $t>0$, $\\theta\\in\\mathbb R$.",
       "coverage": {
         "status": "supporting",
-        "scope": "Brownian invariance is available in the Gu–Quastel formalization in pinned height form.",
-        "links": []
+        "scope": "Proved for every real drift under independence of the initial profile from future noise and almost-sure identification of the physical solution.",
+        "links": [
+          {
+            "label": "Scalar stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/QueueLaw/MuThetaInvariant.lean#L22"
+          }
+        ]
       }
     },
     {
@@ -245,9 +351,14 @@
       "title": "",
       "summary": "For $\\theta>0$, a noise-independent pair with law $\\nu_\\theta$ at any $s$ has the same joint recentered law at every $t>s$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for a pair of law $\\nu_\\theta$, independent as a pair of the future-noise sigma algebra at the initial time, under the physical-evolution hypothesis.",
+        "links": [
+          {
+            "label": "Joint stationarity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/PairAttraction/JointStationarity.lean#L49"
+          }
+        ]
       }
     },
     {
@@ -256,9 +367,29 @@
       "title": "",
       "summary": "For fixed $\\theta>0$, one noise-dependent pair $\\bar f\\sim\\nu_\\theta$, on one full event, attracts every fixed input pair in $\\mathcal Y(\\theta)$ under pullback evolution, in the full pinned KPZ topology. Forward recentered laws consequently converge to $\\nu_\\theta$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved under the physical-evolution hypothesis. The same past-measurable pair attracts all inputs in the stated slope class on one full event, and the forward recentered laws converge weakly.",
+        "links": [
+          {
+            "label": "Pair attraction",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/PairAttraction/PairAttraction.lean#L48"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remark-2.12",
+      "label": "Remark 2.12",
+      "title": "Pullback attraction extends to a larger static class.",
+      "coverage": {
+        "status": "supporting",
+        "scope": "Proved under the same evolution hypotheses when the exponentiated height in each coordinate belongs to the static initial-data class at its signed slope $-\\theta$ or $\\theta$.",
+        "links": [
+          {
+            "label": "Larger basin",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/LargerBasin/LargerBasinAttraction.lean#L20"
+          }
+        ]
       }
     },
     {
@@ -267,9 +398,14 @@
       "title": "",
       "summary": "$\\pi_x\\mathcal D[f]=\\mathcal D[\\pi_xf]$ for every $f\\in\\mathcal Y_0(\\theta)$, $x\\in\\mathbb R$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for every spatial center and pinned two-slope input.",
+        "links": [
+          {
+            "label": "Queue covariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/QueueLaw/QueueDSpatialCenter.lean#L19"
+          }
+        ]
       }
     },
     {
@@ -278,9 +414,14 @@
       "title": "",
       "summary": "For every bounded continuous test on the pinned pair space, averaging shock-centered vertical displacements of a $\\nu_\\theta$-pair converges to its $\\hat\\nu_\\theta$ expectation.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for each bounded continuous test on pinned pairs. The average over gap levels in $[0,L]$ of the expected centered test converges as $L$ tends to infinity to its expectation under the tilted law.",
+        "links": [
+          {
+            "label": "Tilted-law averaging",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/TiltedShockLaw/NuHatThetaExpectedAverage.lean#L20"
+          }
+        ]
       }
     },
     {
@@ -289,9 +430,14 @@
       "title": "",
       "summary": "Adding the same real constant to both coordinates of any $f\\in\\mathcal X(\\theta)$ does not change its shock-centered pair.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for each initial pair in $\\mathcal X(\\theta)$ and every common shift.",
+        "links": [
+          {
+            "label": "Common-shift invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ShockCenter/ShockCenterAddConstant.lean#L18"
+          }
+        ]
       }
     },
     {
@@ -300,9 +446,14 @@
       "title": "",
       "summary": "For random $f\\in\\mathcal X(\\theta)$ independent of the noise, evolution followed by shock centering has the same law whether or not $f$ was first shock centered, for every $t>0$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for an almost surely admissible, almost-everywhere measurable pair independent of future noise, with the two evolutions identified as physical solutions. The shock-centered readouts have the same law for every fixed positive time.",
+        "links": [
+          {
+            "label": "Shock-centered equality in law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ShockCenter/ShockCenterEvolutionIdentDistrib.lean#L28"
+          }
+        ]
       }
     },
     {
@@ -311,8 +462,8 @@
       "title": "",
       "summary": "Flat KPZ, with exactly the displayed $2^{1/3}$, $T^{2/3}$, $T^{-1/3}$, and $Tt/24$ normalizations, converges in law locally uniformly on positive time-space to the continuous flat KPZ fixed point.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
+        "status": "unfinished",
+        "scope": "Open.",
         "links": []
       }
     },
@@ -322,9 +473,14 @@
       "title": "",
       "summary": "For every real slope $\\theta$, flat sloped initial data $\\theta x$ give the centered one-point limit $X/2$, with GOE Tracy–Widom $X$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "unfinished",
+        "scope": "Open. The Green-field shear and its height-law consequence are available.",
+        "links": [
+          {
+            "label": "Height shear",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/GreenSymmetries/HeightShearIdentDistrib.lean#L33"
+          }
+        ]
       }
     },
     {
@@ -333,9 +489,14 @@
       "title": "",
       "summary": "For fixed $\\theta>0$, $Q_{\\pm\\theta,t,\\pm\\sqrt t}(A_{t,\\pm})\\to1$ in probability.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "unfinished",
+        "scope": "The stated polymer localization remains open here. The restricted-integral shape theorem is available.",
+        "links": [
+          {
+            "label": "Forward restricted-integral shape",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ForwardShape/ForwardShape.lean#L32"
+          }
+        ]
       }
     },
     {
@@ -344,9 +505,14 @@
       "title": "",
       "summary": "The restricted polymer partition functions solve the corresponding half-line SHE with exponential initial data and zero boundary.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "For white noise and its normalized Green field, each sign and real slope parameter have a continuous mild solution that represents the restricted polymer partition function.",
+        "links": [
+          {
+            "label": "Polymer representation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/HalfLineSHE/PhiHalfLineIsMildSolution.lean#L36"
+          }
+        ]
       }
     },
     {
@@ -355,9 +521,14 @@
       "title": "",
       "summary": "The two half-line solutions are measurable from their respective restricted noises and hence independent.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for the two half-line mild solutions with slopes $\\pm\\theta$. Each is measurable from its raw half-line noise, and there is a common full event of identification with the two restricted polymer fields.",
+        "links": [
+          {
+            "label": "Independent half-line solutions",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/HalfLineSHE/PhiHalfLineIndep.lean#L37"
+          }
+        ]
       }
     },
     {
@@ -366,9 +537,14 @@
       "title": "",
       "summary": "Each grid-restricted partition function satisfies the displayed approximate mild equation.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for each positive mesh scale and real slope parameter. Lean constructs a measurable adapted grid field and the Walsh integral identity for fixed positive time and positive spatial endpoint.",
+        "links": [
+          {
+            "label": "Grid mild equation",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/HalfLineGrid/PhiPlusGridMild.lean#L49"
+          }
+        ]
       }
     },
     {
@@ -377,9 +553,14 @@
       "title": "",
       "summary": "For each $\\theta>0$, a deterministic measurable $\\mathbf A:\\mathcal V(\\theta)\\to\\mathcal X(\\theta)$ satisfies $V\\mathbf A=\\mathrm{id}$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for every $\\theta>0$.",
+        "links": [
+          {
+            "label": "V-profile decomposition",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/Mixing/DecompositionProperties.lean#L21"
+          }
+        ]
       }
     },
     {
@@ -388,9 +569,14 @@
       "title": "",
       "summary": "For an ordered pair in $\\mathcal X(\\theta)$, if the plus height dominates at zero, the recentered V-profile is within $\\log2$ of the plus profile on $x\\ge0$; with opposite dominance, the minus statement holds on $x\\le0$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved under the strictly increasing gap condition in $\\mathcal X(\\theta)$.",
+        "links": [
+          {
+            "label": "Half-line comparison",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/Mixing/MixingVClose.lean#L22"
+          }
+        ]
       }
     },
     {
@@ -399,9 +585,14 @@
       "title": "",
       "summary": "Precise invariant-law formulation of Theorem 1.1, with V-support and independent initial data. Standing scope is $\\theta>0$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "unfinished",
+        "scope": "The invariant-law exclusion remains open. Lean proves invariance of weak occupation-law limits for the pinned scalar process.",
+        "links": [
+          {
+            "label": "Occupation-limit invariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ProjectedFeller/CoordinateCenterOccupationLimitInvariant.lean#L28"
+          }
+        ]
       }
     },
     {
@@ -410,9 +601,14 @@
       "title": "",
       "summary": "If each fixed-time $\\mathcal J(t,\\cdot)$ is a.s. continuous, strictly increasing, has slope $2\\theta>0$ at both ends, $t^{-\\alpha}\\mathcal J(t,0)\\Rightarrow Y$ for $\\alpha>0$ and finite $Y$, and every envelope $t^{-\\alpha}M_{t,\\varepsilon,\\theta}\\to0$ in probability, then its unique zero satisfies $t^{-\\alpha}b_t\\Rightarrow-Y/(2\\theta)$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved with fixed-time almost-sure continuity, strict increase and two-end slope $2\\theta$, pointwise measurability, the scaled intercept limit and a negligible envelope for every $0<\\varepsilon<2\\theta$. The zero is almost-everywhere measurable at each time.",
+        "links": [
+          {
+            "label": "Conditional zero limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/ZeroTendstoInDistribution.lean#L23"
+          }
+        ]
       }
     },
     {
@@ -421,8 +617,8 @@
       "title": "",
       "summary": "Constants $C<\\infty,c>0$, independent of $t\\ge1,x,y\\in\\mathbb R,m\\ge0$, give $\\mathbb P(|H_t(x\\mid y)|>m)\\le Ce^{-cm^{3/2}}$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
+        "status": "unfinished",
+        "scope": "The stated Green height tail remains open here.",
         "links": []
       }
     },
@@ -432,9 +628,14 @@
       "title": "",
       "summary": "Constants $C,c$ uniform in $y\\in\\mathbb R,t\\ge1,m\\ge0,\\varepsilon\\in(0,1]$ bound the interval supremum of $H_t(x)-H_t(y)$ at threshold $\\sqrt\\varepsilon\\,m$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "unfinished",
+        "scope": "The stated spatial increment tail remains open here. The unit-square chaining bound is available under coordinate-increment tail premises.",
+        "links": [
+          {
+            "label": "Unit-square chaining",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/UnitSquareChaining/UnitSquareChainingTail.lean#L27"
+          }
+        ]
       }
     },
     {
@@ -443,8 +644,8 @@
       "title": "",
       "summary": "For flat initial data and each compact $K\\subset\\mathbb R$, constants depending on $K$ give a uniform $t>1$, $m\\ge0$ tail $Ce^{-cm^{3/4}}$ for the scaled height supremum.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
+        "status": "unfinished",
+        "scope": "The stated compact flat-height tail remains open here.",
         "links": []
       }
     },
@@ -454,8 +655,8 @@
       "title": "",
       "summary": "For flat KPZ and every $\\varepsilon>0$, $t^{-1/3}\\sup_x(|h(t,x)-h(t,0)|-\\varepsilon|x|)\\to0$ in probability.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
+        "status": "unfinished",
+        "scope": "The stated global flat-height envelope remains open here.",
         "links": []
       }
     },
@@ -465,9 +666,14 @@
       "title": "",
       "summary": "Exponential coordinate-increment tails for a continuous random function on a rectangle imply the stated logarithmically corrected modulus tail, with the displayed exponent and constant dependence. $d$ is finite, interval lengths positive, $\\alpha_i\\in(0,1)$, $\\beta_i,r_i>0$, and $C,c>0$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for measurable continuous fields on positive-dimensional rectangles under the coordinate-increment premises. The bound uses the covering factor $\\prod_i(1+b_i/r_i)$ for side lengths $b_i$ and increment scales $r_i$, with the minimum coordinate tail exponent.",
+        "links": [
+          {
+            "label": "Rectangle chaining",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/RectangleChainingTail.lean#L26"
+          }
+        ]
       }
     },
     {
@@ -476,9 +682,14 @@
       "title": "",
       "summary": "For any two-sided Brownian diffusivity and every $\\alpha,\\lambda>0$, $\\mathbb E[(\\int_{-1}^0 e^{B(y)+\\lambda y}\\,dy)^{-\\alpha}]<\\infty$.",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "No dedicated paper certificate in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "Proved for a two-sided zero-drift Brownian path with the stated diffusivity and for every $\\alpha,\\lambda>0$.",
+        "links": [
+          {
+            "label": "Negative moment",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KS/ZeroLimitAndMoments/BrownianIntervalIntegralNegMoment.lean#L20"
+          }
+        ]
       }
     }
   ],

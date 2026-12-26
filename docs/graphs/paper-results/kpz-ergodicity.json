@@ -7,7 +7,7 @@
     "Timo Seppäläinen"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result.",
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result.",
     "Numbering follows the 12 May 2026 resubmission."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-ergodicity.md",
@@ -248,11 +248,11 @@
         "links": [
           {
             "label": "KPZErgodicity.exists_green_physical_solution",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Evolution/ExistsGreenPhysicalSolution.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Evolution/ExistsGreenPhysicalSolution.lean"
           },
           {
             "label": "KPZErgodicity.greenSlab",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Green/GreenSlab.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/GreenSlab.lean"
           }
         ]
       }
@@ -267,19 +267,19 @@
         "links": [
           {
             "label": "KPZErgodicity.green_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean"
           },
           {
             "label": "KPZErgodicity.green_positive",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenGrid/GreenPositive.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/GreenPositive.lean"
           },
           {
             "label": "KPZErgodicity.PositiveGreenFunction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenGrid/PositiveGreenFunction.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/PositiveGreenFunction.lean"
           },
           {
             "label": "KPZErgodicity.greenExpandingBox",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean"
           }
         ]
       }
@@ -289,24 +289,20 @@
       "label": "Theorem 3.1",
       "title": "Existence and simultaneous properties of the original-noise Busemann family",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished existence and original-noise properties. Supporting results are available.",
+        "status": "supporting",
+        "scope": "For white noise and a supplied normalized Green field, the canonical existence theorem constructs a signed family with deterministic-cut independence, fixed-slope sign agreement, Brownian marginals and common-event path properties. A version on any complete probability space takes a countable dense slope set.",
         "links": [
           {
-            "label": "KPZErgodicity.exists_measurable_quotient_evolution",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovEvolution/ExistsMeasurableQuotientEvolution.lean#L42"
+            "label": "KPZErgodicity.exists_busemann_process",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Busemann/ExistsBusemannProcess.lean"
           },
           {
-            "label": "KPZErgodicity.compact_mass_explosion_absorbing",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovEvolution/CompactMassExplosionAbsorbing.lean#L41"
+            "label": "KPZErgodicity.original_busemann_properties",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Busemann/OriginalBusemannProperties.lean"
           },
           {
-            "label": "KPZErgodicity.exists_extended_probability_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean#L57"
-          },
-          {
-            "label": "KPZErgodicity.extended_cocycle_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleShape/ExtendedCocycleShape.lean#L42"
+            "label": "KPZErgodicity.RealizationTransfer.exists_busemann_process",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsBusemannProcess.lean"
           }
         ]
       }
@@ -317,23 +313,27 @@
       "title": "Busemann shift, reflection and shear covariance",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "Shift, reflection and shear covariance for a reconstructed family on an admissible realization with a normalized Green field. The canonical declarations also give the corresponding joint laws.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.busemann_covariance",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/BusemannCovariance.lean"
+          },
+          {
             "label": "KPZErgodicity.busemann_shift_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannShiftCovariance.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannShiftCovariance.lean"
           },
           {
             "label": "KPZErgodicity.busemann_shift_joint_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannShiftJointLaw.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannShiftJointLaw.lean"
           },
           {
             "label": "KPZErgodicity.busemann_reflection_covariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannReflectionCovariance.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannReflectionCovariance.lean"
           },
           {
             "label": "KPZErgodicity.busemann_reflection_joint_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannReflectionJointLaw.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannReflectionJointLaw.lean"
           }
         ]
       }
@@ -344,11 +344,11 @@
       "title": "Ordering and strict jumps of spatial Busemann increments",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "Ordering and strict jumps for the supplied original-noise family on the completed canonical space.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_strict_edges",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StrictEdges/BusemannStrictEdges.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StrictEdges/BusemannStrictEdges.lean"
           }
         ]
       }
@@ -359,23 +359,23 @@
       "title": "Recovering the exceptional set from spatial increments",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "The exceptional set of the supplied canonical family is detected from spatial increments.",
         "links": [
           {
             "label": "KPZErgodicity.exceptional_slopes_detection",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesDetection.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesDetection.lean"
           },
           {
             "label": "KPZErgodicity.normalizedBusemannSpatialProfile",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/NormalizedBusemannSpatialProfile.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/NormalizedBusemannSpatialProfile.lean"
           },
           {
             "label": "KPZErgodicity.exceptionalProfileSlopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalProfileSlopes.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalProfileSlopes.lean"
           },
           {
             "label": "KPZErgodicity.exceptionalEdgeSlopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalEdgeSlopes.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalEdgeSlopes.lean"
           }
         ]
       }
@@ -387,23 +387,23 @@
       "summary": "Covariance, deterministic-slope avoidance and possible density of the exceptional set",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "For the supplied canonical family, each deterministic slope is almost surely nonexceptional. The exceptional set is almost surely empty or almost surely countable and dense.",
         "links": [
           {
             "label": "KPZErgodicity.exceptional_slopes_properties",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesProperties.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopesProperties.lean"
           },
           {
             "label": "KPZErgodicity.rational_busemann_jump_test",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/RationalBusemannJumpTest.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/RationalBusemannJumpTest.lean"
           },
           {
             "label": "KPZErgodicity.exceptionalSlopeEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopeEvent.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalSlopeEvent.lean"
           },
           {
             "label": "KPZErgodicity.exceptionalEmptyEvent",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalEmptyEvent.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExceptionalSlopes/ExceptionalEmptyEvent.lean"
           }
         ]
       }
@@ -438,19 +438,19 @@
         "links": [
           {
             "label": "KPZErgodicity.normalized_green_rate_eq_neg_one_div_twenty_four",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean"
           },
           {
             "label": "KPZErgodicity.green_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShape.lean"
           },
           {
             "label": "KPZErgodicity.greenExpandingBox",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenExpandingBox.lean"
           },
           {
             "label": "KPZErgodicity.greenShapeLogError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenShape/GreenShapeLogError.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenShape/GreenShapeLogError.lean"
           }
         ]
       }
@@ -475,19 +475,19 @@
         "links": [
           {
             "label": "KPZErgodicity.stochastic_homogenization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Homogenization/StochasticHomogenization.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/StochasticHomogenization.lean"
           },
           {
             "label": "KPZErgodicity.HomogenizationPotential",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationPotential.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationPotential.lean"
           },
           {
             "label": "KPZErgodicity.scaledPotential",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Homogenization/ScaledPotential.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/ScaledPotential.lean"
           },
           {
             "label": "KPZErgodicity.homogenizationInitialHeight",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationInitialHeight.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Homogenization/HomogenizationInitialHeight.lean"
           }
         ]
       }
@@ -507,12 +507,12 @@
       "label": "Theorem 3.12",
       "title": "Fixed-slope affine cocycle shape",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For each deterministic slope of the supplied canonical family, sign agreement and the expanding-box affine shape limit hold almost surely.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannShape.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannShape.lean"
           }
         ]
       }
@@ -522,16 +522,16 @@
       "label": "Theorem 3.13",
       "title": "Simultaneous spatial slope at both ends",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, spatial growth at both infinities holds almost surely for every time, slope and sign.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_anchored_spatial_growth",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowth.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowth.lean"
           },
           {
             "label": "KPZErgodicity.busemannAnchoredSpatialGrowthError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowthError.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowthError.lean"
           }
         ]
       }
@@ -539,26 +539,26 @@
     {
       "id": "remark-3.14",
       "label": "Remark 3.14",
-      "title": "",
+      "title": "Hopf–Cole corrector",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For each fixed tilt and the supplied canonical family, the Hopf–Cole corrector satisfies the corrector equation and the compact sublinearity limit.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_corrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrectorTheorem.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrectorTheorem.lean"
           },
           {
             "label": "KPZErgodicity.busemannCorrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrector.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannCorrector.lean"
           },
           {
             "label": "KPZErgodicity.is_hopf_cole_corrector",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/IsHopfColeCorrector.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/IsHopfColeCorrector.lean"
           },
           {
             "label": "KPZErgodicity.correctorCompactError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/CorrectorCompactError.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/CorrectorCompactError.lean"
           }
         ]
       }
@@ -568,16 +568,16 @@
       "label": "Theorem 3.15",
       "title": "Local time and space Hölder regularity",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, local Hölder regularity holds almost surely for every slope and sign, with time exponents in $(0,1/4)$ and space exponents in $(0,1/2)$.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_locally_holder",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannRegularity/BusemannLocallyHolder.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannRegularity/BusemannLocallyHolder.lean"
           },
           {
             "label": "KPZErgodicity.is_locally_holder_cocycle",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannRegularity/IsLocallyHolderCocycle.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannRegularity/IsLocallyHolderCocycle.lean"
           }
         ]
       }
@@ -588,19 +588,19 @@
       "title": "Point-source ratio limit and cone bounds",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "For the supplied canonical family, one full event gives cone bounds for every slope and point-source ratio convergence away from exceptional slopes.",
         "links": [
           {
             "label": "KPZErgodicity.point_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimits.lean#L37"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimits.lean"
           },
           {
             "label": "KPZErgodicity.point_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean"
           },
           {
             "label": "KPZErgodicity.is_point_busemann_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PointLimit/IsPointBusemannLimit.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/IsPointBusemannLimit.lean"
           }
         ]
       }
@@ -610,12 +610,12 @@
       "label": "Corollary 3.17",
       "title": "Fixed-slope point-source ratio limit",
       "coverage": {
-        "status": "restricted",
-        "scope": "Restricted. The result takes a supplied original-noise Busemann field on the canonical noise space.",
+        "status": "supporting",
+        "scope": "At a fixed slope of the supplied canonical family, sign agreement and point-source ratio convergence hold on a full event.",
         "links": [
           {
             "label": "KPZErgodicity.point_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PointLimit/PointBusemannLimitFixedSlope.lean"
           }
         ]
       }
@@ -650,19 +650,19 @@
         "links": [
           {
             "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean"
           },
           {
             "label": "KPZErgodicity.stationary_datum_mem_initial_data_class_of_locally_bounded_above_log",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.NegativeReal",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/InitialData/NegativeReal.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/NegativeReal.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.NonpositiveTime",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/InitialData/NonpositiveTime.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/NonpositiveTime.lean"
           }
         ]
       }
@@ -680,26 +680,26 @@
     {
       "id": "lemma-3.22",
       "label": "Lemma 3.22",
-      "title": "",
+      "title": "Static initial data",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Supporting proofs and unfinished statements.",
+        "status": "supporting",
+        "scope": "The stationary initial-data lemmas relate spatial growth to the initial-data class. The static limit theorem gives ratio convergence for this class away from exceptional slopes, for the supplied canonical family.",
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.stationary_datum_mem_initial_data_class_iff",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/InitialData/StationaryDatumMemInitialDataClassIff.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/StationaryDatumMemInitialDataClassIff.lean"
           },
           {
             "label": "KPZErgodicity.stationary_datum_mem_initial_data_class_of_locally_bounded_above_log",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/StationaryDatumMemInitialDataClassOfLocallyBoundedAboveLog.lean"
           },
           {
             "label": "KPZErgodicity.static_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.PositiveReal",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/InitialData/PositiveReal.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/InitialData/PositiveReal.lean"
           }
         ]
       }
@@ -709,24 +709,24 @@
       "label": "Theorem 3.23",
       "title": "Line-source ratios and pullback convergence",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, one full event gives line-source bounds for the stated initial-data classes at every slope and ratio convergence away from exceptional slopes.",
         "links": [
           {
             "label": "KPZErgodicity.line_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimits.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimits.lean"
           },
           {
             "label": "KPZErgodicity.line_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean"
           },
           {
             "label": "KPZErgodicity.static_busemann_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimits.lean"
           },
           {
             "label": "KPZErgodicity.is_line_busemann_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineLimit/IsLineBusemannLimit.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/IsLineBusemannLimit.lean"
           }
         ]
       }
@@ -736,16 +736,16 @@
       "label": "Corollary 3.24",
       "title": "Fixed-slope line-source limit",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "At a fixed slope of the supplied canonical family, sign agreement and ratio convergence hold on one full event for every datum in the initial-data class.",
         "links": [
           {
             "label": "KPZErgodicity.line_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean"
           },
           {
             "label": "KPZErgodicity.static_busemann_limit_fixed_slope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimitFixedSlope.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticLimit/StaticBusemannLimitFixedSlope.lean"
           }
         ]
       }
@@ -765,24 +765,24 @@
       "label": "Theorem 3.26",
       "title": "Stationary and ergodic laws on the scalar quotient",
       "coverage": {
-        "status": "restricted",
-        "scope": "Partial. Scalar Brownian invariance and total ergodicity are sealed. Full classification remains unfinished.",
+        "status": "supporting",
+        "scope": "For the supplied SHE model and Brownian path law, the Brownian quotient law is invariant with a totally ergodic stationary extension. The classification gives the cemetery law or a law supported on continuous positive density classes with finite deterministic slopes. It identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
         "links": [
           {
             "label": "KPZErgodicity.brownian_scalar_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianScalarStationaryTotallyErgodic.lean#L49"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianScalarStationaryTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_scalar_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarClassification.lean#L50"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarClassification.lean"
           },
           {
             "label": "KPZErgodicity.singletonClassLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryScalar/SingletonClassLaw.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/SingletonClassLaw.lean"
           },
           {
             "label": "KPZErgodicity.brownianProfileDomain",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianProfileDomain.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryScalar/BrownianProfileDomain.lean"
           }
         ]
       }
@@ -792,24 +792,24 @@
       "label": "Corollary 3.27",
       "title": "Scalar invariant-law classification",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Classification remains unfinished.",
+        "status": "supporting",
+        "scope": "For a noncemetery ergodic law of the stated evolution, equality of the two slopes or invariance under a nonzero spatial shift suffices for Brownian-law identification.",
         "links": [
           {
             "label": "KPZErgodicity.ergodic_scalar_eq_brownian_of_equal_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfEqualSlopes.lean#L49"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfEqualSlopes.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_scalar_eq_brownian_of_spatial_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfSpatialInvariance.lean#L50"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/ErgodicScalarEqBrownianOfSpatialInvariance.lean"
           },
           {
             "label": "KPZErgodicity.radonSpatialShift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ScalarClassification/RadonSpatialShift.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/RadonSpatialShift.lean"
           },
           {
             "label": "KPZErgodicity.is_class_spatial_shift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ScalarClassification/IsClassSpatialShift.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ScalarClassification/IsClassSpatialShift.lean"
           }
         ]
       }
@@ -819,24 +819,28 @@
       "label": "Theorem 3.28",
       "title": "Stationary coupled scalar laws",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Supporting proofs and unfinished statements.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, Lean proves total ergodicity of the coupled density path laws, the cut product law and invariance of the coupled initial law. For ergodic laws assigning zero mass to cemetery states in every coordinate, the classification identifies the joint law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.ergodic_tuple_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ErgodicTupleClassification.lean"
+          },
+          {
             "label": "KPZErgodicity.busemann_tuple_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleStationaryTotallyErgodic.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleStationaryTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.busemann_tuple_cut_product_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleCutProductLaw.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryTuple/BusemannTupleCutProductLaw.lean"
           },
           {
             "label": "KPZErgodicity.busemann_tuple_initial_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TupleClassification/BusemannTupleInitialStationaryTotallyErgodic.lean#L52"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TupleClassification/BusemannTupleInitialStationaryTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TupleClassification/ErgodicTupleClassification.lean#L52"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TupleClassification/ErgodicTupleClassification.lean"
           }
         ]
       }
@@ -846,24 +850,24 @@
       "label": "Theorem 3.29",
       "title": "Classification for the quotient height flow",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Height-space classification remains unfinished.",
+        "status": "supporting",
+        "scope": "For the supplied SHE model and Brownian path law, the Brownian height law is invariant with a totally ergodic stationary extension. The classification gives finite deterministic slopes and identifies the Brownian law if $a_-\\ne -a_+$ or $a_-=a_+=0$.",
         "links": [
           {
             "label": "KPZErgodicity.brownian_height_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightStationaryTotallyErgodic.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightStationaryTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_height_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightClassification.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightClassification.lean"
           },
           {
             "label": "KPZErgodicity.brownianHeightLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightLaw.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/BrownianHeightLaw.lean"
           },
           {
             "label": "KPZErgodicity.is_ergodic_height_initial",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/IsErgodicHeightInitial.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/IsErgodicHeightInitial.lean"
           }
         ]
       }
@@ -873,20 +877,20 @@
       "label": "Corollary 3.30",
       "title": "Extremal KPZ height laws",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For a height law invariant and ergodic under the stated evolution, equality of the slopes or invariance under a nonzero spatial shift suffices for Brownian-law identification.",
         "links": [
           {
             "label": "KPZErgodicity.ergodic_height_eq_brownian_of_equal_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfEqualSlopes.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfEqualSlopes.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_height_eq_brownian_of_spatial_invariance",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfSpatialInvariance.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/ErgodicHeightEqBrownianOfSpatialInvariance.lean"
           },
           {
             "label": "KPZErgodicity.is_height_spatially_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/IsHeightSpatiallyInvariant.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/IsHeightSpatiallyInvariant.lean"
           }
         ]
       }
@@ -906,24 +910,28 @@
       "label": "Theorem 3.32",
       "title": "Joint height invariance and ergodicity",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, the coupled height initial law is invariant and its stationary path law is totally ergodic. The classification identifies the ergodic joint law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.ergodic_height_tuple_classification",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ErgodicHeightTupleClassification.lean"
+          },
+          {
             "label": "KPZErgodicity.busemann_height_tuple_stationary_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightTuple/BusemannHeightTupleStationaryTotallyErgodic.lean#L52"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/BusemannHeightTupleStationaryTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.ergodic_height_tuple_classification",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightTuple/ErgodicHeightTupleClassification.lean#L49"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/ErgodicHeightTupleClassification.lean"
           },
           {
             "label": "KPZErgodicity.has_height_slopes",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightClassification/HasHeightSlopes.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightClassification/HasHeightSlopes.lean"
           },
           {
             "label": "KPZErgodicity.HeightTuple",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/HeightTuple/HeightTuple.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/HeightTuple/HeightTuple.lean"
           }
         ]
       }
@@ -938,19 +946,19 @@
         "links": [
           {
             "label": "KPZErgodicity.invariant_eternal_correspondence",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/EternalSolution/InvariantEternalCorrespondence.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/InvariantEternalCorrespondence.lean"
           },
           {
             "label": "KPZErgodicity.eternal_correspondence_formula",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceFormula.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceFormula.lean"
           },
           {
             "label": "KPZErgodicity.eternal_correspondence_shifted_restarts",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceShiftedRestarts.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/EternalCorrespondenceShiftedRestarts.lean"
           },
           {
             "label": "KPZErgodicity.NormalizedEternalPath",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/EternalSolution/NormalizedEternalPath.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/EternalSolution/NormalizedEternalPath.lean"
           }
         ]
       }
@@ -970,9 +978,18 @@
       "label": "Theorem 3.35",
       "title": "Fixed-slope pullback synchronization",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed.",
-        "links": []
+        "status": "supporting",
+        "scope": "For an admissible realization and reconstructed family, each fixed slope has an invariant graph unique up to almost-sure equality among graphs of that slope. The theorem gives forward convergence in probability and pullback convergence on a full event for each prescribed countable unbounded time set and the stated Borel slope class.",
+        "links": [
+          {
+            "label": "KPZErgodicity.RealizationTransfer.fixed_slope_synchronization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/FixedSlopeSynchronization.lean"
+          },
+          {
+            "label": "KPZErgodicity.RealizationTransfer.canonical_fixed_slope_synchronization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/CanonicalFixedSlopeSynchronization.lean"
+          }
+        ]
       }
     },
     {
@@ -1000,9 +1017,18 @@
       "label": "Theorem 3.38",
       "title": "Simultaneous synchronization and its scope",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Full simultaneous synchronization has yet to be certified.",
-        "links": []
+        "status": "supporting",
+        "scope": "For an admissible realization and reconstructed family, the attractor family is measurable in the past Green field. Each prescribed countable unbounded time set has a full event common to all slopes and both signs. It gives normalized positive profiles, evolution covariance at sampled times, pullback attraction in the stated basin away from exceptional slopes and strict separation at exceptional slopes.",
+        "links": [
+          {
+            "label": "KPZErgodicity.RealizationTransfer.simultaneous_attraction",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/SimultaneousAttraction.lean"
+          },
+          {
+            "label": "KPZErgodicity.RealizationTransfer.canonical_simultaneous_attraction",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/CanonicalSimultaneousAttraction.lean"
+          }
+        ]
       }
     },
     {
@@ -1145,19 +1171,19 @@
         "links": [
           {
             "label": "KPZErgodicity.exists_extended_probability_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean#L57"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean"
           },
           {
             "label": "KPZErgodicity.extendedNullSigma",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedNullSigma.lean#L39"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedNullSigma.lean"
           },
           {
             "label": "KPZErgodicity.extendedNoiseBand",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedNoiseBand.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedNoiseBand.lean"
           },
           {
             "label": "KPZErgodicity.extendedAugmentedBand",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedAugmentedBand.lean#L38"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedAugmentedBand.lean"
           }
         ]
       }
@@ -1172,19 +1198,19 @@
         "links": [
           {
             "label": "KPZErgodicity.exists_signed_busemann_extension",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedBusemann/ExistsSignedBusemannExtension.lean#L77"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedBusemann/ExistsSignedBusemannExtension.lean"
           },
           {
             "label": "KPZErgodicity.BusemannSign",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SignedCocycle/BusemannSign.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SignedCocycle/BusemannSign.lean"
           },
           {
             "label": "KPZErgodicity.SignedCocycle",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SignedCocycle/SignedCocycle.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SignedCocycle/SignedCocycle.lean"
           },
           {
             "label": "KPZErgodicity.signedCocycleSigma",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SignedCocycle/SignedCocycleSigma.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SignedCocycle/SignedCocycleSigma.lean"
           }
         ]
       }
@@ -1199,11 +1225,11 @@
         "links": [
           {
             "label": "KPZErgodicity.finite_start_increments_mono",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianStart/FiniteStartIncrementsMono.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianStart/FiniteStartIncrementsMono.lean"
           },
           {
             "label": "KPZErgodicity.icm_dirac_polymer_stoch_mono_ae",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/FinitePolymer/IcmDiracPolymerStochMonoAe.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/FinitePolymer/IcmDiracPolymerStochMonoAe.lean"
           }
         ]
       }
@@ -1218,19 +1244,19 @@
         "links": [
           {
             "label": "KPZErgodicity.finite_start_normalized_restart",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartNormalizedRestart.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartNormalizedRestart.lean"
           },
           {
             "label": "KPZErgodicity.finite_start_joint_future_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartJointFutureLaw.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartJointFutureLaw.lean"
           },
           {
             "label": "KPZErgodicity.finite_start_spatial_brownian_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartSpatialBrownianLaw.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartSpatialBrownianLaw.lean"
           },
           {
             "label": "KPZErgodicity.BrownianFuturePoint",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianStart/BrownianFuturePoint.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianStart/BrownianFuturePoint.lean"
           }
         ]
       }
@@ -1245,19 +1271,19 @@
         "links": [
           {
             "label": "KPZErgodicity.finite_start_law_measurable",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartLawMeasurable.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartLawMeasurable.lean"
           },
           {
             "label": "KPZErgodicity.exists_extended_cesaro_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CesaroLaw/ExistsExtendedCesaroLimit.lean#L39"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CesaroLaw/ExistsExtendedCesaroLimit.lean"
           },
           {
             "label": "KPZErgodicity.exists_extended_probability_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean#L57"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean"
           },
           {
             "label": "KPZErgodicity.FiniteStartLawSpace",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartLawSpace.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianRestart/FiniteStartLawSpace.lean"
           }
         ]
       }
@@ -1272,19 +1298,19 @@
         "links": [
           {
             "label": "KPZErgodicity.exists_extended_probability_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean#L57"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExistsExtendedProbabilityLaw.lean"
           },
           {
             "label": "KPZErgodicity.FutureGreenCocycle",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/FutureGreenCocycle.lean#L37"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/FutureGreenCocycle.lean"
           },
           {
             "label": "KPZErgodicity.extendedFuturePair",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedFuturePair.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/ExtendedFuturePair.lean"
           },
           {
             "label": "KPZErgodicity.futurePairSpatialTranslation",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLaw/FuturePairSpatialTranslation.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLaw/FuturePairSpatialTranslation.lean"
           }
         ]
       }
@@ -1299,7 +1325,7 @@
         "links": [
           {
             "label": "KPZErgodicity.exists_signed_busemann_extension",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedBusemann/ExistsSignedBusemannExtension.lean#L77"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedBusemann/ExistsSignedBusemannExtension.lean"
           }
         ]
       }
@@ -1307,26 +1333,26 @@
     {
       "id": "lemma-6.1",
       "label": "Lemma 6.1",
-      "title": "",
+      "title": "Green-function estimates on the grid",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Supporting proofs and unfinished statements.",
+        "status": "supporting",
+        "scope": "Grid shape and spatial oscillation tail estimates for a supplied normalized Green field.",
         "links": [
           {
             "label": "KPZErgodicity.normalized_green_rate_eq_neg_one_div_twenty_four",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/Green/NormalizedGreenRateEqNegOneDivTwentyFour.lean"
           },
           {
             "label": "KPZErgodicity.green_grid_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenGrid/GreenGridShape.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/GreenGridShape.lean"
           },
           {
             "label": "KPZErgodicity.green_grid_spatial_oscillation_tail",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenGridLocalInput/GreenGridSpatialOscillationTail.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGridLocalInput/GreenGridSpatialOscillationTail.lean"
           },
           {
             "label": "KPZErgodicity.green_grid_no_accumulation",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenGrid/GreenGridNoAccumulation.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenGrid/GreenGridNoAccumulation.lean"
           }
         ]
       }
@@ -1341,19 +1367,19 @@
         "links": [
           {
             "label": "KPZErgodicity.extended_cocycle_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleShape/ExtendedCocycleShape.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleShape/ExtendedCocycleShape.lean"
           },
           {
             "label": "KPZErgodicity.cocycleTimeSlope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeSlope.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeSlope.lean"
           },
           {
             "label": "KPZErgodicity.cocycleExpandingBox",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleShape/CocycleExpandingBox.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleShape/CocycleExpandingBox.lean"
           },
           {
             "label": "KPZErgodicity.cocycleShapeError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleShape/CocycleShapeError.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleShape/CocycleShapeError.lean"
           }
         ]
       }
@@ -1368,19 +1394,19 @@
         "links": [
           {
             "label": "KPZErgodicity.conditional_time_drift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleDrift/ConditionalTimeDrift.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleDrift/ConditionalTimeDrift.lean"
           },
           {
             "label": "KPZErgodicity.cocycleTimeSlope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeSlope.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeSlope.lean"
           },
           {
             "label": "KPZErgodicity.cocycleTimeEdge",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeEdge.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeEdge.lean"
           },
           {
             "label": "KPZErgodicity.cocycleTimeInvariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeInvariant.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleDrift/CocycleTimeInvariant.lean"
           }
         ]
       }
@@ -1398,26 +1424,26 @@
     {
       "id": "theorem-6.5",
       "label": "Theorem 6.5",
-      "title": "",
+      "title": "Extended cocycle growth",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "Remote-window, global remote-time and spatial growth estimates for the signed cocycle on the extended space, given the Cesàro law and signed extension.",
         "links": [
           {
             "label": "KPZErgodicity.extended_cocycle_growth",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleGrowth/ExtendedCocycleGrowth.lean#L43"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleGrowth/ExtendedCocycleGrowth.lean"
           },
           {
             "label": "KPZErgodicity.busemann_anchored_spatial_growth",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowth.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannShape/BusemannAnchoredSpatialGrowth.lean"
           },
           {
             "label": "KPZErgodicity.cocycleSpatialError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleGrowth/CocycleSpatialError.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleGrowth/CocycleSpatialError.lean"
           },
           {
             "label": "KPZErgodicity.cocycleRemoteWindowError",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CocycleGrowth/CocycleRemoteWindowError.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CocycleGrowth/CocycleRemoteWindowError.lean"
           }
         ]
       }
@@ -1432,19 +1458,19 @@
         "links": [
           {
             "label": "KPZErgodicity.tilted_integral_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TiltedIntegralShape/TiltedIntegralShape.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TiltedIntegralShape/TiltedIntegralShape.lean"
           },
           {
             "label": "KPZErgodicity.VelocityInterval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocityIntervalType.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocityIntervalType.lean"
           },
           {
             "label": "KPZErgodicity.velocityInterval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocityInterval.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocityInterval.lean"
           },
           {
             "label": "KPZErgodicity.velocitySourceInterval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocitySourceInterval.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/TiltedIntegralShape/VelocitySourceInterval.lean"
           }
         ]
       }
@@ -1459,15 +1485,15 @@
         "links": [
           {
             "label": "KPZErgodicity.busemann_integral_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannIntegralShape/BusemannIntegralShape.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannIntegralShape/BusemannIntegralShape.lean"
           },
           {
             "label": "KPZErgodicity.busemannVelocityIntegrand",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannIntegralShape/BusemannVelocityIntegrand.lean#L34"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannIntegralShape/BusemannVelocityIntegrand.lean"
           },
           {
             "label": "KPZErgodicity.is_busemann_velocity_integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannIntegralShape/IsBusemannVelocityIntegral.lean#L36"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannIntegralShape/IsBusemannVelocityIntegral.lean"
           }
         ]
       }
@@ -1495,26 +1521,26 @@
     {
       "id": "proposition-7.2",
       "label": "Proposition 7.2",
-      "title": "",
+      "title": "Ratio estimates on the extended space",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Supporting proofs and unfinished statements.",
+        "status": "supporting",
+        "scope": "Point- and line-source ratio bounds for the supplied extended Cesàro law and signed extension, with convergence away from exceptional slopes.",
         "links": [
           {
             "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean"
           },
           {
             "label": "KPZErgodicity.extended_point_cone_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedPointLimit/ExtendedPointConeBounds.lean#L38"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedPointLimit/ExtendedPointConeBounds.lean"
           },
           {
             "label": "KPZErgodicity.extended_point_ratio_limit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedPointLimit/ExtendedPointRatioLimit.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedPointLimit/ExtendedPointRatioLimit.lean"
           },
           {
             "label": "KPZErgodicity.extended_ratio_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/ExtendedLineLimit/ExtendedRatioLimits.lean#L44"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/ExtendedLineLimit/ExtendedRatioLimits.lean"
           }
         ]
       }
@@ -1529,11 +1555,11 @@
         "links": [
           {
             "label": "KPZErgodicity.same_time_flank_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SameTimeBounds/SameTimeFlankBounds.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SameTimeBounds/SameTimeFlankBounds.lean"
           },
           {
             "label": "KPZErgodicity.is_point_source_ratio",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SameTimeBounds/IsPointSourceRatio.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SameTimeBounds/IsPointSourceRatio.lean"
           }
         ]
       }
@@ -1548,19 +1574,19 @@
         "links": [
           {
             "label": "KPZErgodicity.recovery_integrals_continuous",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryIntegralsContinuous.lean#L39"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryIntegralsContinuous.lean"
           },
           {
             "label": "KPZErgodicity.RecoveryEndpoint",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryEndpoint.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryEndpoint.lean"
           },
           {
             "label": "KPZErgodicity.RecoveryCutoff",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryCutoff.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryCutoff.lean"
           },
           {
             "label": "KPZErgodicity.is_right_recovery_integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/IsRightRecoveryIntegral.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/IsRightRecoveryIntegral.lean"
           }
         ]
       }
@@ -1575,19 +1601,19 @@
         "links": [
           {
             "label": "KPZErgodicity.cross_time_flank_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/CrossTimeBounds/CrossTimeFlankBounds.lean#L35"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/CrossTimeBounds/CrossTimeFlankBounds.lean"
           },
           {
             "label": "KPZErgodicity.is_point_source_ratio",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SameTimeBounds/IsPointSourceRatio.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SameTimeBounds/IsPointSourceRatio.lean"
           },
           {
             "label": "KPZErgodicity.recoveryEndpointCompact",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryEndpointCompact.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/RecoveryEndpointCompact.lean"
           },
           {
             "label": "KPZErgodicity.is_right_recovery_fraction",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/RecoveryIntegrals/IsRightRecoveryFraction.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RecoveryIntegrals/IsRightRecoveryFraction.lean"
           }
         ]
       }
@@ -1595,18 +1621,18 @@
     {
       "id": "lemma-7.6",
       "label": "Lemma 7.6",
-      "title": "",
+      "title": "Line-source spatial bounds",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "Spatial bounds for line-source ratios for a supplied extended Cesàro limit law and initial data in the stated slope class.",
         "links": [
           {
             "label": "KPZErgodicity.line_source_spatial_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineSpatialBounds/LineSourceSpatialBounds.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineSpatialBounds/LineSourceSpatialBounds.lean"
           },
           {
             "label": "KPZErgodicity.lineSpatialBoundMultiplier",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/LineSpatialBounds/LineSpatialBoundMultiplier.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineSpatialBounds/LineSpatialBoundMultiplier.lean"
           }
         ]
       }
@@ -1617,23 +1643,27 @@
       "title": "",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "Canonical existence and almost-sure uniqueness, with a reconstruction theorem relating admissible realizations to the canonical noise space.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.exists_busemann_noise_factor",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/ExistsBusemannNoiseFactor.lean"
+          },
+          {
             "label": "KPZErgodicity.exists_original_noise_busemann",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenReconstruction/ExistsOriginalNoiseBusemann.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/ExistsOriginalNoiseBusemann.lean"
           },
           {
             "label": "KPZErgodicity.original_noise_busemann_ae_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenReconstruction/OriginalNoiseBusemannAeUnique.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/OriginalNoiseBusemannAeUnique.lean"
           },
           {
             "label": "KPZErgodicity.RationalGreenEndpoint",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenReconstruction/RationalGreenEndpoint.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/RationalGreenEndpoint.lean"
           },
           {
             "label": "KPZErgodicity.CountableGreenReadout",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GreenReconstruction/CountableGreenReadoutType.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GreenReconstruction/CountableGreenReadoutType.lean"
           }
         ]
       }
@@ -1644,23 +1674,27 @@
       "title": "",
       "coverage": {
         "status": "supporting",
-        "scope": "Sealed declarations associated with this result.",
+        "scope": "Invariant events of the reconstructed family under each nonzero space-time shift have probability zero or one.",
         "links": [
           {
+            "label": "KPZErgodicity.RealizationTransfer.busemann_totally_ergodic",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/RealizationTransfer/BusemannTotallyErgodic.lean"
+          },
+          {
             "label": "KPZErgodicity.busemann_totally_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannErgodicity/BusemannTotallyErgodic.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannErgodicity/BusemannTotallyErgodic.lean"
           },
           {
             "label": "KPZErgodicity.busemann_shift_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannErgodicity/BusemannShiftErgodic.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannErgodicity/BusemannShiftErgodic.lean"
           },
           {
             "label": "KPZErgodicity.signedCocycleShift",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/SignedCocycleShift.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/SignedCocycleShift.lean"
           },
           {
             "label": "KPZErgodicity.busemannLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannLaw.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BusemannCovariance/BusemannLaw.lean"
           }
         ]
       }
@@ -1668,26 +1702,26 @@
     {
       "id": "theorem-9.1",
       "label": "Theorem 9.1",
-      "title": "",
+      "title": "Existence and limits of backward polymers",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Supporting proofs and unfinished statements.",
+        "status": "supporting",
+        "scope": "For a supplied canonical family, one full event gives existence, uniqueness and local path Hölder regularity for each slope, sign and terminal point. Window convergence of point-source and line-source laws assumes a nonexceptional slope.",
         "links": [
           {
             "label": "KPZErgodicity.eventually_slice_mem_icm_of_mem_initial_data_class",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StaticData/EventuallySliceMemIcmOfMemInitialDataClass.lean"
           },
           {
             "label": "KPZErgodicity.backward_polymer_exists_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerExistsUnique.lean#L37"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerExistsUnique.lean"
           },
           {
             "label": "KPZErgodicity.backward_polymer_window_characterization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerWindowCharacterization.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerWindowCharacterization.lean"
           },
           {
             "label": "KPZErgodicity.backward_polymer_thermodynamic_limits",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerLimits/BackwardPolymerThermodynamicLimits.lean#L43"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerLimits/BackwardPolymerThermodynamicLimits.lean"
           }
         ]
       }
@@ -1715,26 +1749,26 @@
     {
       "id": "theorem-9.4",
       "label": "Theorem 9.4",
-      "title": "",
+      "title": "Backward polymer hyperbolicity",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For a supplied canonical family away from exceptional slopes, the theorem gives decay of the diameter of past laws, tail triviality and decay of the variation distance to conditioned past laws.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_hyperbolicity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerHyperbolicity.lean#L46"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerHyperbolicity.lean"
           },
           {
             "label": "KPZErgodicity.BackwardPolymerFamily",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerFamily.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerFamily.lean"
           },
           {
             "label": "KPZErgodicity.backwardPolymerPast",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerPast.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerPast.lean"
           },
           {
             "label": "KPZErgodicity.backwardPolymerPastLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerPastLaw.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerTail/BackwardPolymerPastLaw.lean"
           }
         ]
       }
@@ -1762,26 +1796,26 @@
     {
       "id": "lemma-9.7",
       "label": "Lemma 9.7",
-      "title": "",
+      "title": "Backward polymer large deviations",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "A finite-dimensional large-deviation principle on the stated meshes for the signed backward polymer laws of a supplied canonical family.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_finite_dimensional_ldp",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/BackwardPolymerFiniteDimensionalLdp.lean"
           },
           {
             "label": "KPZErgodicity.PolymerDeviationMesh",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationMesh.lean#L26"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationMesh.lean"
           },
           {
             "label": "KPZErgodicity.polymerDeviationRate",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationRate.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationRate.lean"
           },
           {
             "label": "KPZErgodicity.PolymerDeviationScale",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationScale.lean#L27"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerDeviations/PolymerDeviationScale.lean"
           }
         ]
       }
@@ -1809,26 +1843,26 @@
     {
       "id": "lemma-9.10",
       "label": "Lemma 9.10",
-      "title": "",
+      "title": "Backward polymer stochastic order",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "Stochastic ordering in slopes, signs and terminal locations for the specified backward polymer laws of a supplied canonical family.",
         "links": [
           {
             "label": "KPZErgodicity.backward_polymer_stochastic_order",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochasticOrder.lean#L39"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochasticOrder.lean"
           },
           {
             "label": "KPZErgodicity.is_backward_polymer_coordinate_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerOrder/IsBackwardPolymerCoordinateLaw.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/IsBackwardPolymerCoordinateLaw.lean"
           },
           {
             "label": "KPZErgodicity.increasing_borel_backward_path_test",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerOrder/IncreasingBorelBackwardPathTest.lean#L28"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/IncreasingBorelBackwardPathTest.lean"
           },
           {
             "label": "KPZErgodicity.backward_polymer_stoch_le",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochLe.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerOrder/BackwardPolymerStochLe.lean"
           }
         ]
       }
@@ -1843,19 +1877,19 @@
         "links": [
           {
             "label": "KPZErgodicity.she_markov_laws",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovLaws/SheMarkovLaws.lean#L51"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/SheMarkovLaws.lean"
           },
           {
             "label": "KPZErgodicity.quotientPathLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovEvolution/QuotientPathLaw.lean#L38"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/QuotientPathLaw.lean"
           },
           {
             "label": "KPZErgodicity.quotientPathPast",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovLaws/QuotientPathPast.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/QuotientPathPast.lean"
           },
           {
             "label": "KPZErgodicity.is_quotient_markov_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/MarkovLaws/IsQuotientMarkovLaw.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovLaws/IsQuotientMarkovLaw.lean"
           }
         ]
       }
@@ -1873,14 +1907,14 @@
     {
       "id": "lemma-11.3",
       "label": "Lemma 11.3",
-      "title": "",
+      "title": "Finite generic polymer speed",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For an ergodic initial law and supplied stationary extension, generic backward polymer paths have finite speed almost surely.",
         "links": [
           {
             "label": "KPZErgodicity.generic_polymer_finite_speed",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/GenericSpeed/GenericPolymerFiniteSpeed.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/GenericSpeed/GenericPolymerFiniteSpeed.lean"
           }
         ]
       }
@@ -1888,26 +1922,26 @@
     {
       "id": "lemma-11.4",
       "label": "Lemma 11.4",
-      "title": "",
+      "title": "Generic polymer speed law",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For an ergodic initial law and supplied stationary extension, theorems give the generic speed law, mixture bounds and its essential endpoints.",
         "links": [
           {
             "label": "KPZErgodicity.generic_speed_law_properties",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedLawProperties.lean#L42"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedLawProperties.lean"
           },
           {
             "label": "KPZErgodicity.generic_speed_mixture_bounds",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedMixtureBounds.lean#L53"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedMixtureBounds.lean"
           },
           {
             "label": "KPZErgodicity.generic_speed_essential_endpoints",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedEssentialEndpoints.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedEssentialEndpoints.lean"
           },
           {
             "label": "KPZErgodicity.genericSpeedPushforward",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedPushforward.lean#L33"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SpeedMixture/GenericSpeedPushforward.lean"
           }
         ]
       }
@@ -1915,18 +1949,18 @@
     {
       "id": "lemma-11.5",
       "label": "Lemma 11.5",
-      "title": "",
+      "title": "One-sided Busemann envelope",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For the supplied canonical family, a measurable positive slope parametrizes an almost-sure one-sided envelope.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_one_sided_envelope_exists",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianEnvelope/BusemannOneSidedEnvelopeExists.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianEnvelope/BusemannOneSidedEnvelopeExists.lean"
           },
           {
             "label": "KPZErgodicity.busemann_one_sided_envelope",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/BrownianEnvelope/BusemannOneSidedEnvelope.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BrownianEnvelope/BusemannOneSidedEnvelope.lean"
           }
         ]
       }
@@ -1934,26 +1968,26 @@
     {
       "id": "lemma-11.6",
       "label": "Lemma 11.6",
-      "title": "",
+      "title": "Spatial increments and speed support",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For an ergodic initial law and supplied stationary extension, unbounded right speed support gives divergence of the stated spatial increment bound.",
         "links": [
           {
             "label": "KPZErgodicity.generic_spatial_increment_diverges_of_unbounded_speed_support",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialIncrementDivergesOfUnboundedSpeedSupport.lean#L40"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialIncrementDivergesOfUnboundedSpeedSupport.lean"
           },
           {
             "label": "KPZErgodicity.has_unbounded_right_speed_support",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/HasUnboundedRightSpeedSupport.lean#L32"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/HasUnboundedRightSpeedSupport.lean"
           },
           {
             "label": "KPZErgodicity.GenericSpatialScalingTime",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialScalingTime.lean#L30"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialScalingTime.lean"
           },
           {
             "label": "KPZErgodicity.genericSpatialScalingFilter",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialScalingFilter.lean#L31"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/UnboundedSpeedSupport/GenericSpatialScalingFilter.lean"
           }
         ]
       }
@@ -1961,26 +1995,26 @@
     {
       "id": "lemma-11.7",
       "label": "Lemma 11.7",
-      "title": "",
+      "title": "Generic polymer deviations",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "For an ergodic initial law and supplied stationary extension, the theorem bounds generic polymer deviations in the stated cases of opposite finite or infinite slopes.",
         "links": [
           {
             "label": "KPZErgodicity.generic_polymer_deviations",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericPolymerDeviations.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericPolymerDeviations.lean"
           },
           {
             "label": "KPZErgodicity.genericDeviationTimeFilter",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericDeviationTimeFilter.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericDeviationTimeFilter.lean"
           },
           {
             "label": "KPZErgodicity.genericVelocityInterval",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericVelocityInterval.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericVelocityInterval.lean"
           },
           {
             "label": "KPZErgodicity.genericVelocityIntervalMass",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericVelocityIntervalMass.lean#L22"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/StationaryPolymerDeviations/GenericVelocityIntervalMass.lean"
           }
         ]
       }
@@ -1988,14 +2022,14 @@
     {
       "id": "lemma-11.8",
       "label": "Lemma 11.8",
-      "title": "",
+      "title": "Finiteness of stationary slopes",
       "coverage": {
-        "status": "unfinished",
-        "scope": "Unfinished statement in the snapshot.",
+        "status": "supporting",
+        "scope": "The deterministic extended slopes of an ergodic initial law for the given SHE model are finite.",
         "links": [
           {
             "label": "KPZErgodicity.stationary_slopes_finite",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/FiniteSlopes/StationarySlopesFinite.lean#L24"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/FiniteSlopes/StationarySlopesFinite.lean"
           }
         ]
       }
@@ -2010,19 +2044,19 @@
         "links": [
           {
             "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
           },
           {
             "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
           }
         ]
       }
@@ -2037,19 +2071,19 @@
         "links": [
           {
             "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
           },
           {
             "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
           }
         ]
       }
@@ -2064,19 +2098,19 @@
         "links": [
           {
             "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
           },
           {
             "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
           }
         ]
       }
@@ -2091,19 +2125,19 @@
         "links": [
           {
             "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
           },
           {
             "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
           }
         ]
       }
@@ -2118,19 +2152,19 @@
         "links": [
           {
             "label": "HermiteSobolev.hermite_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_creation_schwartz",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteCreationSchwartz.lean"
           },
           {
             "label": "HermiteSobolev.hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/HermiteHilbertBasis.lean"
           },
           {
             "label": "HermiteSobolev.plane_hermite_hilbert_basis",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/HermiteSobolev/Frozen/Hermite/PlaneHermiteHilbertBasis.lean"
           }
         ]
       }
@@ -2145,19 +2179,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixB.integrable_edges",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixB/IntegrableEdges.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixB/IntegrableEdges.lean"
           },
           {
             "label": "KPZErgodicity.AppendixB.cocycle_shape",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixB/CocycleShape.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixB/CocycleShape.lean"
           },
           {
             "label": "KPZErgodicity.AppendixB.Lattice",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixB/Lattice.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixB/Lattice.lean"
           },
           {
             "label": "KPZErgodicity.AppendixB.Space",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixB/Space.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixB/Space.lean"
           }
         ]
       }
@@ -2172,19 +2206,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.comparison_principle",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/ComparisonPrinciple.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/ComparisonPrinciple.lean"
           },
           {
             "label": "KPZErgodicity.green_crossing",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/Main/SameTimeBounds/GreenCrossing.lean#L29"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/SameTimeBounds/GreenCrossing.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.green",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Green.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Green.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.positive_finite_integral",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/PositiveFiniteIntegral.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/PositiveFiniteIntegral.lean"
           }
         ]
       }
@@ -2199,19 +2233,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixC.total_variation_local_bound",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/TotalVariationLocalBound.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/TotalVariationLocalBound.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.variationNorm",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/VariationNorm.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/VariationNorm.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.eventDifferenceSup",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/EventDifferenceSup.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/EventDifferenceSup.lean"
           },
           {
             "label": "KPZErgodicity.AppendixC.densityDeficit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/DensityDeficit.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/DensityDeficit.lean"
           }
         ]
       }
@@ -2226,15 +2260,15 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixCExtension.conditional_cocycle_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/ConditionalCocycleLaw.lean#L23"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/ConditionalCocycleLaw.lean"
           },
           {
             "label": "KPZErgodicity.AppendixCExtension.shiftedProbability",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/ShiftedProbability.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/ShiftedProbability.lean"
           },
           {
             "label": "KPZErgodicity.AppendixCExtension.IsBoundedBorelTest",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/IsBoundedBorelTest.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/IsBoundedBorelTest.lean"
           }
         ]
       }
@@ -2249,19 +2283,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixCExtension.exists_unique_extension",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/ExistsUniqueExtension.lean#L20"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/ExistsUniqueExtension.lean"
           },
           {
             "label": "KPZErgodicity.AppendixCExtension.extension_ergodic",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/ExtensionErgodic.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/ExtensionErgodic.lean"
           },
           {
             "label": "KPZErgodicity.AppendixCExtension.restrictS",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/RestrictS.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/RestrictS.lean"
           },
           {
             "label": "KPZErgodicity.AppendixCExtension.IsExtension",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixC/Extension/IsExtension.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixC/Extension/IsExtension.lean"
           }
         ]
       }
@@ -2276,15 +2310,15 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixD.full_support_complete_separable_metric",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/LemSubspace.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/LemSubspace.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.fullSupportTopology",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/FullSupportTopology.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/FullSupportTopology.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.dFullSupport",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/DFullSupport.lean#L16"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/DFullSupport.lean"
           }
         ]
       }
@@ -2309,19 +2343,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixD.quotient_polish_and_pullback_metric",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/LemQuotient.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/LemQuotient.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.RadonQuotient",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/RadonQuotient.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/RadonQuotient.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.quotientProjection",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/QuotientProjection.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/QuotientProjection.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.radonQuotientTopology",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/RadonQuotientTopology.lean#L15"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/RadonQuotientTopology.lean"
           }
         ]
       }
@@ -2336,15 +2370,15 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixD.cicm_metric_adapter",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/CicmMetricAdapter.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/CicmMetricAdapter.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.positive_continuous_density_borel",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityBorel.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityBorel.lean"
           },
           {
             "label": "KPZErgodicity.AppendixD.positiveContinuousDensityClass",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityClass.lean#L14"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixD/PositiveContinuousDensityClass.lean"
           }
         ]
       }
@@ -2359,19 +2393,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixE.markovian_lift_exists_unique",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/MarkovianLiftExistsUnique.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/MarkovianLiftExistsUnique.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.stationary_of_markovian_invariant",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/StationaryOfMarkovianInvariant.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/StationaryOfMarkovianInvariant.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.Cocycle.evolveLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/CocycleEvolveLaw.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/CocycleEvolveLaw.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.Cocycle.is_stationary",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/CocycleIsStationary.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/CocycleIsStationary.lean"
           }
         ]
       }
@@ -2386,19 +2420,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixE.invariant_graph_law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/InvariantGraphLaw.lean#L21"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/InvariantGraphLaw.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.invariant_graph_eq_of_graphLaw_eq",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/InvariantGraphEqOfGraphLawEq.lean#L18"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/InvariantGraphEqOfGraphLawEq.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.markovian_invariant_graph",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/MarkovianInvariantGraph.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/MarkovianInvariantGraph.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.is_markovian_graph",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/IsMarkovianGraph.lean#L13"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/IsMarkovianGraph.lean"
           }
         ]
       }
@@ -2413,19 +2447,19 @@
         "links": [
           {
             "label": "KPZErgodicity.AppendixE.synchronization_implies_uniqueness_on",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniquenessOn.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniquenessOn.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.WhiteNoiseBase.has_sampled_visits_on_of_is_mixing_on",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/WhiteNoiseBaseHasSampledVisitsOnOfIsMixingOn.lean#L19"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/WhiteNoiseBaseHasSampledVisitsOnOfIsMixingOn.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.synchronization_implies_noise_measurable_uniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesNoiseMeasurableUniqueness.lean#L25"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesNoiseMeasurableUniqueness.lean"
           },
           {
             "label": "KPZErgodicity.AppendixE.synchronization_implies_uniqueness",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniqueness.lean#L17"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/AppendixE/SynchronizationImpliesUniqueness.lean"
           }
         ]
       }

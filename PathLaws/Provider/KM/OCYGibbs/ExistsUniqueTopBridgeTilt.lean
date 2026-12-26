@@ -1,9 +1,9 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
 public import PathLaws.Frozen.KM.OCYGibbs.SegmentPaths
 public import PathLaws.Frozen.KM.OCYGibbs.IsTopBridgeTilt
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

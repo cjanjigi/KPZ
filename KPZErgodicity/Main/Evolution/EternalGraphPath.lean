@@ -6,7 +6,6 @@ public import KPZErgodicity.Frozen.Main.EternalSolution.NormalizedEternalPath
 import KPZErgodicity.State.ProfileBorelCoordinates
 import GreensCDRP.Topology.Provider.CICMTopologyPolish
 import GreensCDRP.Topology.CICM.Coordinates
-import Mathlib
 
 /-! The measurable normalized path constructed in `lm:u-f`, `f->u1`, and `u999`. -/
 

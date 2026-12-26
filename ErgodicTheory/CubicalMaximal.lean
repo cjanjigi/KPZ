@@ -3,6 +3,7 @@ module
 public import ErgodicTheory.AddAction
 public import ErgodicTheory.MaximalLp
 public import ErgodicTheory.Shape.MultilinearInterpolation
+public import Mathlib.Algebra.Order.Ring.Star
 
 @[expose] public section
 

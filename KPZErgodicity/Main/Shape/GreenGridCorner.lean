@@ -5,6 +5,7 @@ public import KPZErgodicity.Main.Shape.CghGridGuards
 public import KPZErgodicity.Frozen.Main.GreenGrid.GreenSourceGridBox
 public import KPZErgodicity.Frozen.Main.GreenGrid.GreenTerminalGridBox
 public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Data.Int.Star
 
 @[expose] public section
 

@@ -2,6 +2,8 @@ module
 
 public import PathLaws.LastPassage.BrownianContinuumFiniteDistributions
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 
 @[expose] public section
 

@@ -12,6 +12,7 @@ public import GreensCDRP.Setting.Provider.ICMMDirac
 import GreensCDRP.KarlinMcGregor.TransitionPositivity
 import GreensCDRP.KarlinMcGregor.TransitionMarginals
 import Mathlib.Tactic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-! Integral and coordinate adapters for the joint induction in `prop:stochmon` (D8). -/
 

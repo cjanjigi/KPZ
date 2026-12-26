@@ -8,6 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import KPZErgodicity.Main.Polymer.FiniteBoundaryStochMono
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 @[expose] public section
 

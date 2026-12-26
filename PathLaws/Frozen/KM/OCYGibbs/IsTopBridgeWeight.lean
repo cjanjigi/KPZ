@@ -1,9 +1,10 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
 public import PathLaws.Frozen.KM.OCYGibbs.SegmentPaths
 public import PathLaws.Frozen.KM.OCYGibbs.TopBondPotential
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

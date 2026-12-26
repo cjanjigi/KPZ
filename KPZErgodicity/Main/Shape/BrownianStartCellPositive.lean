@@ -4,6 +4,7 @@ public import KPZErgodicity.Main.Shape.GreenShortGap
 public import KPZErgodicity.Main.Busemann.BrownianStartProofsAux
 public import GreensCDRP.GaussianAdapters.HeatKernel
 public import PathLaws.Brownian.MaximalTail
+public import Mathlib.MeasureTheory.Order.Group.Lattice
 
 /-! Positive logarithmic moments on the Brownian-start unit cell (KE39). -/
 

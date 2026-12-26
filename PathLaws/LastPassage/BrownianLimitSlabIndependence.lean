@@ -243,28 +243,23 @@ theorem slabFiniteContinuumEvaluation_eventually_joint_law
   exact hl
 
 
-/-- For strictly separated slabs, all finite dependent evaluation blocks under
-one actual global subsequential law have the product of their marginal laws,
-by `brownian_slab_finite_distributions_subseq`,
-`slabFiniteContinuumEvaluation_eventually_joint_law`, and
-`finite_product_law_of_tendsto` (DOV §11). -/
-theorem brownian_limit_strict_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
+/-- For a supplied block limit, the eventual product laws pass to the same law
+along the same strict subsequence, by `slabFiniteContinuumEvaluation_eventually_joint_law`
+and `finite_product_law_of_tendsto` (DOV §11). -/
+theorem brownian_limit_strict_slab_finite_law_of_block_limit {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
-    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : ProbabilityTheory.iIndepFun W μ) :
-    ∃ P : ProbabilityMeasure C(X, ℝ), ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      (∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X),
-        TendstoInDistribution
-          (fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω)
-          atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
-          (fun _ => μ.completion) P.toMeasure) ∧
-      ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
-        (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
-        (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
-        P.toMeasure.map (fun g i j => g (z i j)) =
-          Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
-  -- Keep the common global limit and its finite block convergence.
-  obtain ⟨P, φ, hφ, hlim⟩ := brownian_slab_finite_distributions_subseq μ W hW hind
-  refine ⟨P, φ, hφ, hlim, ?_⟩
+    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : ProbabilityTheory.iIndepFun W μ)
+    (P : ProbabilityMeasure C(X, ℝ)) (φ : ℕ → ℕ) (hφ : StrictMono φ)
+    (hlim : ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X),
+      TendstoInDistribution
+        (fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω)
+        atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
+        (fun _ => μ.completion) P.toMeasure) :
+    ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
+      (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+      (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
+      P.toMeasure.map (fun g i j => g (z i j)) =
+        Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
   intro ι _ N z a b hat hsb hsep
   let F := fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω
   let G := fun g : C(X, ℝ) => fun i j => g (z i j)
@@ -306,6 +301,30 @@ theorem brownian_limit_strict_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
   change P.toMeasure.map (fun g j => g (z i j)) = (P.toMeasure.map G).map (fun v => v i)
   exact (AEMeasurable.map_map_of_aemeasurable (measurable_pi_apply i).aemeasurable
     ht.aemeasurable_limit).symm
+
+/-- For strictly separated slabs, all finite dependent evaluation blocks under
+one actual global subsequential law have the product of their marginal laws,
+by `brownian_slab_finite_distributions_subseq`,
+`slabFiniteContinuumEvaluation_eventually_joint_law`, and
+`finite_product_law_of_tendsto` (DOV §11). -/
+theorem brownian_limit_strict_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
+    (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : ProbabilityTheory.iIndepFun W μ) :
+    ∃ P : ProbabilityMeasure C(X, ℝ), ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      (∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X),
+        TendstoInDistribution
+          (fun n (ω : NullMeasurableSpace Ω μ) => slabFiniteContinuumEvaluation W N z (φ n) ω)
+          atTop (fun g : C(X, ℝ) => fun i j => g (z i j))
+          (fun _ => μ.completion) P.toMeasure) ∧
+      ∀ (ι : Type) [Fintype ι] (N : ι → ℕ) (z : ∀ i, Fin (N i) → X) (a b : ι → ℝ),
+        (∀ i j, a i ≤ (z i j).1 2) → (∀ i j, (z i j).1 3 ≤ b i) →
+        (∀ i j, i ≠ j → b i < a j ∨ b j < a i) →
+        P.toMeasure.map (fun g i j => g (z i j)) =
+          Measure.infinitePi (fun i => P.toMeasure.map (fun g j => g (z i j))) := by
+  -- Keep the common global limit and its finite block convergence.
+  obtain ⟨P, φ, hφ, hlim⟩ := brownian_slab_finite_distributions_subseq μ W hW hind
+  refine ⟨P, φ, hφ, hlim, ?_⟩
+  exact brownian_limit_strict_slab_finite_law_of_block_limit μ W hW hind P φ hφ hlim
 
 /-- Product identities for moving finite evaluations pass to their pointwise
 limit on the same global law, by `tendstoInDistribution_of_ae_tendsto` and

@@ -3,11 +3,13 @@ module
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import GreensCDRP.Frozen.Assumptions.ICMTestFamily
 public import Mathlib.Topology.MetricSpace.Basic
-import Mathlib
 import GreensCDRP.MeasureTheory.GaussianWeight
 import GreensCDRP.Topology.CICM.Basic
 import GreensCDRP.Topology.CICM.Complete
 import GreensCDRP.Topology.CICM.Distance
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Data.Rat.Star
 
 /-!
 # A countable dense family in CICM

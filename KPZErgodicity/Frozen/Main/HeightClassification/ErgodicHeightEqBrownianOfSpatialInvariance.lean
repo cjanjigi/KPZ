@@ -43,7 +43,7 @@ theorem ergodic_height_eq_brownian_of_spatial_invariance
     ∃ lam : ℝ, (∀ᵐ h ∂ν, has_height_slopes h lam lam) ∧
       ν = brownianHeightLaw Q lam :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.ergodic_height_eq_brownian_of_spatial_invariance_provider M Q hQ ν hstat hν hshift
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

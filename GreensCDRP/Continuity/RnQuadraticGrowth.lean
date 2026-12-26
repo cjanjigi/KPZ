@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
+public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Quadratic growth for the density comparison

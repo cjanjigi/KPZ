@@ -3,7 +3,6 @@ module
 public import GreensCDRP.Frozen.SHE.SheSolutionValue
 public import GreensCDRP.Frozen.Assumptions.ICM
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-public import Mathlib
 public import GreensCDRP.GaussianAdapters.HeatKernel
 
 @[expose] public section

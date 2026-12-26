@@ -14,8 +14,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.ContinuousOn
-
 import GreensCDRP.MildSolutions.SuperpositionBG
+public import Mathlib.Order.CompletePartialOrder
+
 
 /-!
 # Mild superposition for random continuous data

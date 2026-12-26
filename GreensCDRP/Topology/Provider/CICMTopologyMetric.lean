@@ -3,7 +3,6 @@ module
 public import GreensCDRP.Frozen.Assumptions.CICMDistance
 public import GreensCDRP.Frozen.Assumptions.CICMTopology
 public import Mathlib.Topology.MetricSpace.Basic
-import Mathlib
 import GreensCDRP.Topology.MetricOfDist
 import GreensCDRP.Topology.CICM.Basic
 import GreensCDRP.Topology.CICM.Distance

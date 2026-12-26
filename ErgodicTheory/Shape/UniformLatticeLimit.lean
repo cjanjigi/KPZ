@@ -2,6 +2,7 @@ module
 
 public import ErgodicTheory.Shape.MorreyEstimate
 public import ErgodicTheory.Shape.InterpolationEnergy
+public import Mathlib.Algebra.Order.Ring.Star
 
 /-! Energy control and finite rational nets for the independent lattice input to `lm:Bus54`. -/
 

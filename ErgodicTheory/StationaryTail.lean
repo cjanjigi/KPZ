@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 /-! Stationary integrable boundary terms in the lattice input for Appendix B, `lm:Bus54`. -/
 

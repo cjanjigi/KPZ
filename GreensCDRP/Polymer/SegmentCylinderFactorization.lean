@@ -2,6 +2,7 @@ module
 
 public import GreensCDRP.Polymer.SegmentCylinderFactorizationAux
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Bounded cylinder tests for the segment calculation in `prop:polyexist(iii)`. -/
 

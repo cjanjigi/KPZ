@@ -5,6 +5,8 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.Order.Fin.Tuple
 public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 
 /-! Routine grid and Cauchy–Schwarz details for `eq:Q2pt`. -/
 

@@ -1,6 +1,8 @@
 module
 
 public import PathLaws.Polymer.OCY.TodaRowLinkC12ForwardIdentities
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

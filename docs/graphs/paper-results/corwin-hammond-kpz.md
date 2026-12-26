@@ -21,6 +21,6 @@ flowchart LR
 
 | Result | Lean coverage | Uses |
 | --- | --- | --- |
-| <a name="result-proposition-3.2"></a>Proposition 3.2 · Finite Toda diffusion input | Supporting Lean<br>[Markov theorem](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean) | — |
-| <a name="result-proposition-3.4"></a>Proposition 3.4 · Finite-ensemble exponential Brownian Gibbs resampling | Restricted<br>[Conditional Gibbs law](https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/Frozen/KM/OCYGibbs/OcyTopCurveGibbs.lean) | [Proposition 3.2](#result-proposition-3.2) |
-| <a name="result-proposition-3.7"></a>Proposition 3.7 · Top-curve convergence to the narrow-wedge solution | Not assessed | — |
+| <a name="result-proposition-3.2"></a>Proposition 3.2 · Finite Toda diffusion input | Supporting Lean<br>[Markov theorem](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Frozen/KM/OCYEnsemble/OcyTodaMarkov.lean) | — |
+| <a name="result-proposition-3.4"></a>Proposition 3.4 · Finite-ensemble exponential Brownian Gibbs resampling | Supporting Lean<br>[PathLaws.Polymer.OCY.ocy_full_block_gibbs](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Provider/KM/OCYGibbs/OcyBlockGibbs.lean) | [Proposition 3.2](#result-proposition-3.2) |
+| <a name="result-proposition-3.7"></a>Proposition 3.7 · Top-curve convergence to the narrow-wedge solution | Supporting Lean<br>[KPZHorizon.exists_ocy_scaling_coupling_impl](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/OCY/ScalingLimit.lean)<br>[KPZErgodicity.GridTail.ocy_laplace_tendsto_she](https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Integrable/OcyNarrowWedgeScaling.lean) | — |

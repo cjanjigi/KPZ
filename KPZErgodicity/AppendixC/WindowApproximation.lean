@@ -5,6 +5,8 @@ public import KPZErgodicity.AppendixC.MeasurableEvolution
 public import KPZErgodicity.Frozen.AppendixC.Extension.History
 import KPZErgodicity.AppendixC.Provider.Extension.ShiftedRestart
 public import PathLaws.Measure.IncreasingFieldApproximation
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 /-! Increasing bounded-window fields and common event approximation for `pr:bfP3(b)`. -/
 

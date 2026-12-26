@@ -3,6 +3,12 @@ module
 public import PathLaws.Polymer.OCY.TodaRowLiftSharedNoise
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

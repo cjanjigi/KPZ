@@ -2,6 +2,7 @@ module
 
 public import GreensCDRP.Frozen.Polymer.IsP2PPolymer
 public import GreensCDRP.Polymer.GridCoordinates
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

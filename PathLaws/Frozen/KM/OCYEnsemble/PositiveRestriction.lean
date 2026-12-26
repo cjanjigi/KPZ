@@ -1,8 +1,8 @@
 module
 
-public import Mathlib
 public import PathLaws.Frozen.KM.OCYEnsemble.InputPaths
 public import PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
+public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Polish
-import Mathlib
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!
 # Metric structures given by a distance function

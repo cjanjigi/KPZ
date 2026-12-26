@@ -59,7 +59,7 @@ theorem line_busemann_limits
           ∀ f : AppendixC.InitialDatum, f ∈ AppendixC.initialDataClass lam →
             is_line_busemann_limit (Z ω) (B ω) ⟨lam,hlam⟩ f :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.line_busemann_limits_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

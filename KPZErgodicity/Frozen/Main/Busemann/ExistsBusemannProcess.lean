@@ -82,7 +82,7 @@ theorem exists_busemann_process
           Integrable g ∧ 0 < ∫ w, g w ∧
           Real.exp (B ω lam sig ((s,x),(t,y))) = ∫ w, g w :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.exists_busemann_process_provider ι P W hW hrecall Z hZ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

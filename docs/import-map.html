@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean module import map · KPZ</title>
+  <link rel="stylesheet" href="assets/import-map.css">
+  <script defer src="assets/import-map.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#module-search">Skip to module search</a>
+  <header class="masthead">
+    <div class="header-inner">
+      <nav aria-label="Project">
+        <a class="brand" href="https://github.com/cjanjigi/KPZ">KPZ</a>
+        <a href="paper-map.html">Paper dependence maps</a>
+      </nav>
+      <h1>Lean module import map</h1>
+      <p>Follow direct imports between Lean modules in the KPZ repository.</p>
+    </div>
+  </header>
+
+  <main>
+    <p id="load-status" role="status">Loading module imports…</p>
+    <noscript><p>The map uses JavaScript. The <a href="graphs/imports.json">import data</a> is also available as JSON.</p></noscript>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="directory" aria-labelledby="directory-label">
+        <h2 id="directory-label">Find a module</h2>
+        <form id="search-form" role="search">
+          <label for="module-search">Module name or path</label>
+          <input id="module-search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. ContinuumLandscape" aria-describedby="match-count">
+          <label for="library-filter">Library</label>
+          <select id="library-filter"><option value="">All libraries</option></select>
+        </form>
+        <p id="match-count" class="match-count" role="status"></p>
+        <ul id="search-results" class="module-list"></ul>
+        <div id="search-pages" class="pager" aria-label="Search result pages"></div>
+      </aside>
+
+      <section class="graph-panel" aria-labelledby="graph-label">
+        <header class="graph-header">
+          <h2 id="graph-label">Direct import neighborhood</h2>
+          <p>A → B means A imports B. Select a module to follow its imports.</p>
+          <p id="selection-message" role="status" hidden></p>
+        </header>
+        <div id="graph" class="graph">
+          <svg id="edge-layer" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z"></path>
+              </marker>
+            </defs>
+            <g id="edges"></g>
+          </svg>
+
+          <section class="selected" aria-labelledby="module-name">
+            <div id="selected-card" class="selected-card">
+              <h3 id="module-name" tabindex="-1"></h3>
+              <a id="module-source">Open Lean source on GitHub</a>
+            </div>
+            <details id="external-detail" class="external">
+              <summary id="external-heading"></summary>
+              <ul id="external-imports"></ul>
+            </details>
+          </section>
+
+          <section class="neighbors importers" aria-labelledby="importer-label">
+            <h3 id="importer-label">Imported by <span id="importer-count"></span></h3>
+            <ul id="importer-list" class="module-list"></ul>
+            <p id="importer-empty" class="empty" hidden>No direct importers in this repository.</p>
+            <div id="importer-pages" class="pager" aria-label="Importer pages"></div>
+          </section>
+
+          <section class="neighbors imports" aria-labelledby="import-label">
+            <h3 id="import-label">Imports <span id="import-count"></span></h3>
+            <ul id="import-list" class="module-list"></ul>
+            <p id="import-empty" class="empty" hidden>No direct project imports.</p>
+            <div id="import-pages" class="pager" aria-label="Import pages"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

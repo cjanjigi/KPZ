@@ -4,6 +4,8 @@ public import PathLaws.BrownianBridgeGibbs.ConditionalComparisonTests
 public import PathLaws.Measure.ProbabilityWeakBorel
 public import PathLaws.Measure.IncreasingBorelTests
 public import PathLaws.Frozen.KM.OCYGibbs.IsStochasticallyDominated
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-! Simultaneous conditional bridge comparison. -/
 

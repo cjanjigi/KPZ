@@ -3,6 +3,7 @@ module
 public import KPZErgodicity.Main.Busemann.BrownianRatioBracket
 public import KPZErgodicity.Main.Green.BrownianRayGap
 public import KPZErgodicity.Main.Green.StationaryRationalExit
+public import Mathlib.Data.Rat.Star
 
 @[expose] public section
 

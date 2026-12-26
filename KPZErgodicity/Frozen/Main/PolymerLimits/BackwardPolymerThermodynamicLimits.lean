@@ -61,7 +61,7 @@ theorem backward_polymer_thermodynamic_limits
               point_polymer_window_limit (Z ω) s t y hst p Q ∧
               line_polymer_window_limit (Z ω) s t y hst f Q :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_thermodynamic_limits_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

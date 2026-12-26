@@ -4,6 +4,7 @@ public import GreensCDRP.Frozen.Polymer.P2PFiniteDimLaw
 public import Mathlib.Order.Fin.Tuple
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.Preorder.Finite
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 @[expose] public section
 

@@ -4,7 +4,11 @@ public import GreensCDRP.Topology.ICM.Distance
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 import GreensCDRP.Topology.ICM.Basic
 import GreensCDRP.MeasureTheory.GaussianWeight
-import Mathlib
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Data.NNRat.Encodable
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
 # Rational atomic approximation in ICM

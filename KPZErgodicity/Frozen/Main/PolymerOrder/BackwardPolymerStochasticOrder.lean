@@ -63,7 +63,7 @@ theorem backward_polymer_stochastic_order
           backward_polymer_stoch_le t Qvp Qlp ∧
           backward_polymer_stoch_le t Qvm Qlm :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.backward_polymer_stochastic_order_provider ι P W hW hrecall Z hZ B hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

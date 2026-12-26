@@ -13,6 +13,7 @@ import GreensCDRP.MildSolutions.SuperpositionBG
 import GreensCDRP.Setting.Provider.RnFieldRegular
 import GreensCDRP.Chaos.Provider.RnFieldAeEq
 import GreensCDRP.GaussianAdapters.HeatKernel
+public import Mathlib.Order.CompletePartialOrder
 
 /-! Green-function composition by restarting the mild equation and applying uniqueness
 (`lem:ChaKol`, `lem:uniq`). -/

@@ -4,6 +4,7 @@ public import PathLaws.Polymer.OCY.TodaJointIntertwining
 public import PathLaws.Polymer.OCY.TodaGeneratorAlgebra
 public import Mathlib.Probability.Kernel.WithDensity
 public import Mathlib.Probability.Kernel.Composition.Prod
+public import Mathlib.Probability.Kernel.Deterministic
 
 @[expose] public section
 

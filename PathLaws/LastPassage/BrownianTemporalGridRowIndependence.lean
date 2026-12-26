@@ -2,6 +2,7 @@ module
 
 public import PathLaws.LastPassage.BrownianTemporalGridFieldLaw
 public import PathLaws.LastPassage.BrownianSliceIndependence
+public import Mathlib.CategoryTheory.Countable
 
 @[expose] public section
 

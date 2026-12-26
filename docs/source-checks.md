@@ -1,6 +1,6 @@
-# Source checks for the remaining DOV proofs
+# Source checks from the first DOV snapshot
 
-Numbering refers to [*The directed landscape*, arXiv:1812.00309v7](https://arxiv.org/abs/1812.00309v7). These notes record points to verify during continuation. They include proof obligations that remain open.
+Numbering refers to [*The directed landscape*, arXiv:1812.00309v7](https://arxiv.org/abs/1812.00309v7). These notes record checks identified during the original handoff. The [current guide](directed-landscape.md) describes the Airy sheet and directed landscape constructions and the remaining scope.
 
 | Location | What to check |
 | --- | --- |

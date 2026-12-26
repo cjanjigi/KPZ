@@ -4,6 +4,7 @@ public import GreensCDRP.Setting.GreenFunction
 public import GreensCDRP.Frozen.SHE.SheGreen
 public import GreensCDRP.Frozen.Assumptions.Superposition
 public import GreensCDRP.Frozen.Polymer.IsM2MPolymer
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 @[expose] public section
 

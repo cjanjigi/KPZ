@@ -6,7 +6,7 @@
     "Alan Hammond"
   ],
   "notes": [
-    "Lean snapshot 83ea996. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
   ],
   "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/corwin-hammond-airy.md",
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/corwin-hammond-airy.md",
@@ -25,7 +25,8 @@
         "theorem-3.1",
         "proposition-3.6",
         "proposition-3.7",
-        "theorem-3.8"
+        "theorem-3.8",
+        "proposition-3.12"
       ]
     }
   ],
@@ -40,15 +41,15 @@
         "links": [
           {
             "label": "Ordered bridge law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianOrderedBridgeLaw.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianOrderedBridgeLaw.lean"
           },
           {
             "label": "Coalescence",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianCoalescedBridgeWeakLimit.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianCoalescedBridgeWeakLimit.lean"
           },
           {
             "label": "Scaling",
-            "url": "https://github.com/cjanjigi/KPZ/blob/83ea99685e3882836ca01efc9af37edb7784da4f/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean"
           }
         ]
       }
@@ -58,9 +59,22 @@
       "label": "Theorem 3.1",
       "title": "Airy edge limit and Brownian Gibbs property",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Not in this snapshot. The finite-rank endpoint-spacing limit and the large-rank edge limit are distinct proof obligations.",
-        "links": []
+        "status": "supporting",
+        "scope": "The Brownian melon laws in the Dauvergne–Ortmann–Virág normalization have a strictly ordered path limit with the Brownian Gibbs property. The bridge-to-motion transfer uses edge convergence of the Dyson bridge laws as an input.",
+        "links": [
+          {
+            "label": "PathLaws.DL.rescaledMelon_actual_ordered_padded_path_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+          },
+          {
+            "label": "PathLaws.DL.melon_limit_block_gibbs",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean"
+          },
+          {
+            "label": "Bridge-to-motion scaling",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianBridgeEdgeLawTransfer.lean"
+          }
+        ]
       }
     },
     {
@@ -68,9 +82,18 @@
       "label": "Proposition 3.6",
       "title": "Weak convergence and nonintersection of the limiting ensemble",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Not in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "For the zero-padded, rescaled Brownian melon laws, weak convergence and simultaneous strict ordering hold on the full countable path space. The limit has the limiting joint rectangular observations.",
+        "links": [
+          {
+            "label": "PathLaws.DL.rescaledMelon_actual_padded_path_tightness",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+          },
+          {
+            "label": "PathLaws.DL.rescaledMelon_actual_ordered_padded_path_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+          }
+        ]
       }
     },
     {
@@ -78,9 +101,18 @@
       "label": "Proposition 3.7",
       "title": "Brownian Gibbs property of the limiting ensemble",
       "coverage": {
-        "status": "not_in_release",
-        "scope": "Not in this snapshot.",
-        "links": []
+        "status": "supporting",
+        "scope": "A strictly ordered weak limit of the specified Brownian melon laws has the full exterior Gibbs kernel on every fixed interval and finite consecutive block. The weak-convergence and strict-order inputs follow from the path-limit theorem.",
+        "links": [
+          {
+            "label": "PathLaws.DL.melon_limit_topBlock_gibbs",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonLimitGibbs.lean"
+          },
+          {
+            "label": "PathLaws.DL.melon_limit_block_gibbs",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHMelonInteriorBlockGibbs.lean"
+          }
+        ]
       }
     },
     {
@@ -88,9 +120,29 @@
       "label": "Theorem 3.8",
       "title": "General limiting line ensemble construction",
       "coverage": {
-        "status": "not_assessed",
-        "scope": "Not assessed as a standalone source correspondence.",
-        "links": []
+        "status": "supporting",
+        "scope": "The general weak-limit theorem uses tightness for each row on compact windows and convergence of all finite joint row-time observations. Strict order and Gibbs resampling are available above for the Brownian melon sequence.",
+        "links": [
+          {
+            "label": "PathLaws.DL.lineEnsemble_weak_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryLinePathLimitAssembly.lean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proposition-3.12",
+      "label": "Proposition 3.12",
+      "title": "Airy finite-dimensional convergence",
+      "coverage": {
+        "status": "supporting",
+        "scope": "The rescaled Brownian melon grid laws converge jointly for every fixed finite rectangle of row-time observations. The proof uses rank tails and convergence of lower-rectangle probabilities.",
+        "links": [
+          {
+            "label": "PathLaws.DL.ordered_grid_weak_limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianAiryOrderedGridWeakLimit.lean"
+          }
+        ]
       }
     }
   ],

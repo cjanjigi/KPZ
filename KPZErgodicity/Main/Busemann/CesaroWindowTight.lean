@@ -3,7 +3,7 @@ module
 public import KPZErgodicity.Main.Busemann.CesaroSlopeMarginal
 public import KPZErgodicity.Main.Busemann.CesaroWindowGlue
 public import HermiteSobolev.Space.DualBorel
-import Mathlib
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 @[expose] public section
 

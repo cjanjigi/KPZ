@@ -327,6 +327,11 @@ public import GreensCDRP.Frozen.Symmetry.NormalizedGreenFieldTerminalShiftOfShea
 public import GreensCDRP.Continuity.RnSupGrowth
 public import GreensCDRP.MildSolutions.RestartGreen
 public import GreensCDRP.Frozen.Continuity.NormalizedGreenFieldSupAndReciprocalSupMomentsLe
+public import GreensCDRP.Frozen.SharpEstimates.NormalizedGreenMomentEnvelope
+public import GreensCDRP.Frozen.SharpEstimates.FixedTemperaturePowerSup
+public import GreensCDRP.Frozen.SharpEstimates.TemperatureWindowPowerSup
+public import GreensCDRP.Frozen.SharpEstimates.FixedTemperatureHolderSeminorm
+public import GreensCDRP.Frozen.SharpEstimates.FixedTemperatureGapHolderSeminorm
 public import GreensCDRP.Frozen.Symmetry.NormalizedGreenFieldTerminalPathStationaryOfShears
 public import GreensCDRP.Continuity.RnGrowth
 public import GreensCDRP.MeasureTheory.VagueProduct

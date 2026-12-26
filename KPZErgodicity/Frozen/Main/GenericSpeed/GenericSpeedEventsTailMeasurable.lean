@@ -29,7 +29,7 @@ theorem generic_speed_events_tail_measurable (lam : ℝ) :
     @MeasurableSet _ genericPathTail (genericLowerSpeedEvent lam) ∧
     @MeasurableSet _ genericPathTail (genericUpperSpeedEvent lam) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by sorry
+by exact KPZErgodicity.generic_speed_events_tail_measurable_provider lam
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

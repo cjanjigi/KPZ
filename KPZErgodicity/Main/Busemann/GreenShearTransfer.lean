@@ -5,6 +5,8 @@ public import GreensCDRP.Frozen.KMG.StrictTotalPositivity
 public import GreensCDRP.Frozen.InitialConditions.GreenFunctionChapmanKolmogorov
 public import KPZErgodicity.Frozen.AppendixC.Green
 public import Mathlib.Order.Fin.Tuple
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Real
 
 /-! Green kernel transfer for `cor:what->w` and `bus-shear`, step 3. -/
 
