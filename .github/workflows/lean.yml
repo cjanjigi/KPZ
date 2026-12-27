@@ -3,7 +3,18 @@ name: Lean kernel
 on:
   push:
     branches: [main]
+    # Only changes that can affect a proof.
+    paths:
+      - '**.lean'
+      - '!scripts/**'
+      - lean-toolchain
+      - lake-manifest.json
   pull_request:
+    paths:
+      - '**.lean'
+      - '!scripts/**'
+      - lean-toolchain
+      - lake-manifest.json
   workflow_dispatch:
 
 permissions:

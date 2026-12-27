@@ -1,7 +1,6 @@
 # KPZ formalization in Lean
 
 [![Lean kernel](https://github.com/cjanjigi/KPZ/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/cjanjigi/KPZ/actions/workflows/lean.yml)
-[![con-leche](https://github.com/cjanjigi/KPZ/actions/workflows/con-leche.yml/badge.svg?branch=main&event=push)](https://github.com/cjanjigi/KPZ/actions/workflows/con-leche.yml)
 
 This repository collects Lean 4 formalizations of results on the Kardar–Parisi–Zhang equation, directed polymers, and the directed landscape. The libraries include Brownian path and bridge laws in [PathLaws](PathLaws/) and Gaussian and white-noise foundations in [GaussianAnalysis](GaussianAnalysis/) and [HermiteSobolev](HermiteSobolev/).
 
@@ -43,9 +42,7 @@ import PathLaws.DirectedLandscape.Reading.Theorems
 #print axioms PathLaws.DirectedLandscape.Reading.exists_unique_directed_landscape
 ```
 
-The **Lean kernel** workflow runs `lake check` with `bubblewrap`. The **con-leche** workflow independently verifies the proof of every theorem in the tracked Lean library modules, including private theorems. It exports each theorem with the transitive dependencies of its type and proof and checks that the export contains every theorem on the module inventory. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. See the workflow logs for the verdict on a particular commit.
-
-To check the theorems of an individual module after building it, run `node scripts/check-con-leche.mjs --modules PathLaws.DirectedLandscape.Reading.Theorems`.
+The **Lean kernel** workflow runs `lake check` with `bubblewrap`. It replays every proof in the library through the Lean kernel and audits the axioms. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. It runs when Lean sources, the toolchain or the dependency pins change. See the workflow logs for the verdict on a particular commit.
 
 ## Snapshot provenance
 
