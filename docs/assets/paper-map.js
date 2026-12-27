@@ -91,7 +91,7 @@ function updateLocation(resultId) {
   else url.searchParams.delete('result');
   if (document.body.classList.contains('reading-view')) url.searchParams.set('view', 'reading');
   else url.searchParams.delete('view');
-  history.replaceState(null, '', url);
+  try { history.replaceState(null, '', url); } catch { /* An embedded page may not change its address. */ }
 }
 
 function nodeHeight(result) {
