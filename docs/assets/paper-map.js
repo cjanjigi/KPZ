@@ -5,7 +5,7 @@ const ui = Object.fromEntries([
   'paper-select', 'paper-title', 'paper-authors', 'guide-link', 'result-search',
   'search-results', 'expand-all', 'collapse-all', 'fit-map', 'show-external',
   'graph', 'graph-error', 'graph-summary', 'zoom-in', 'zoom-out', 'focus-result',
-  'result-detail', 'all-results', 'all-results-title', 'result-list'
+  'result-detail', 'all-results', 'all-results-title', 'result-list', 'reading-view'
 ].map(id => [id, document.getElementById(id)]));
 
 const statuses = {
@@ -89,6 +89,8 @@ function updateLocation(resultId) {
   url.searchParams.set('paper', paper.slug);
   if (resultId) url.searchParams.set('result', resultId);
   else url.searchParams.delete('result');
+  if (document.body.classList.contains('reading-view')) url.searchParams.set('view', 'reading');
+  else url.searchParams.delete('view');
   history.replaceState(null, '', url);
 }
 
@@ -351,7 +353,7 @@ function renderAllResults() {
 function showIntroduction() {
   const detail = ui['result-detail']; detail.replaceChildren();
   detail.append(element('p', 'intro-kicker', 'Explore the paper'), element('h2', '', 'Results and their dependencies'));
-  detail.append(element('p', '', 'Open a group to see its individual results. Select a result to read its summary, trace the results it uses, and inspect its formalization status.'));
+  detail.append(element('p', '', 'Open a group to see its individual results. Select a result to read its statement, trace the results it uses, and inspect its formalization status.'));
   const list = element('ul', 'intro-list');
   for (const text of ['Expand all reveals every result in the paper map.', 'A green check marks a formalized result in the stated scope. For restricted and supporting results, read the scope before using the linked Lean declarations.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
   detail.append(list);
@@ -361,6 +363,9 @@ function showIntroduction() {
     for (const note of paper.notes) notes.append(element('p', '', typeof note === 'string' ? note : note.text || note.note || JSON.stringify(note)));
     detail.append(notes);
   }
+  const unnumbered = element('div', 'result-statements');
+  detail.append(unnumbered);
+  window.LeanStatements?.renderUnnumbered(unnumbered, paper.slug);
 }
 
 function evidenceText(edge) {
@@ -517,6 +522,10 @@ function showResult(result) {
     card.append(links);
   }
   detail.append(card);
+  const statements = element('div', 'result-statements');
+  detail.append(statements);
+  // The statements link to the same declarations as the coverage card.
+  window.LeanStatements?.render(statements, paper.slug, result.id).then(shown => { if (shown) card.querySelector('.certificate-links')?.remove(); });
   const locator = sourceText(result.source);
   if (locator) detail.append(element('p', 'paper-locator', `Paper statement · ${locator}`));
   if (result.note || result.notes) {
@@ -624,6 +633,16 @@ ui['paper-select'].addEventListener('change', () => loadPaper(ui['paper-select']
 ui['expand-all'].addEventListener('click', () => { expanded = new Set(groups.map(g => g.id)); drawGraph(); });
 ui['collapse-all'].addEventListener('click', () => { expanded.clear(); drawGraph(); });
 ui['fit-map'].addEventListener('click', () => cy?.fit(undefined, 32));
+function setReadingView(on) {
+  document.body.classList.toggle('reading-view', on);
+  ui['reading-view'].setAttribute('aria-pressed', String(on));
+  ui['reading-view'].textContent = on ? 'Show the graph' : 'Reading view';
+  if (!on) cy?.resize();
+}
+ui['reading-view'].addEventListener('click', () => {
+  setReadingView(!document.body.classList.contains('reading-view'));
+  if (paper) updateLocation(selected);
+});
 ui['show-external'].addEventListener('change', () => drawGraph());
 ui['zoom-in'].addEventListener('click', () => { if (cy) cy.zoom({ level: Math.min(cy.maxZoom(), cy.zoom() * 1.35), renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
 ui['zoom-out'].addEventListener('click', () => { if (cy) cy.zoom({ level: Math.max(cy.minZoom(), cy.zoom() / 1.35), renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
@@ -644,5 +663,6 @@ document.addEventListener('click', event => {
 });
 const initial = new URL(location.href);
 const initialSlug = initial.searchParams.get('paper');
+setReadingView(initial.searchParams.get('view') === 'reading');
 const allowedSlugs = Array.from(ui['paper-select'].options, option => option.value);
 loadPaper(allowedSlugs.includes(initialSlug) ? initialSlug : 'directed-landscape', initial.searchParams.get('result'));

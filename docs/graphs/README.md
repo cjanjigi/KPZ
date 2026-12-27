@@ -25,6 +25,14 @@ node scripts/serve-docs.mjs
 
 Open [the local viewer](http://127.0.0.1:4173/). It loads Cytoscape and MathJax from the CDN. The accessible result list and detailed connections also work when those scripts are unavailable. The `docs/` directory has a static landing page and can be served directly.
 
+## Statements and definitions
+
+For the Green's function paper, the result panel shows a plain-text statement of each theorem beside the Lean statement. Select a name or symbol in the Lean text to open its definition below it, and continue in the same way through this project, Mathlib and core Lean until only inductive types and axioms remain. **Reading view** gives the statement the full width of the page.
+
+Lean's printer omits a σ-algebra or topology that is passed by hand. The statement view shows it in square brackets, as in `Measurable[m] f`. It also shows, for an operation such as `<`, the definition used for the type at hand.
+
+The plain-text statements are in [docs/statements](../statements/). The Lean text and the definitions are exported from the compiled library.
+
 ## GitHub Pages hosting
 
 GitHub Pages serves the root of `main`. The viewer is under [`/KPZ/docs/`](https://cjanjigi.github.io/KPZ/docs/). Its links to paper guides and Lean declarations open their GitHub pages. [GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -41,3 +49,15 @@ node scripts/build-paper-maps.mjs --check
 After imports or module paths change, regenerate and check the module map with `node scripts/build-import-map.mjs` and `node scripts/build-import-map.mjs --check`.
 
 Use the [coverage key](../status.md) for status definitions and the [continuation guide](../continuation.md) to pick up open proof work.
+
+## Update the statements
+
+Edit `docs/statements/PAPER.md` for theorems and `docs/statements/PAPER-definitions.md` for definitions. Each section starts with the Lean name. The **Paper** field links a theorem to its result in the map. To add a paper, create the two files. After a change there or in the Lean sources, build the linked modules and regenerate the data.
+
+```sh
+lake build
+node scripts/build-statements.mjs
+node scripts/check-statements.mjs
+```
+
+The build stops if a theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, or if the value of an irreducible definition is not confirmed by the theorem that states it. The check follows every link and compares the σ-algebras and topologies named in the Lean sources with those shown.

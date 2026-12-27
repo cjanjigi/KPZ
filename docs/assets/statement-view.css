@@ -1,0 +1,80 @@
+/* Statements in the result panel. */
+.st-item { border: 1px solid var(--line); border-radius: 7px; margin: 0 0 9px; background: #fff; }
+.st-item > summary { cursor: pointer; padding: 10px 13px; font-size: 14px; line-height: 1.45; }
+.st-item > summary code { overflow-wrap: anywhere; }
+.st-item[open] > summary { border-bottom: 1px solid var(--line); }
+.st-number { font-weight: 700; margin-right: 8px; }
+.st-statement { padding: 15px 15px 6px; container-type: inline-size; }
+.st-statement h4 { font-size: 13px; font-weight: 700; margin: 18px 0 6px; }
+.st-prose { font-size: 15px; }
+.st-prose p, .st-prose ul { margin: 0 0 11px; }
+.st-prose ul { padding-left: 20px; }
+.st-prose li { margin: 0 0 7px; }
+.st-prose li > ul { margin-top: 7px; }
+.st-prose code, .st-item summary code, .st-card h4 code { font-size: .9em; }
+.st-words { color: #44525a; border-left: 3px solid #cfe0d7; padding-left: 12px; }
+.st-words p:last-child { margin-bottom: 0; }
+.reading-panel p.st-note { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+.reading-panel p.st-source { color: var(--muted); font-size: 12px; margin: 9px 0 10px; }
+
+/* Lean text. Names from this project are green. Every other symbol is a link as well. */
+.st-code { border: 1px solid #e0e6e3; border-radius: 6px; background: #fafbf9; overflow-x: auto; }
+.st-code pre { margin: 0; padding: 11px 13px; font: 12px/1.65 ui-monospace, "JuliaMono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; color: #2c3a41; white-space: pre; width: max-content; min-width: 100%; }
+.st-keyword { color: #7b5a86; }
+.st-comment { color: var(--muted); }
+.st-name { font-weight: 700; }
+.st-body { display: block; margin-left: 2ch; }
+.st-field { margin-top: 2px; }
+.st-current { background: var(--amber-soft); }
+.st-chosen { background: #f1ecf4; border-radius: 3px; }
+.st-link { cursor: pointer; border-radius: 2px; }
+.st-own { color: #17614f; font-weight: 600; }
+
+.st-hover { background: #dcece4; box-shadow: 0 1px 0 #5c9583; }
+.st-active { background: var(--amber-soft); box-shadow: 0 1.5px 0 #ba873c; }
+.st-link:focus-visible { outline: 2px solid #2d8271; outline-offset: 1px; }
+
+/* Opened definitions are nested below the text they were opened from. */
+.st-opened { margin: 8px 0 0; }
+.st-card { border-left: 3px solid #4d9079; background: #f3f9f6; border-radius: 0 7px 7px 0; padding: 10px 0 4px 13px; margin: 0 0 9px; }
+.st-card.st-library { border-left-color: #8d9fb0; background: #f5f7f9; }
+.st-card > * { margin-right: 11px; }
+.st-card .st-opened { margin-right: 0; }
+.st-card-header { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; margin-bottom: 7px; }
+.st-card h4 { margin: 1px 0 0; font-size: 14.5px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.st-kind { color: var(--muted); font-size: 11.5px; }
+.st-close { font-size: 12px; padding: 3px 8px; flex: none; }
+.st-card .st-prose { font-size: 14px; }
+.st-local { font-size: 13px; background: #fff; border: 1px solid #e0e6e3; border-radius: 6px; padding: 8px 11px; margin-bottom: 9px; }
+.reading-panel .st-local p { margin: 0 0 4px; }
+.st-local summary { cursor: pointer; }
+.st-local ul { margin: 6px 0 2px; padding-left: 18px; }
+.st-local li { margin-bottom: 4px; }
+.st-chip { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; text-align: left; }
+.st-chip.st-active { border-color: #ba873c; }
+.st-list { margin: 10px 0 0; }
+.st-list > summary { cursor: pointer; font-size: 13px; font-weight: 650; }
+.st-definitions { padding: 9px 0 0; }
+.st-definitions ol { margin: 0 0 10px; padding-left: 24px; font-size: 13px; }
+.st-definitions li { margin-bottom: 3px; }
+.st-chip.st-row { font: inherit; border-color: transparent; background: transparent; padding: 2px 5px; }
+.st-chip.st-row:hover { background: #eaf4ee; }
+.st-row code { color: #17614f; font-size: 12px; margin-left: 8px; }
+.reading-panel .st-error { color: #854537; }
+.st-tip { position: fixed; z-index: 40; max-width: min(430px, calc(100vw - 16px)); background: #22302c; color: #f5f8f6; border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; pointer-events: none; }
+.st-tip code { display: block; font-size: 11.5px; color: #bfe0d2; overflow-wrap: anywhere; }
+
+/* Side by side when there is room. */
+@container (min-width: 940px) {
+  .st-text { float: left; width: calc(46% - 15px); }
+  .st-lean { margin-left: calc(46% + 15px); }
+  .st-text > h4:first-child, .st-lean > h4:first-child { margin-top: 0; }
+  .st-lean::after { content: ""; display: block; clear: both; }
+}
+
+/* Reading view: the panel takes the whole width and the graph is hidden. */
+.reading-view .workspace { grid-template-columns: minmax(0, 1fr); height: auto; }
+.reading-view .graph-region, .reading-view .legend, .reading-view .map-toolbar .button-group { display: none; }
+.reading-view .reading-panel { border-left: 0; overflow: visible; padding: 24px 34px; }
+.view-toggle { float: right; margin: 0 0 8px 12px; font-size: 13px; }
+@media print { .st-close, .view-toggle, .st-tip { display: none; } }
