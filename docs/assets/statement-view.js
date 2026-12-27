@@ -148,9 +148,16 @@ window.LeanStatements = (() => {
   /* ---------- Lean text ---------- */
 
   /** Tokens are strings, or arrays [link, ...pieces]. In place of a link, -1 marks a plain sequence and
-      -2 a structure (a σ-algebra, a topology) chosen by hand, which is shown in square brackets. */
+      -2 a structure (a σ-algebra, a topology) chosen by hand, which is shown in square brackets.
+      [-3, i, piece] is an occurrence of the parameter number i of the definition. */
   function tokens(parent, piece, links) {
     if (typeof piece === 'string') { parent.append(piece); return; }
+    if (piece[0] === -3) {
+      const variable = el('span', 'st-param');
+      variable.dataset.parameter = piece[1];
+      parent.append(variable); tokens(variable, piece[2], links);
+      return;
+    }
     const [index, ...pieces] = piece;
     const link = index >= 0 ? links[index] : null;
     let target = parent;
@@ -171,8 +178,6 @@ window.LeanStatements = (() => {
     }
     for (const inner of pieces) tokens(target, inner, links);
   }
-
-  const textOf = piece => typeof piece === 'string' ? piece : piece.slice(1).map(textOf).join('');
 
   function signature(code, record) {
     // The full name and the universe levels are shown elsewhere.
@@ -221,10 +226,75 @@ window.LeanStatements = (() => {
 
   /* ---------- Unfolding ---------- */
 
-  function nameButton(name, label) {
+  function nameButton(name, label, given) {
     const button = el('button', 'st-chip', label ?? shortName(name));
-    button.type = 'button'; button.link = { c: name }; button.title = cleanName(name);
+    button.type = 'button'; button.link = given ? { c: name, a: given } : { c: name }; button.title = cleanName(name);
     return button;
+  }
+
+  /** The parameters of a definition: the symbol used for each one in the text of the definition, what stands
+      in its place where the definition was selected, and what it is. */
+  function argumentTable(record, given, words, place) {
+    const parameters = record.params ?? [];
+    if (!parameters.length && !given) return null;
+    const component = record.kind === 'field' && record.owner ? shortName(record.owner) : null;
+    const written = [], inferred = [];
+    let position = 0;
+    parameters.forEach((parameter, index) => {
+      if (parameter.k) { inferred.push({ parameter, index }); return; }
+      const self = Boolean(component) && parameter.n === 'self';
+      position++;
+      written.push({ parameter, index, self, label: parameter.n ?? `(${position})` });
+    });
+    const row = ({ parameter, index, self, label }) => {
+      const line = el('tr'); line.dataset.parameter = index;
+      const name = el('th'); name.scope = 'row'; name.append(el('code', '', label ?? parameter.n ?? '[ ]')); line.append(name);
+      if (given) {
+        const here = el('td'), argument = given[index];
+        if (argument === 0) here.append('a proof');
+        else if (argument === undefined) here.append('not applied');
+        else if (/^inst✝[¹²³⁴⁵⁶⁷⁸⁹⁰]*$/.test(argument)) here.append('the one assumed there');
+        else here.append(el('code', '', argument));
+        here.dataset.label = 'here';
+        line.append(here);
+      }
+      const what = el('td');
+      if (parameter.p) what.append('the condition ', el('code', '', parameter.t));
+      else {
+        if (self) what.append(`the ${component} whose component is taken`);
+        else if (words?.[index]) { what.className = 'st-described'; inline(what, words[index]); what.append(' '); }
+        if (!self) what.append(el('code', 'st-type', parameter.t));
+      }
+      line.append(what);
+      return line;
+    };
+    const table = rows => {
+      const node = el('table', 'st-arguments'), head = el('tr');
+      for (const title of ['Symbol', ...(given ? [place ? `Here, in ${place}` : 'Here'] : []), 'What it is']) { const cell = el('th', '', title); cell.scope = 'col'; head.append(cell); }
+      const top = el('thead'), body = el('tbody'); top.append(head); body.append(...rows.map(row)); node.append(top, body);
+      const scroll = el('div', 'st-arguments-scroll'); scroll.append(node);
+      return scroll;
+    };
+    const box = el('div', 'st-reading');
+    if (written.length) {
+      const pattern = el('p', 'st-pattern');
+      const last = shortName(record.name).split('.').at(-1);
+      const words = written[0].self ? [`self.${last}`, ...written.slice(1).map(entry => entry.label)] : [shortName(record.name), ...written.map(entry => entry.label)];
+      pattern.append('Written as ', el('code', '', words.join(' ')));
+      if (written.some(entry => !entry.parameter.n)) pattern.append('. A number stands for an argument without a name.');
+      box.append(pattern, table(written));
+    }
+    if (given && given.length > parameters.length) {
+      const more = el('p', 'st-note'); more.append('The result is itself a function. Here it is applied to ');
+      given.slice(parameters.length).forEach((argument, index) => more.append(index ? ', then ' : '', el('code', '', argument === 0 ? 'a proof' : argument)));
+      more.append('.'); box.append(more);
+    }
+    if (inferred.length) {
+      const details = el('details');
+      details.append(el('summary', '', `Arguments that Lean fills in (${inferred.length})`), table(inferred));
+      box.append(details);
+    }
+    return box;
   }
 
   /** What an operator or a structure argument means at the place where it was selected. */
@@ -233,7 +303,7 @@ window.LeanStatements = (() => {
     const box = el('div', 'st-local');
     if (link.m) {
       const line = el('p'); line.append('Here ');
-      line.append(symbol.length <= 4 ? el('code', '', symbol) : 'it', ' is computed by ', nameButton(link.m), '.');
+      line.append(symbol.length <= 4 ? el('code', '', symbol) : 'it', ' is computed by ', nameButton(link.m, null, link.ma), '.');
       box.append(line);
     }
     if (link.i) {
@@ -250,8 +320,9 @@ window.LeanStatements = (() => {
     return box;
   }
 
-  async function definitionCard(link, symbol) {
-    let record = await lookup(link.c), field = null;
+  async function definitionCard(link, symbol, place) {
+    const selected = await lookup(link.c);
+    let record = selected, field = null;
     if (!record) throw new Error(`No definition is recorded for ${cleanName(link.c)}.`);
     if (['constructor', 'field', 'recursor'].includes(record.kind) && record.owner && record.owner !== record.name) {
       field = shortName(record.name).split('.').at(-1);
@@ -272,6 +343,8 @@ window.LeanStatements = (() => {
     const local = localMeaning(link, symbol); if (local) card.append(local);
     if (meaning) card.append(prose(meaning.meaning));
     else if (record.doc) card.append(prose(record.doc));
+    const reading = argumentTable(selected, link.a, data.meanings[selected.name]?.arguments, place);
+    if (reading) card.append(reading);
     card.append(leanText(record, field));
     if (primitives[record.kind]) card.append(el('p', 'st-note', primitives[record.kind]));
     const footer = el('p', 'st-source'), url = sourceUrl(record);
@@ -290,7 +363,8 @@ window.LeanStatements = (() => {
     if (existing) { closeCard(existing); return; }
     const waiting = el('p', 'st-note', 'Loading the definition…'); place.prepend(waiting);
     try {
-      const card = await definitionCard(link, source.textContent.trim());
+      const around = source.closest('.st-card, .st-item')?.dataset.name;
+      const card = await definitionCard(link, source.textContent.trim(), around && shortName(around));
       card.dataset.key = key; card.opener = source;
       waiting.replaceWith(card);
       source.classList.add('st-active');
@@ -307,6 +381,37 @@ window.LeanStatements = (() => {
   }
 
   /* ---------- A statement ---------- */
+
+  /** The parts of Lean's syntax that are not names and so have no definition to open. */
+  const syntax = [
+    ['f x y', 'the value $f(x,y)$. Arguments follow the name of a function, separated by spaces.'],
+    ['a.f x', 'the same as $f(a,x)$, for a function $f$ that belongs to the type of $a$. If $a$ is a structure, `a.f` is its component $f$.'],
+    ['fun x => e', 'the function $x\\mapsto e$'],
+    ['(x : A)', '$x$ is an element of $A$. In a definition: an argument that has to be written.'],
+    ['{x : A}', 'an argument that Lean works out from the others. It is not written.'],
+    ['[TopologicalSpace X]', 'a structure on $X$. Lean finds the standard one, and it is not written.'],
+    ['(h : s < t)', 'a hypothesis with the name $h$. Its name is then given as an argument wherever $s < t$ is needed.'],
+    ['A → B', 'functions from $A$ to $B$. Between statements: $A$ implies $B$. `A → B → C` means $A\\to(B\\to C)$, a function of two variables.'],
+    ['⟨a, b⟩', 'an element of a structure or subset, given by its components. For a subset these are the element and a proof that it belongs to the subset.'],
+    ['p.1, p.2', 'the first and second component. For an element of a subset, `p.1` is the element itself.'],
+    ['↑a, ⇑f', '$a$ regarded as an element of a larger type, and $f$ regarded as a function'],
+    ['⋯', 'a proof, left out'],
+  ];
+  function syntaxGuide() {
+    const box = el('details', 'st-list');
+    box.append(el('summary', '', 'How to read Lean notation'));
+    box.addEventListener('toggle', () => {
+      if (!box.open || box.childElementCount > 1) return;
+      const table = el('table', 'st-arguments'), body = el('tbody');
+      for (const [form, meaning] of syntax) {
+        const line = el('tr'), name = el('th'), what = el('td');
+        name.scope = 'row'; name.append(el('code', '', form)); inline(what, meaning);
+        line.append(name, what); body.append(line);
+      }
+      table.append(body); box.append(table); typeset(table);
+    });
+    return box;
+  }
 
   function definitionList(entry) {
     const box = el('details', 'st-list');
@@ -345,7 +450,7 @@ window.LeanStatements = (() => {
       if (record.doc) lean.append(prose(record.doc));
     }
     lean.append(el('h4', '', 'Lean'));
-    lean.append(el('p', 'st-note', 'Select a name or symbol to see its definition. Square brackets give the σ-algebra or topology in use when it is not the usual one.'), leanText(record), definitionList(entry));
+    lean.append(el('p', 'st-note', 'Select a name or symbol to see its definition and what each of its arguments stands for. Square brackets give the σ-algebra or topology in use when it is not the usual one.'), leanText(record), syntaxGuide(), definitionList(entry));
     const footer = el('p', 'st-source'), a = el('a', '', 'Lean source');
     a.href = sourceUrl(record); a.target = '_blank'; a.rel = 'noopener noreferrer'; footer.append(a);
     if (record.axioms) footer.append(` · The proof uses only the axioms ${record.axioms.map(axiom => axiom).join(', ') || '(none)'}.`);
@@ -410,13 +515,25 @@ window.LeanStatements = (() => {
     if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('st-link')) { event.preventDefault(); toggle(event.target, event.target.link); }
   });
 
+  /* A parameter of an opened definition is marked together with its row in the table. */
+  let marked = [];
+  document.addEventListener('mouseover', event => {
+    const source = event.target.closest?.('.st-param, .st-arguments tr[data-parameter]');
+    const card = source?.closest('.st-card');
+    marked.forEach(node => node.classList.remove('st-marked')); marked = [];
+    if (!card) return;
+    marked = Array.from(card.querySelectorAll(`[data-parameter="${source.dataset.parameter}"]`)).filter(node => node.closest('.st-card') === card);
+    marked.forEach(node => node.classList.add('st-marked'));
+  });
+
   /* A short description of the symbol under the pointer. */
   const tip = el('div', 'st-tip'); tip.hidden = true; tip.setAttribute('role', 'tooltip');
   document.addEventListener('DOMContentLoaded', () => document.body.append(tip));
   if (document.readyState !== 'loading') document.body.append(tip);
   let hovered = null;
   document.addEventListener('mouseover', event => {
-    const source = event.target.closest?.('.st-link') ?? null;
+    const nearest = event.target.closest?.('.st-link, .st-param');
+    const source = nearest?.classList.contains('st-link') ? nearest : null;
     if (source === hovered) return;
     hovered?.classList.remove('st-hover'); hovered = source; tip.hidden = true;
     if (!source || !data) return;

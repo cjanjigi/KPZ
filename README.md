@@ -7,7 +7,7 @@ This repository collects Lean 4 formalizations of results on the Kardar–Parisi
 
 Each paper has a short mathematical summary, links to its main Lean theorems, and a table of what has been proved. The interactive maps show selected dependencies between numbered results. Coverage tracks results asserted in the papers.
 
-[Interactive dependency viewer](https://cjanjigi.github.io/KPZ/docs/) · [Static maps and coverage tables](docs/graphs/README.md) · [Lean module import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) · [Common notation](docs/notation.md) · [Dependencies between papers](docs/dependencies.md)
+[Interactive dependency viewer](https://cjanjigi.github.io/KPZ/docs/) · [Static maps and coverage tables](docs/graphs/README.md) · [Errata](docs/errata.md) · [Lean module import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) · [Common notation](docs/notation.md) · [Dependencies between papers](docs/dependencies.md)
 
 ## Paper catalogue
 

@@ -2,7 +2,7 @@
 
 [Paper catalogue](../README.md#paper-catalogue) · [Result dependencies between papers](dependencies.md)
 
-For objects shared across papers, this guide follows *Ergodicity and synchronization of the Kardar–Parisi–Zhang equation*, using the 12 May 2026 resubmission. The individual guides also give the notation of the paper they discuss.
+For objects shared across papers, this guide follows *Ergodicity and synchronization of the Kardar–Parisi–Zhang equation*, using the 12 May 2026 resubmission. A page about one paper uses the notation of that paper.
 
 ## White noise and the Green function
 
@@ -12,7 +12,7 @@ Write $W$ for space-time white noise. For square-integrable deterministic tests 
 \rho(t,z) = \frac{1}{\sqrt{2\pi t}}\exp\!\left(-\frac{z^2}{2t}\right),\qquad t>0.
 ```
 
-For an initial point $(s,x)$ and terminal point $(t,y)$ with $s<t$, use $Z(t,y\mid s,x)$ for the Green function of the stochastic heat equation (SHE) with unit noise coefficient. The Green function paper writes $Z_\beta(t,x\mid s,y)$, interchanging the letters for initial and terminal position and retaining the noise coefficient $\beta$. In the shared order, its normalized field is $R_\beta(t,y\mid s,x)=Z_\beta(t,y\mid s,x)/\rho(t-s,y-x)$. The normalized field extends with value one at $s=t$, including when $x\ne y$. At $\beta=0$ the Green function is the heat kernel. The zero-temperature limit refers to $\beta\to+\infty$ with the scaling specified in the relevant paper. [Green function and polymer laws](guides/greens-cdrp.md)
+For an initial point $(s,x)$ and terminal point $(t,y)$ with $s<t$, use $Z(t,y\mid s,x)$ for the Green function of the stochastic heat equation (SHE) with unit noise coefficient. The Green function paper writes $Z_\beta(t,x\mid s,y)$, interchanging the letters for initial and terminal position and retaining the noise coefficient $\beta$. In the shared order, its normalized field is $\mathcal Z_\beta(t,y\mid s,x)=Z_\beta(t,y\mid s,x)/\rho(t-s,y-x)$. The normalized field extends with value one at $s=t$, including when $x\ne y$. At $\beta=0$ the Green function is the heat kernel. The zero-temperature limit refers to $\beta\to+\infty$ with the scaling specified in the relevant paper. [Green function and polymer laws](guides/greens-cdrp.md)
 
 ## Initial data, heights and slopes
 
@@ -22,7 +22,7 @@ For a nonnegative initial measure $\mu$, the SHE solution is obtained by superpo
 Z_\beta(t,y\mid s;\mu)=\int_{\mathbb R}Z_\beta(t,y\mid s,x)\,\mu(dx).
 ```
 
-An initial measure is in the Gaussian-integrability class $\mathrm{ICM}$ when it is nonzero and locally finite and has finite integral against $e^{-a x^2}$ for every $a>0$. Its positive continuous density class is denoted by $\mathrm{CICM}$. For an initial height $f$, the Cole–Hopf solution is $h_\beta(t,y\mid s;f)=\log Z_\beta(t,y\mid s;e^f\,dx)$ where finite and positive. We omit the subscript at unit noise coefficient. For a height at a fixed time, pinning gives $h(t,y)-h(t,0)$, a representative of its class modulo additive constants. For the corresponding SHE profile, pinning divides by the profile's value at zero.
+An initial measure is in the Gaussian-integrability class $\mathcal M_{\mathrm{HE}}$ when it is nonzero and locally finite and has finite integral against $e^{-a x^2}$ for every $a>0$. Its positive continuous density class is denoted by $\mathcal C_{\mathrm{HE}}$. The names `ICM` and `CICM` in Lean stand for these two classes. For an initial height $f$, the Cole–Hopf solution is $h_\beta(t,y\mid s;f)=\log Z_\beta(t,y\mid s;e^f\,dx)$ where finite and positive. We omit the subscript at unit noise coefficient. For a height at a fixed time, pinning gives $h(t,y)-h(t,0)$, a representative of its class modulo additive constants. For the corresponding SHE profile, pinning divides by the profile's value at zero.
 
 Use $\lambda$ for a slope or drift. A two-sided standard Brownian motion pinned at zero is $B$, and the law of $B(x)+\lambda x$ is the Brownian height law with drift $\lambda$. For a pinned height $f$ the left and right asymptotic slopes are the limits of $f(x)/x$ as $x\to-\infty$ and $x\to+\infty$, respectively, when the limits exist. A joint stationary law couples profiles whose evolutions use the same white noise. [Brownian invariance](guides/brownian-invariance.md) · [KPZ ergodicity](guides/kpz-ergodicity.md) · [Jointly invariant laws](guides/kpz-horizon.md)
 

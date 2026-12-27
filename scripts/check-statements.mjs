@@ -3,7 +3,8 @@
    1. Every link leads to a recorded definition, and every definition shows its body.
    2. Where the source names a structure by hand, as in `Measurable[m] f` or `@Continuous _ _ t t' f`,
       the exported text shows it. Lean's printer leaves such arguments out, and with them part of the
-      mathematical content, so scripts/export-statements.lean adds them back. */
+      mathematical content, so scripts/export-statements.lean adds them back.
+   3. Every parameter marked in the text of a definition is one of its recorded parameters. */
 
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -17,11 +18,15 @@ for (const file of readdirSync(at('docs/graphs/library'))) {
 }
 
 const pieces = record => [record.sig, record.body, ...(record.eqs ?? []), ...(record.fields ?? []).map(field => field.type), ...(record.ctors ?? []).map(constructor => constructor.sig)].filter(Boolean);
-const chosen = piece => typeof piece === 'string' ? 0 : (piece[0] === -2 ? 1 : 0) + piece.slice(1).reduce((sum, inner) => sum + chosen(inner), 0);
+const chosen = piece => typeof piece === 'string' ? 0 : (piece[0] === -2 ? 1 : 0) + (piece[0] === -3 ? [] : piece.slice(1)).reduce((sum, inner) => sum + chosen(inner), 0);
+
+const marked = piece => typeof piece === 'string' ? [] : piece[0] === -3 ? [piece[1]] : piece.slice(1).flatMap(marked);
 
 function checkRecord(record, lookup) {
+  for (const index of pieces(record).flatMap(marked)) if (!record.params?.[index]) problems.push(`${record.name} marks a parameter that is not recorded`);
   for (const link of record.links) {
     if (!link) continue;
+    if (link.a) uses++;
     for (const name of [link.c, link.m, ...(link.i ?? []).flatMap(([, ...names]) => names)]) {
       if (name && !lookup(name)) problems.push(`${record.name} links to ${name}, which is not recorded`);
     }
@@ -29,6 +34,7 @@ function checkRecord(record, lookup) {
   if (['definition', 'abbreviation', 'instance'].includes(record.kind) && !record.body && !record.eqs) problems.push(`${record.name} has no body`);
 }
 
+let uses = 0;
 const sources = new Map();
 /** The statement or definition in the source, without comments and without the proof of a theorem. */
 function sourceText(record) {
@@ -56,4 +62,4 @@ for (const file of readdirSync(at('docs/graphs/statements'))) {
 for (const record of library.values()) checkRecord(record, name => library.get(name));
 
 if (problems.length) { console.error(problems.slice(0, 20).join('\n')); console.error(`${problems.length} problems`); process.exit(1); }
-console.log(`${statements} statements and ${library.size} library definitions checked. ${compared} declarations name a structure by hand, and all of them show it.`);
+console.log(`${statements} statements and ${library.size} library definitions checked. ${compared} declarations name a structure by hand, and all of them show it. ${uses} uses of definitions record their arguments.`);

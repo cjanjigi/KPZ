@@ -566,7 +566,7 @@
       "title": "Inverse-temperature increment moments of the CDRP chaos",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected estimate uses exponential factor $e^{C\\beta_1^4 t}$ for $p\\ge 2$. The original displayed form follows for $p\\ge 4$.",
+        "scope": "The printed bound holds for $p\\ge 4$ (erratum). For every $p\\ge 2$ the estimate holds with exponential factor $e^{C\\beta_1^4 t}$.",
         "links": [
           {
             "label": "GreensCDRP.normalized_chaos_temperature_increment_fourth_le",
@@ -585,7 +585,7 @@
       "title": "Time increment moments of the CDRP chaos",
       "coverage": {
         "status": "certified",
-        "scope": "The time increment bounds use the moment envelope at inverse temperature $\\beta$. The moment powers in the time increment are $p/14$ on the full time box and $p/4$ for a lower gap $0<\\delta\\le 1$.",
+        "scope": "The time increment bounds use the moment envelope at inverse temperature $\\beta$ (erratum). The moment powers in the time increment are $p/14$ on the full time box and $p/4$ for a lower gap $0<\\delta\\le 1$.",
         "links": [
           {
             "label": "GreensCDRP.chaos_time_increment_moment_le_min_gap_lt_one",
@@ -604,7 +604,7 @@
       "title": "Endpoint increment moments of the CDRP chaos",
       "coverage": {
         "status": "certified",
-        "scope": "The endpoint increment estimates cover equal and differing inverse temperatures, reciprocal increments, and positive time gaps. The corrected mixed-temperature and reciprocal estimates use a temperature window of radius $B\\ge 1$.",
+        "scope": "The endpoint increment estimates cover equal and differing inverse temperatures, reciprocal increments, and positive time gaps. The mixed-temperature and reciprocal estimates use a temperature window of radius $B\\ge 1$ (erratum).",
         "links": [
           {
             "label": "GreensCDRP.chaos_endpoint_increment_moment_le",
@@ -619,7 +619,7 @@
       "title": "Hölder moment bounds for the normalized CDRP Green field",
       "coverage": {
         "status": "certified",
-        "scope": "A unique continuous version has the variable-temperature Hölder and reciprocal Hölder moment bounds. The fixed-temperature bounds use the corrected moment envelopes in the guide.",
+        "scope": "A unique continuous version has the variable-temperature Hölder and reciprocal Hölder moment bounds. The fixed-temperature bounds use the moment envelopes given in the erratum.",
         "links": [
           {
             "label": "GreensCDRP.isNormalizedGreenField_ae_eq_of_same_noise",
@@ -681,7 +681,7 @@
       "title": "Supremum moment bounds for the normalized CDRP Green field and its reciprocal",
       "coverage": {
         "status": "certified",
-        "scope": "Positive and negative supremum moment estimates on temperature windows and at fixed inverse temperature, with an additive diagonal term in the fixed-temperature bounds. Lean also proves almost-sure subquartic growth and the Hölder seminorm growth estimate with time exponent below $1/4$, space exponent below $1/2$, and inverse-temperature exponent below one.",
+        "scope": "Positive and negative supremum moment estimates on temperature windows and at fixed inverse temperature, with an additive constant in the fixed-temperature bounds (erratum). Lean also proves almost-sure subquartic growth and the Hölder seminorm growth estimate with time exponent below $1/4$, space exponent below $1/2$, and inverse-temperature exponent below one.",
         "links": [
           {
             "label": "GreensCDRP.normalizedGreenField_sup_and_reciprocal_sup_moments_le_v2",
@@ -792,7 +792,7 @@
       "title": "Hölder seminorm moment bounds for CDRP point-to-point polymers",
       "coverage": {
         "status": "certified",
-        "scope": "Lean proves the centered path Hölder seminorm estimate on every positive-duration interval in the stated windows. The corrected uncentered estimate has a constant depending on a positive lower bound for the interval duration.",
+        "scope": "Lean proves the centered path Hölder seminorm estimate on every positive-duration interval in the stated windows. The uncentered estimate has a constant depending on a positive lower bound for the interval duration (erratum).",
         "links": [
           {
             "label": "GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_le_ae",
@@ -821,7 +821,7 @@
       "title": "Partition function and polymer law convergence",
       "coverage": {
         "status": "certified",
-        "scope": "Partition functions converge under vague convergence with the stated Gaussian tail bound, including varying times and inverse temperature. Weak path-law convergence at fixed times allows the critical Gaussian exponent in part (ii). The corrected total variation criterion in part (iii) requires a strictly subcritical Gaussian exponent.",
+        "scope": "Partition functions converge under vague convergence with the stated Gaussian tail bound, including varying times and inverse temperature. Weak path-law convergence at fixed times allows the critical Gaussian exponent in part (ii). The total variation criterion in part (iii) requires a strictly subcritical Gaussian exponent (erratum).",
         "links": [
           {
             "label": "GreensCDRP.measureToMeasurePartitionFunction_tendsto_of_tendstoVaguely",
@@ -852,7 +852,7 @@
       "title": "Karlin–McGregor identity and CDRP Green-function positivity",
       "coverage": {
         "status": "certified",
-        "scope": "The forward and backward Karlin–McGregor identities and both determinant positivity claims hold on a common full-probability event. The corrected backward identity requires no collision on $[r,t]$. The forward identity uses $[s,r]$.",
+        "scope": "The forward and backward Karlin–McGregor identities and both determinant positivity claims hold on a common full-probability event. The backward identity requires no collision on $[r,t]$ (erratum). The forward identity uses $[s,r]$.",
         "links": [
           {
             "label": "GreensCDRP.karlin_mcgregor_and_strict_total_positivity_ae",
@@ -985,7 +985,7 @@
       "title": "Isotropic and anisotropic Kolmogorov–Chentsov continuity criteria",
       "coverage": {
         "status": "certified",
-        "scope": "Lean proves the dyadic extension and continuous modification theorems, with the printed isotropic bound and a corrected anisotropic Hölder range.",
+        "scope": "Lean proves the dyadic extension and continuous modification theorems, with the printed isotropic bound and the anisotropic Hölder range given in the erratum.",
         "links": [
           {
             "label": "GreensCDRP.kolmogorov_chentsov_isotropic",
@@ -1147,7 +1147,7 @@
       "title": "Bridge time-increment square bounds",
       "coverage": {
         "status": "certified",
-        "scope": "The full interval estimate has order $h^{1/7}$. The corrected positive-gap estimate has order $\\sqrt h$ with the stated gap factor and applies to $0<\\delta\\le 1$.",
+        "scope": "The full interval estimate has order $h^{1/7}$. The positive-gap estimate has order $\\sqrt h$ with the stated gap factor and applies to $0<\\delta\\le 1$ (erratum).",
         "links": [
           {
             "label": "GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_lt_one",

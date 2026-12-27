@@ -11,7 +11,9 @@ axioms). Theorems used inside a definition are proofs of side conditions; they a
 Every declaration is pretty-printed with links. A piece of text produced by a constant carries the
 identifier of that constant, so a notation such as `∫` or `≤` links to the definition behind it.
 When the constant is an operation of a type class (for example `+` or `≤`), the link also records
-the declaration that the operation reduces to for the type at hand.
+the declaration that the operation reduces to for the type at hand. Every link to an applied constant
+also records its arguments, in the order of the constant's parameters, so that a reader can see what
+each parameter of the definition stands for at that place.
 
 Usage: `lake env lean --run scripts/export-statements.lean ROOTS OUTPUT MODULE...`
 where `ROOTS` lists one declaration name per line and `OUTPUT` receives one JSON object per line.
@@ -33,6 +35,8 @@ structure State where
   linkIndex : Std.HashMap String Nat := {}
   /-- Libraries whose own topologies, σ-algebras and similar structures are always shown. -/
   libraries : Array Name := #[]
+  /-- The parameters of the definition whose body is being printed. -/
+  parameters : Array FVarId := #[]
 
 abbrev M := StateRefT State MetaM
 
@@ -63,12 +67,12 @@ def operands (e : Expr) : MetaM (Array Expr) := do
 /-- Follow a class operation through its instances to the declaration that implements it on the same
 operands. For `a + b` in `ℝ` this is the addition of real numbers. For `a - b` in `ℝ` the instance
 says `a + -b`, which is another operation on other operands, so there is no such declaration and the
-reader is sent to the instance instead. -/
-partial def implementation? (e : Expr) (fuel : Nat := 12) : MetaM (Option Name) := do
+reader is sent to the instance instead. The result is the application of that declaration. -/
+partial def implementation? (e : Expr) (fuel : Nat := 12) : MetaM (Option Expr) := do
   let .const name _ := e.getAppFn | return none
-  if (classOfProjection? (← getEnv) name).isNone || fuel = 0 then return some name
+  if (classOfProjection? (← getEnv) name).isNone || fuel = 0 then return some e
   let next? ← try withDefault <| unfoldProjInst? e catch _ => pure none
-  let some next := next? | return some name
+  let some next := next? | return some e
   let next := next.headBeta
   let args := next.getAppArgs
   let expected ← operands e
@@ -97,23 +101,41 @@ def suppliedStructures (e : Expr) : MetaM (Array Json) := do
     type := body
   return out
 
-/-- The implementation and the supplied structures for an application. -/
-def details (name : Name) (e : Expr) : MetaM (Option Name × Array Json) := do
-  let impl? ← if (classOfProjection? (← getEnv) name).isSome then implementation? e else pure none
-  return (impl?, ← suppliedStructures e)
+/-- The arguments of an application as text, in the order of the parameters. A proof is recorded as
+`0`: which proof it is does not matter. -/
+def argumentsOf (e : Expr) : MetaM (Array Json) :=
+  e.getAppArgs.mapM fun arg => do
+    if ← Meta.isProof arg then return toJson (0 : Nat)
+    return toJson ((← PrettyPrinter.ppExpr arg).pretty 1000)
+
+/-- What a link records about an application: the declaration that implements a class operation with
+its arguments, the supplied structures, and the arguments of the application itself. -/
+structure Details where
+  implementation : Option (Name × Array Json) := none
+  structures : Array Json := #[]
+  arguments : Array Json := #[]
+
+def details (name : Name) (e : Expr) : MetaM Details := do
+  let mut implementation := none
+  if (classOfProjection? (← getEnv) name).isSome then
+    if let some impl ← implementation? e then
+      if let .const c _ := impl.getAppFn then
+        if c != name && !isTheorem (← getEnv) c then
+          implementation := some (c, ← argumentsOf impl)
+  return { implementation, structures := ← suppliedStructures e, arguments := ← argumentsOf e }
 
 /-- The details of the application of `name` whose bare head function is printed at `path` in `root`.
 The head of an application with `n` arguments sits `n` steps along coordinate `0` below it. Since `0`
 is also the coordinate of a binder's domain, ancestors are tried from the furthest one down. -/
 partial def detailsAround (name : Name) (root : Expr) (path : Array Nat) :
-    MetaM (Option Name × Array Json) := do
+    MetaM Details := do
   let zeros := path.toList.reverse.takeWhile (· == 0) |>.length
   for k in [0:zeros] do
     let ancestor := path.extract 0 (path.size - zeros + k)
     let found? ← viewSubexpr (SubExpr.Pos.ofArray ancestor) root (visit := fun _ app => do
       if app.isApp && app.getAppFn.isConstOf name then some <$> details name app else pure none)
     if let some found := found? then return found
-  return (none, #[])
+  return {}
 
 /-- The link for the piece printed at `pos` in `root`. The symbol of an operator is printed from the
 bare function, so its arguments are read from the application around it. -/
@@ -122,7 +144,7 @@ def linkFor (root : Expr) (inType : Bool) (pos : SubExpr.Pos) (info : Elab.TermI
   let .const name _ := e.getAppFn | return none
   if isTheorem (← getEnv) name then return none
   let mut fields : List (String × Json) := [("c", toJson name.toString)]
-  let (impl?, insts) ← try
+  let found ← try
       if e.isConst then
         -- In a signature the type is printed at coordinate `1` of the constant.
         let path := pos.toArray
@@ -131,11 +153,10 @@ def linkFor (root : Expr) (inType : Bool) (pos : SubExpr.Pos) (info : Elab.TermI
         withLCtx info.lctx {} do
           withLocalInstances (info.lctx.decls.toList.filterMap id) do details name e
     catch err => throwError "link {name}: {err.toMessageData}"
-  if let some impl := impl? then
-    if impl != name && !isTheorem (← getEnv) impl then
-      fields := fields ++ [("m", toJson impl.toString)]
-  unless insts.isEmpty do
-    fields := fields ++ [("i", Json.arr insts)]
+  if let some (impl, arguments) := found.implementation then
+    fields := fields ++ [("m", toJson impl.toString), ("ma", Json.arr arguments)]
+  unless found.structures.isEmpty do fields := fields ++ [("i", Json.arr found.structures)]
+  unless found.arguments.isEmpty do fields := fields ++ [("a", Json.arr found.arguments)]
   return some (Json.mkObj fields)
 
 def internLink (link : Json) : M Nat := do
@@ -230,8 +251,9 @@ partial def mentions (links : Array Json) (name : String) : Json → Bool
 
 mutual
 
-/-- Text is a string, linked text is `[link, piece, ...]`, a sequence is `[-1, piece, ...]`, and a
-structure chosen by hand is `[-2, piece, ...]`. -/
+/-- Text is a string, linked text is `[link, piece, ...]`, a sequence is `[-1, piece, ...]`, a
+structure chosen by hand is `[-2, piece, ...]`, and an occurrence of the parameter number `i` of the
+definition being printed is `[-3, i, piece]`. -/
 partial def encode (root : Expr) (inType : Bool) (infos : SubExpr.PosMap Elab.Info) :
     TaggedText (Nat × Nat) → M Json
   | .text s => return toJson s
@@ -244,6 +266,9 @@ partial def encode (root : Expr) (inType : Bool) (infos : SubExpr.PosMap Elab.In
       | _ => none
     let inner ← encode root inType infos inner
     let some info := info? | return inner
+    if let .fvar id := info.expr.consumeMData then
+      if let some i := (← get).parameters.idxOf? id then
+        return Json.arr #[toJson (-3 : Int), toJson i, inner]
     let some link ← linkFor root inType pos info | return inner
     let i ← internLink link
     let e := info.expr.consumeMData
@@ -359,7 +384,36 @@ def printBody (type value : Expr) : M Json := do
     | .forallE n _ tb bi, .lam m d vb _ =>
       .lam (if n.hasMacroScopes then m else n) d (rename tb vb) bi
     | _, v => v
-  lambdaBoundedTelescope (rename type value) arity fun _ body => printExpr body
+  lambdaBoundedTelescope (rename type value) arity fun parameters body => do
+    modify fun s => { s with parameters := parameters.map (·.fvarId!) }
+    printExpr body
+
+/-- The parameters of a constant: name, type and the way an argument is supplied. The kind is `e` when
+it is written by the user, `i` when Lean infers it from the other arguments and `c` when Lean looks up a
+structure on a type. A parameter that is a hypothesis is marked. A parameter without a name in the type
+takes the one used in the body. -/
+def printParameters (info : ConstantInfo) : MetaM (Array Json) := do
+  let rec names : Expr → List Name
+    | .lam n _ b _ => n :: names b
+    | .mdata _ b => names b
+    | _ => []
+  let inBody := match info with
+    | .defnInfo d => (names d.value).toArray
+    | _ => #[]
+  forallBoundedTelescope info.type info.type.getForallBinderNames.length fun parameters _ => do
+    let mut out := #[]
+    for h : i in [0:parameters.size] do
+      let decl ← parameters[i].fvarId!.getDecl
+      let named := [some decl.userName, inBody[i]?].filterMap id |>.filter fun n =>
+        !n.hasMacroScopes && !n.isAnonymous
+      let type := decl.type.cleanupAnnotations
+      out := out.push <| Json.mkObj <|
+        (named.head?.map fun n => ("n", toJson n.toString)).toList
+        ++ [("t", toJson ((← PrettyPrinter.ppExpr type).pretty 1000))]
+        ++ (if decl.binderInfo.isInstImplicit then [("k", toJson "c")]
+            else if decl.binderInfo.isExplicit then [] else [("k", toJson "i")])
+        ++ (if ← Meta.isProp type then [("p", toJson true)] else [])
+    return out
 
 def docOf (name : Name) : MetaM (List (String × Json)) := do
   match ← findDocString? (← getEnv) name with
@@ -371,12 +425,13 @@ def printFields (info : InductiveVal) : M (Array Json) := do
   let env ← getEnv
   let ctor ← getConstInfoCtor info.ctors.head!
   let parents := ((getStructureInfo? env info.name).map (·.parentInfo)).getD #[]
-  forallBoundedTelescope ctor.type info.numParams fun _ type =>
+  forallBoundedTelescope ctor.type info.numParams fun parameters type => do
+    modify fun s => { s with parameters := parameters.map (·.fvarId!) }
     forallTelescope type fun fields _ => do
       let mut out := #[]
       for field in fields do
         let decl ← field.fvarId!.getDecl
-        let proj := info.name ++ decl.userName
+        let proj := info.name ++ decl.userName.eraseMacroScopes
         let isParent := parents.any (·.projFn == proj)
         let type := decl.type.cleanupAnnotations
         let isProof ← Meta.isProp type
@@ -454,6 +509,9 @@ def exportConstant (libraries : Array Name) (info : ConstantInfo) : M Json := do
   let result ← withTheReader Core.Context (fun c => { c with
       currNamespace := ns, openDecls := openNamespaces.map (.simple · []) }) do
     let mut out : List (String × Json) := [("sig", ← printSignature name)]
+    unless kind == "theorem" do
+      let parameters ← printParameters info
+      unless parameters.isEmpty do out := out ++ [("params", Json.arr parameters)]
     match info with
     | .defnInfo d =>
       if kind != "field" then

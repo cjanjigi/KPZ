@@ -32,6 +32,7 @@ const libraryShards = 64;
 function parseSections(file, fields) {
   const sections = new Map();
   for (const block of readFileSync(file, 'utf8').split(/^## /m).slice(1)) {
+    if (block.startsWith('Arguments\n')) continue;
     const name = block.match(/^`([^`]+)`/)?.[1];
     if (!name) throw new Error(`${file}: a section has no Lean name: ${block.slice(0, 60)}`);
     if (sections.has(name)) throw new Error(`${file}: two sections for ${name}`);
@@ -42,6 +43,30 @@ function parseSections(file, fields) {
     sections.set(name, entry);
   }
   return sections;
+}
+
+/** Lines "- `key`: text" as a map. */
+const argumentLines = text => new Map([...(text ?? '').matchAll(/^- `([^`]+)`: (.+)$/gm)].map(match => [match[1], match[2].trim()]));
+
+/** The arguments that have the same role in every definition of a paper, listed as "- `name : type`: text". */
+const commonArguments = file => argumentLines(readFileSync(file, 'utf8').split(/^## /m).find(block => block.startsWith('Arguments\n')));
+
+/** Words for the arguments that a user of the definition writes, by position. A definition can describe an
+    argument itself, by its name or, if it has none, by its place among the written arguments. */
+function describeArguments(record, own, common) {
+  const words = {}, used = new Set();
+  let place = 0;
+  (record.params ?? []).forEach((parameter, index) => {
+    if (parameter.k) return;
+    place++;
+    const key = parameter.n ?? String(place);
+    if (own.has(key)) used.add(key);
+    const text = own.get(key) ?? common.get(`${parameter.n} : ${parameter.t}`);
+    if (text) words[index] = text;
+    else if (!parameter.p) throw new Error(`${record.name}: the argument ${key} : ${parameter.t} is not described`);
+  });
+  for (const key of own.keys()) if (!used.has(key)) throw new Error(`${record.name} has no argument ${key}`);
+  return words;
 }
 
 /** Labels such as "Theorem 2.13" in a "Paper" field. Text after "Compare" is only a pointer. */
@@ -85,6 +110,7 @@ function linkedDeclaration({ label, url }) {
 function readPaper(slug) {
   const theorems = parseSections(at('docs/statements', `${slug}.md`), ['paper', 'title', 'statement']);
   const meanings = parseSections(at('docs/statements', `${slug}-definitions.md`), ['name', 'meaning']);
+  const common = commonArguments(at('docs/statements', `${slug}-definitions.md`));
   const map = readJson(at('docs/graphs/paper-results', `${slug}.json`));
   const modules = new Set(), results = {};
   const byLabel = new Map(map.results.map(result => [result.label, result.id]));
@@ -109,7 +135,7 @@ function readPaper(slug) {
     results[id].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity) || 0);
     if (!results[id].length) delete results[id];
   }
-  return { slug, theorems, meanings, modules, results, unnumbered };
+  return { slug, theorems, meanings, common, modules, results, unnumbered };
 }
 
 /* ---------- Lean export ---------- */
@@ -141,9 +167,15 @@ function shardOf(name) {
   return hash % libraryShards;
 }
 
+const proofName = /[^\s()⟨⟩,]*\._proof_\d+[✝¹²³⁴⁵⁶⁷⁸⁹⁰]*/g;
+/** Long arguments are functions or sets that the reader sees in full in the text itself. */
+const shortened = text => text.length > 240 ? `${text.slice(0, 239)}…` : text;
+const argumentText = argument => argument === 0 ? 0 : shortened(argument.replaceAll(proofName, '⋯'));
+
 /** Private names carry a dagger and side conditions proved by a tactic have generated names. */
 function tidy(piece, links) {
-  if (typeof piece === 'string') return piece.replaceAll(/[^\s()⟨⟩,]*\._proof_\d+[✝¹²³⁴⁵⁶⁷⁸⁹⁰]*/g, '⋯');
+  if (typeof piece === 'string') return piece.replaceAll(proofName, '⋯');
+  if (piece[0] === -3) return [-3, piece[1], tidy(piece[2], links)];
   const [link, ...pieces] = piece;
   return [link, ...pieces.map(inner => {
     const text = tidy(inner, links);
@@ -158,7 +190,8 @@ function loadRecords(text) {
     record.links = record.links.map(link => {
       if (!records.has(link.c)) return 0;
       const kept = { c: link.c };
-      if (link.m && records.has(link.m)) kept.m = link.m;
+      if (link.a) kept.a = link.a.map(argumentText);
+      if (link.m && records.has(link.m)) { kept.m = link.m; if (link.ma?.length) kept.ma = link.ma.map(argumentText); }
       const structures = (link.i ?? []).map(([type, ...names]) => [type, ...names.filter(name => records.has(name))]).filter(entry => entry.length > 1);
       if (structures.length) kept.i = structures;
       return kept;
@@ -214,7 +247,11 @@ function paperData(paper, records) {
     };
   }
   const meanings = {};
-  for (const [name, entry] of paper.meanings) if (declarations[name]) meanings[name] = entry;
+  for (const [name, { arguments: own, ...entry }] of paper.meanings) {
+    if (!declarations[name]) continue;
+    const words = describeArguments(records.get(name), argumentLines(own), paper.common);
+    meanings[name] = Object.keys(words).length ? { ...entry, arguments: words } : entry;
+  }
   return { slug: paper.slug, results: paper.results, unnumbered: paper.unnumbered, theorems, meanings, declarations };
 }
 

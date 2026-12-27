@@ -44,12 +44,31 @@
 .st-card h4 { margin: 1px 0 0; font-size: 14.5px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
 .st-kind { color: var(--muted); font-size: 11.5px; }
 .st-close { font-size: 12px; padding: 3px 8px; flex: none; }
-.st-card .st-prose { font-size: 14px; }
+.st-card .st-prose { font-size: 14px; overflow-x: auto; overflow-y: hidden; }
 .st-local { font-size: 13px; background: #fff; border: 1px solid #e0e6e3; border-radius: 6px; padding: 8px 11px; margin-bottom: 9px; }
 .reading-panel .st-local p { margin: 0 0 4px; }
 .st-local summary { cursor: pointer; }
 .st-local ul { margin: 6px 0 2px; padding-left: 18px; }
 .st-local li { margin-bottom: 4px; }
+/* What each argument of a definition stands for. */
+.st-reading { margin-bottom: 10px; }
+.reading-panel p.st-pattern { margin: 0 0 5px; font-size: 13px; }
+.st-arguments-scroll { overflow-x: auto; }
+.st-arguments { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; border: 1px solid #e0e6e3; }
+.st-arguments th, .st-arguments td { text-align: left; vertical-align: top; padding: 5px 9px; border-top: 1px solid #e8edea; font-weight: 400; line-height: 1.45; }
+.st-arguments thead th { color: var(--muted); font-size: 11.5px; border-top: 0; }
+.st-arguments tbody th { white-space: nowrap; }
+.st-arguments tbody th code { font-weight: 700; }
+.st-arguments code { font-size: 12px; overflow-wrap: anywhere; }
+.st-arguments .st-type { color: var(--muted); }
+.st-described .st-type { margin-left: 5px; }
+.st-arguments thead th { overflow-wrap: anywhere; }
+.st-arguments thead th:last-child { min-width: 11em; }
+.st-reading details { margin-top: 7px; font-size: 13px; }
+.st-reading summary { cursor: pointer; margin-bottom: 5px; }
+.st-param { border-bottom: 1px dotted #9aa9a2; }
+.st-marked { background: #fdeec9; }
+.st-list > .st-arguments { margin-top: 8px; }
 .st-chip { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; text-align: left; }
 .st-chip.st-active { border-color: #ba873c; }
 .st-list { margin: 10px 0 0; }
@@ -63,6 +82,16 @@
 .reading-panel .st-error { color: #854537; }
 .st-tip { position: fixed; z-index: 40; max-width: min(430px, calc(100vw - 16px)); background: #22302c; color: #f5f8f6; border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; pointer-events: none; }
 .st-tip code { display: block; font-size: 11.5px; color: #bfe0d2; overflow-wrap: anywhere; }
+
+/* On a narrow screen the parts of a row stand below each other. */
+@container (max-width: 520px) {
+  .st-arguments thead { display: none; }
+  .st-arguments tr { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); border-top: 1px solid #e8edea; padding: 4px 0; }
+  .st-arguments th, .st-arguments td { border-top: 0; padding: 1px 8px; }
+  .st-arguments tbody th { white-space: normal; }
+  .st-arguments td { grid-column: 2; }
+  .st-arguments td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
 
 /* Side by side when there is room. */
 @container (min-width: 940px) {
