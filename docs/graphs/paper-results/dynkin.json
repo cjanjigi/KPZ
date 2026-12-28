@@ -101,8 +101,24 @@
         "scope": "Core definitions for barycentres, convex classes, extreme points, simplexes and measure-class field equivalence. For the all-probabilities examples, the point-mass and simplex direction uses countable generation, with more general zero–one probability statements available separately.",
         "links": [
           {
-            "label": "Reading definitions",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean"
+            "label": "Barycentre",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L44"
+          },
+          {
+            "label": "Extreme point",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L52"
+          },
+          {
+            "label": "Convex class",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L70"
+          },
+          {
+            "label": "Simplex",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L75"
+          },
+          {
+            "label": "Isomorphism",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L88"
           },
           {
             "label": "Simplex of all probabilities",

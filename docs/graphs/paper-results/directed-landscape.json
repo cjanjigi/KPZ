@@ -295,8 +295,8 @@
         "scope": "Proved weak convergence of the rescaled Brownian melon to a strictly ordered law on the countable product of continuous path spaces.",
         "links": [
           {
-            "label": "CHActualAiryPathLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean"
+            "label": "Brownian melon path limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/CHActualAiryPathLimit.lean#L343"
           }
         ]
       }
@@ -507,8 +507,8 @@
         "scope": "Proved existence of the least and greatest optimizers in jump-time coordinates.",
         "links": [
           {
-            "label": "FiniteExtremalGeodesics",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesics.lean"
+            "label": "Extremal optimizers",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesics.lean#L77"
           }
         ]
       }
@@ -523,8 +523,16 @@
         "scope": "Proved monotonicity in the endpoints and continuity under one-sided approach in jump-time coordinates.",
         "links": [
           {
-            "label": "FiniteExtremalGeodesicContinuity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesicContinuity.lean"
+            "label": "Monotonicity",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesicContinuity.lean#L35"
+          },
+          {
+            "label": "Continuity from above",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesicContinuity.lean#L201"
+          },
+          {
+            "label": "Continuity from below",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/FiniteExtremalGeodesicContinuity.lean#L233"
           }
         ]
       }
@@ -704,7 +712,7 @@
           },
           {
             "label": "Rescaled Brownian law",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/RescaledBrownianReverseFirstPassageLaw.lean"
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/RescaledBrownianReverseFirstPassageLaw.lean#L265"
           }
         ]
       }
@@ -859,8 +867,8 @@
         "scope": "Proved the deterministic upper and lower passage bounds.",
         "links": [
           {
-            "label": "AiryLastPassageSubadditivity",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryLastPassageSubadditivity.lean"
+            "label": "Passage bounds for a sum",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AiryLastPassageSubadditivity.lean#L67"
           }
         ]
       }
@@ -879,8 +887,8 @@
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonJumpCompactWired.lean"
           },
           {
-            "label": "BrownianMelonJumpTightnessWired",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonJumpTightnessWired.lean"
+            "label": "Tightness at fixed rank",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonJumpTightnessWired.lean#L48"
           }
         ]
       }
@@ -895,8 +903,8 @@
         "scope": "Proved the iterated limit for the nearby-start path nonintersection probability.",
         "links": [
           {
-            "label": "BrownianMelonClosePathLimitWired",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonClosePathLimitWired.lean"
+            "label": "Iterated limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/BrownianMelonClosePathLimitWired.lean#L71"
           }
         ]
       }
@@ -1003,8 +1011,8 @@
             "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/HeadlineSheetSymmetriesWired.lean"
           },
           {
-            "label": "AirySheetQuadrangleLimit",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetQuadrangleLimit.lean"
+            "label": "Quadrangle inequality in the limit",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetQuadrangleLimit.lean#L179"
           }
         ]
       }
@@ -1131,12 +1139,12 @@
         "scope": "Proved existence and uniqueness of the dyadic landscape law from the Airy sheet composition law.",
         "links": [
           {
-            "label": "ContinuumDyadicLandscapeExistence",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/ContinuumDyadicLandscapeExistence.lean"
+            "label": "Existence and uniqueness of the dyadic law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/ContinuumDyadicLandscapeExistence.lean#L562"
           },
           {
-            "label": "AirySheetActualMetricLaw",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetActualMetricLaw.lean"
+            "label": "Metric composition law of the Airy sheet",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/AirySheetActualMetricLaw.lean#L140"
           }
         ]
       }
@@ -1151,8 +1159,8 @@
         "scope": "The landscape proof uses spatial and temporal dyadic edge estimates on compact boxes. The shear-aligned tail for all dyadic point pairs remains outside this result.",
         "links": [
           {
-            "label": "ContinuumDyadicCompactEdgeTails",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/ContinuumDyadicCompactEdgeTails.lean"
+            "label": "Dyadic tails on compact boxes",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/PathLaws/LastPassage/ContinuumDyadicCompactEdgeTails.lean#L57"
           },
           {
             "label": "HeadlineDyadicEdgeLawWired",

@@ -1,28 +1,34 @@
-/* Build the data behind the "Statement" part of the paper maps.
+/* Build the data behind the statements in the paper maps and behind the reading guides.
 
    Inputs
-   - docs/statements/PAPER.md              plain-text statements, one section per Lean theorem
-   - docs/statements/PAPER-definitions.md  plain-text meanings, one section per Lean definition
    - docs/graphs/paper-results/PAPER.json  results and their Lean links (build-paper-maps.mjs)
    - the compiled Lean library, read by scripts/export-statements.lean
+   - docs/statements/PAPER.md              optional plain-text statements, one section per Lean theorem
+   - docs/statements/PAPER-definitions.md  optional names, meanings and notation of Lean definitions
+   - scripts/reading/                      wording of Mathlib notions, conventions of Lean, guides
 
    Outputs
-   - docs/graphs/statements/PAPER.json     statements and the project definitions they use
+   - docs/graphs/statements/PAPER.json     statements, guides and the project definitions they use
    - docs/graphs/library/NN.json           Mathlib and core Lean definitions, shared by all papers
 
    Usage
      node scripts/build-statements.mjs                 build the linked modules first with `lake build`
+     node scripts/build-statements.mjs --jobs N        use N processes for the export
+     node scripts/build-statements.mjs --save FILE     keep the export for later use
      node scripts/build-statements.mjs --export FILE   reuse an earlier export
      node scripts/build-statements.mjs --check         compare with the files in the repository */
 
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conventions, createGuides } from './reading/guide.mjs';
+import { collectMetadata } from './reading/metadata.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...parts) => path.join(root, ...parts);
+const option = name => { const place = process.argv.indexOf(name); return place > 0 ? process.argv[place + 1] : undefined; };
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const libraryShards = 64;
 
@@ -31,6 +37,7 @@ const libraryShards = 64;
 /** Sections `## \`Lean.name\`` whose fields start with a bold label such as `**Title.**`. */
 function parseSections(file, fields) {
   const sections = new Map();
+  if (!existsSync(file)) return sections;
   for (const block of readFileSync(file, 'utf8').split(/^## /m).slice(1)) {
     if (block.startsWith('Arguments\n')) continue;
     const name = block.match(/^`([^`]+)`/)?.[1];
@@ -49,11 +56,11 @@ function parseSections(file, fields) {
 const argumentLines = text => new Map([...(text ?? '').matchAll(/^- `([^`]+)`: (.+)$/gm)].map(match => [match[1], match[2].trim()]));
 
 /** The arguments that have the same role in every definition of a paper, listed as "- `name : type`: text". */
-const commonArguments = file => argumentLines(readFileSync(file, 'utf8').split(/^## /m).find(block => block.startsWith('Arguments\n')));
+const commonArguments = file => !existsSync(file) ? new Map() : argumentLines(readFileSync(file, 'utf8').split(/^## /m).find(block => block.startsWith('Arguments\n')));
 
 /** Words for the arguments that a user of the definition writes, by position. A definition can describe an
     argument itself, by its name or, if it has none, by its place among the written arguments. */
-function describeArguments(record, own, common) {
+function describeArguments(record, own, common, complete) {
   const words = {}, used = new Set();
   let place = 0;
   (record.params ?? []).forEach((parameter, index) => {
@@ -63,7 +70,7 @@ function describeArguments(record, own, common) {
     if (own.has(key)) used.add(key);
     const text = own.get(key) ?? common.get(`${parameter.n} : ${parameter.t}`);
     if (text) words[index] = text;
-    else if (!parameter.p) throw new Error(`${record.name}: the argument ${key} : ${parameter.t} is not described`);
+    else if (complete && !parameter.p) throw new Error(`${record.name}: the argument ${key} : ${parameter.t} is not described`);
   });
   for (const key of own.keys()) if (!used.has(key)) throw new Error(`${record.name} has no argument ${key}`);
   return words;
@@ -77,50 +84,46 @@ function resultLabels(text) {
 
 /* ---------- Lean links of the paper maps ---------- */
 
-const declaration = /^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|public|nonrec)\s+)*(?:theorem|lemma|def|abbrev|structure|class|inductive)\s+([^\s:({\[]+)/;
-const sourceDeclarations = new Map();
-function declarationsIn(file) {
-  if (!sourceDeclarations.has(file)) {
-    const namespaces = [], found = [];
-    readFileSync(at(file), 'utf8').split('\n').forEach((line, index) => {
-      const opened = line.match(/^namespace (\S+)/), closed = line.match(/^end (\S+)/), declared = line.match(declaration);
-      if (opened) namespaces.push(opened[1]);
-      else if (closed && namespaces.at(-1) === closed[1]) namespaces.pop();
-      else if (declared) found.push({ line: index + 1, name: [...namespaces, declared[1]].join('.') });
-    });
-    sourceDeclarations.set(file, found);
-  }
-  return sourceDeclarations.get(file);
-}
-
-/** The declaration behind a coverage link: the one at its line, the one it names, or the only one. */
-function linkedDeclaration({ label, url }) {
-  const match = url.match(/\/blob\/main\/(.+\.lean)(?:#L(\d+))?/);
+/** What a coverage link points at, in the form that the exporter reads: `Module:line`, or `Module:name` for a
+    link without a line. */
+function linkedPlace({ label, url }) {
+  const match = url.match(/\/blob\/main\/(.+)\.lean(?:#L(\d+))?/);
   if (!match) return null;
-  const [, file, line] = match;
-  const found = declarationsIn(file);
-  const target = line
-    ? found.find(d => d.line >= Number(line) && d.line <= Number(line) + 3) ?? found.findLast(d => d.line <= Number(line))
-    : found.find(d => d.name === label || d.name.endsWith(`.${label}`)) ?? (found.length === 1 ? found[0] : null);
-  if (!target) throw new Error(`No declaration found for the link "${label}" to ${url}`);
-  return { name: target.name, module: file.replace(/\.lean$/, '').replaceAll('/', '.') };
+  const module = match[1].replaceAll('/', '.');
+  return { module, place: `${module}:${match[2] ?? (/^\S+$/.test(label) ? label : '')}` };
 }
 
 /** Everything a paper needs from Lean: result → declarations, and the modules to import. */
 function readPaper(slug) {
   const theorems = parseSections(at('docs/statements', `${slug}.md`), ['paper', 'title', 'statement']);
-  const meanings = parseSections(at('docs/statements', `${slug}-definitions.md`), ['name', 'meaning']);
+  const meanings = parseSections(at('docs/statements', `${slug}-definitions.md`), []);
   const common = commonArguments(at('docs/statements', `${slug}-definitions.md`));
   const map = readJson(at('docs/graphs/paper-results', `${slug}.json`));
-  const modules = new Set(), results = {};
+  const modules = new Set(), links = {};
   const byLabel = new Map(map.results.map(result => [result.label, result.id]));
   for (const result of map.results) {
-    results[result.id] = [];
+    links[result.id] = [];
     for (const link of result.coverage.links) {
-      const target = linkedDeclaration(link);
+      const target = linkedPlace(link);
       if (!target) continue;
       modules.add(target.module);
-      if (!results[result.id].includes(target.name)) results[result.id].push(target.name);
+      if (!links[result.id].includes(target.place)) links[result.id].push(target.place);
+    }
+  }
+  return { slug, title: map.title, byLabel, theorems, meanings, common, modules, links };
+}
+
+/** The declarations behind the results of a paper, once the exporter has found the declaration of each link. */
+function resolveLinks(paper, found) {
+  const { theorems, byLabel } = paper, results = {}, files = {};
+  for (const [id, places] of Object.entries(paper.links)) {
+    results[id] = [];
+    for (const place of places) {
+      const name = found.get(place);
+      if (name === undefined) throw new Error(`The export has no entry for ${place}. Run it again.`);
+      // A link to a whole file does not say which declaration states the result.
+      if (!name) (files[id] ??= []).push(`${place.split(':')[0].replaceAll('.', '/')}.lean`);
+      else if (!results[id].includes(name)) results[id].push(name);
     }
   }
   const unnumbered = [];
@@ -135,22 +138,27 @@ function readPaper(slug) {
     results[id].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity) || 0);
     if (!results[id].length) delete results[id];
   }
-  return { slug, theorems, meanings, common, modules, results, unnumbered };
+  return { ...paper, results, files, unnumbered };
 }
 
 /* ---------- Lean export ---------- */
 
-function exportFromLean(papers) {
-  const folder = mkdtempSync(path.join(tmpdir(), 'kpz-statements-'));
+/** Run the exporter, split over a few processes. Each of them needs about 4 GB of memory. */
+async function exportFromLean(papers) {
+  const folder = mkdtempSync(path.join(tmpdir(), 'lean-statements-'));
   try {
-    const roots = path.join(folder, 'roots.txt'), output = path.join(folder, 'export.jsonl');
-    const names = new Set(papers.flatMap(paper => [...paper.theorems.keys(), ...Object.values(paper.results).flat()]));
+    const roots = path.join(folder, 'roots.txt');
+    const names = new Set(papers.flatMap(paper => [...paper.theorems.keys(), ...Object.values(paper.links).flat()]));
     const modules = new Set(papers.flatMap(paper => [...paper.modules]));
     writeFileSync(roots, [...names].join('\n') + '\n');
-    const run = spawnSync('lake', ['env', 'lean', '--run', at('scripts/export-statements.lean'), roots, output, ...modules],
-      { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] });
-    if (run.status !== 0) throw new Error('The Lean export failed. Build the linked modules with `lake build` first.');
-    return readFileSync(output, 'utf8');
+    const count = Math.max(1, Number(option('--jobs') ?? Math.min(4, Math.floor(availableParallelism() / 2))));
+    const outputs = Array.from({ length: count }, (_, index) => path.join(folder, `export-${index}.jsonl`));
+    await Promise.all(outputs.map((output, index) => new Promise((resolve, reject) => {
+      const run = spawn('lake', ['env', 'lean', '--run', at('scripts/export-statements.lean'), roots, output, ...modules],
+        { cwd: root, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, EXPORT_PART: `${index}/${count}` } });
+      run.on('close', code => code === 0 ? resolve() : reject(new Error('The Lean export failed. Build the linked modules with `lake build` first.')));
+    })));
+    return outputs.map(output => readFileSync(output, 'utf8')).join('');
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }
 
@@ -184,7 +192,9 @@ function tidy(piece, links) {
 }
 
 function loadRecords(text) {
-  const records = new Map(text.trim().split('\n').map(line => JSON.parse(line)).map(record => [record.name, record]));
+  const lines = text.trim().split('\n').map(line => JSON.parse(line));
+  const found = new Map(lines.filter(line => line.root).map(line => [line.root, line.found]));
+  const records = new Map(lines.filter(line => !line.root).map(record => [record.name, record]));
   for (const record of records.values()) {
     // Keep only links that lead somewhere.
     record.links = record.links.map(link => {
@@ -204,7 +214,7 @@ function loadRecords(text) {
       if (!allowedAxioms.has(axiom)) throw new Error(`${record.name} depends on the axiom ${axiom}`);
     }
   }
-  return records;
+  return { records, found };
 }
 
 /** Definitions reached from `name`, each after the definitions it uses. */
@@ -223,15 +233,19 @@ function dependencyOrder(records, name) {
 }
 
 /** Constructors, fields and compiler-generated helpers are explained by the type or definition around them. */
-const isHelper = record => ['constructor', 'field', 'recursor'].includes(record.kind) || /\.(match_\d+|_|proof_)/.test(record.name) || record.name.includes('._@.');
+const isHelper = record => ['constructor', 'field', 'recursor'].includes(record.kind) || /\.(match_\d+|_|proof_)|\.(casesOn|recOn|rec|below|brecOn|noConfusion|noConfusionType|ctorIdx|toCtorIdx)$/.test(record.name) || record.name.includes('._@.');
 
-function paperData(paper, records) {
+function paperData(paper, records, guides, about, common) {
   const theorems = {}, declarations = {};
   const names = new Set([...paper.theorems.keys(), ...Object.values(paper.results).flat()]);
   const add = name => {
     const record = records.get(name);
     if (!isProject(record) || declarations[name]) return;
-    const { uses, ...kept } = record;
+    const { uses, outline, term, parts, behind, ...kept } = record;
+    if (!isHelper(record)) {
+      if (about.has(name)) kept.metadata = Object.keys(about.get(name));
+      kept.guide = record.kind === 'theorem' ? guides.statementGuide(record) : guides.definitionGuide(record);
+    }
     declarations[name] = kept;
   };
   for (const name of names) {
@@ -247,12 +261,12 @@ function paperData(paper, records) {
     };
   }
   const meanings = {};
-  for (const [name, { arguments: own, ...entry }] of paper.meanings) {
-    if (!declarations[name]) continue;
-    const words = describeArguments(records.get(name), argumentLines(own), paper.common);
+  for (const [name, { arguments: own, notation, reads, ...entry }] of about) {
+    if (!declarations[name] || !entry.name && !entry.meaning && !entry.example && !own) continue;
+    const words = describeArguments(records.get(name), argumentLines(own), common, Boolean(entry.meaning) && !entry.like);
     meanings[name] = Object.keys(words).length ? { ...entry, arguments: words } : entry;
   }
-  return { slug: paper.slug, results: paper.results, unnumbered: paper.unnumbered, theorems, meanings, declarations };
+  return { slug: paper.slug, title: paper.title, results: paper.results, files: paper.files, unnumbered: paper.unnumbered, theorems, meanings, declarations };
 }
 
 function sourceLocations() {
@@ -263,7 +277,7 @@ function sourceLocations() {
     Mathlib: `https://github.com/leanprover-community/mathlib4/blob/${packages.mathlib}/`,
     Batteries: `https://github.com/leanprover-community/batteries/blob/${packages.batteries}/`,
     Init: core, Std: core, Lean: core,
-    project: 'https://github.com/cjanjigi/KPZ/blob/main/',
+    project: `${readJson(at('docs/repository.json')).repository}/blob/main/`,
   };
 }
 
@@ -283,18 +297,29 @@ function save(files) {
   for (const [file, content] of files) writeFileSync(at(file), content);
 }
 
-function main() {
-  const slugs = readdirSync(at('docs/statements')).filter(file => file.endsWith('-definitions.md')).map(file => file.replace('-definitions.md', ''));
-  const papers = slugs.map(readPaper);
-  const given = process.argv.indexOf('--export');
-  const records = loadRecords(given > 0 ? readFileSync(process.argv[given + 1], 'utf8') : exportFromLean(papers));
+async function main() {
+  const slugs = readdirSync(at('docs/graphs/paper-results')).filter(file => file.endsWith('.json')).map(file => file.replace('.json', ''));
+  const read = slugs.map(readPaper);
+  const exported = option('--export') ? readFileSync(option('--export'), 'utf8') : await exportFromLean(read);
+  if (option('--save')) writeFileSync(option('--save'), exported);
+  const { records, found } = loadRecords(exported);
+  const papers = read.map(paper => resolveLinks(paper, found));
   const files = new Map();
   const sources = sourceLocations();
+  const { about, notation } = collectMetadata({ records, isProject, sections: new Map(papers.flatMap(paper => [...paper.meanings])) });
+  const common = new Map(papers.flatMap(paper => [...paper.common]));
+  const guides = createGuides({ records, notation, isProject, isHelper });
   for (const paper of papers) {
-    const data = { sources, libraryShards, ...paperData(paper, records) };
+    const data = { sources, libraryShards, conventions, ...paperData(paper, records, guides, about, common) };
     files.set(`docs/graphs/statements/${paper.slug}.json`, JSON.stringify(data) + '\n');
     const missing = Object.keys(data.declarations).filter(name => data.theorems[name]?.statement === undefined && !data.meanings[name] && !isHelper(records.get(name)));
-    console.log(`${paper.slug}: ${paper.theorems.size} plain-text statements, ${Object.keys(data.theorems).length} Lean statements, ${Object.keys(data.meanings).length} definitions explained, ${missing.length} declarations without plain text`);
+    console.log(`${paper.slug}: ${Object.keys(data.theorems).length} Lean statements, ${paper.theorems.size} with a plain-text version, ${Object.keys(data.meanings).length} of ${Object.keys(data.meanings).length + missing.length} definitions explained`);
+  }
+  const omitted = [...guides.verbaliser.omitted].map(([name, places]) => `${name} (argument ${[...places].join(', ')})`);
+  if (omitted.length) throw new Error(`scripts/reading/phrases.json: these templates leave out an argument: ${omitted.join('; ')}`);
+  for (const record of records.values()) {
+    const lost = isProject(record) && !isHelper(record) ? guides.lostIn(record) : [];
+    if (lost.length) throw new Error(`The wording of ${record.name} does not show ${lost.join(', ')} everywhere. Correct the template, or scripts/reading/verbalise.mjs.`);
   }
   const shards = Array.from({ length: libraryShards }, () => ({}));
   let count = 0;
@@ -308,4 +333,4 @@ function main() {
   console.log(`library: ${count} definitions in ${libraryShards} files`);
 }
 
-main();
+await main();

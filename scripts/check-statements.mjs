@@ -4,7 +4,9 @@
    2. Where the source names a structure by hand, as in `Measurable[m] f` or `@Continuous _ _ t t' f`,
       the exported text shows it. Lean's printer leaves such arguments out, and with them part of the
       mathematical content, so scripts/export-statements.lean adds them back.
-   3. Every parameter marked in the text of a definition is one of its recorded parameters. */
+   3. Every parameter marked in the text of a definition is one of its recorded parameters.
+   4. Every linked declaration and every definition below it has a reading guide, and every coverage link
+      to a Lean file leads to one declaration. */
 
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -46,18 +48,31 @@ function sourceText(record) {
 }
 const byHand = /\b(?:Measurable|StronglyMeasurable|AEStronglyMeasurable|MeasurableSet|Continuous|IsOpen|IsClosed)\[|@(?:[A-Za-z]\w*\.)*(?:Measurable|StronglyMeasurable|Continuous|MeasurableSet|IsOpen|MeasurePreserving|IsStronglyMixing|Tendsto|nhds)\b/;
 
+/** The name of the only structure of its type, as `m` in `[m : MeasurableSpace Ω]`, adds no information. */
+function withoutOnlyStructures(record) {
+  let text = sourceText(record);
+  for (const { n, t, k } of record.params ?? []) if (k === 'c' && n && record.params.filter(other => other.t === t).length === 1) text = text.replaceAll(`[${n}]`, '');
+  return text;
+}
+
 let statements = 0, compared = 0;
 for (const file of readdirSync(at('docs/graphs/statements'))) {
   const data = readJson(`docs/graphs/statements/${file}`);
   const lookup = name => data.declarations[name] ?? library.get(name);
   for (const record of Object.values(data.declarations)) {
     checkRecord(record, lookup);
-    if (record.lines && !['field', 'constructor', 'recursor'].includes(record.kind) && byHand.test(sourceText(record))) {
+    if (record.lines && !['field', 'constructor', 'recursor'].includes(record.kind) && byHand.test(withoutOnlyStructures(record))) {
       compared++;
       if (!pieces(record).some(chosen)) problems.push(`${record.name}: the source names a structure by hand and the exported text does not show it`);
     }
   }
   statements += Object.keys(data.theorems).length;
+  for (const [name, entry] of Object.entries(data.theorems)) {
+    const { guide, kind } = data.declarations[name];
+    if (!guide || kind === 'theorem' && (!guide.conclusion || !guide.objects)) problems.push(`${name} has no reading guide`);
+    for (const other of entry.definitions) if (!data.declarations[other]?.guide) problems.push(`${other}, used by ${name}, has no guide`);
+  }
+  for (const id of Object.keys(data.files)) problems.push(`${file}: ${id} links to a whole file (${data.files[id].join(', ')}). Link to the declaration.`);
 }
 for (const record of library.values()) checkRecord(record, name => library.get(name));
 

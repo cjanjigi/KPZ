@@ -25,6 +25,21 @@ node scripts/serve-docs.mjs
 
 Open [the local viewer](http://127.0.0.1:4173/). It loads Cytoscape and MathJax from the CDN. The accessible result list and detailed connections also work when those scripts are unavailable. The `docs/` directory has a static landing page and can be served directly.
 
+## Reading guides
+
+Every result with a link to Lean has a reading guide, generated from the compiled statement. Select the result, then open one of its statements. *Reading view* uses the whole width of the page.
+
+1. **Objects.** What the statement quantifies over. A type defined here is followed by what it stands for, down to Mathlib.
+2. **Hypotheses**, in words next to the Lean text.
+3. **Conclusion**, in the order of the quantifiers. A note says what an exceptional null set can depend on.
+4. **Definitions** below the statement, each after the ones it uses. Select one to see its content, its arguments and its Lean text.
+5. **Conventions of Lean.** The places where Lean gives a value to an expression that has none in mathematics, for example $x/0=0$. Check that the case is excluded or that the value is intended.
+6. **Notions from Mathlib** that are used by name.
+
+To verify a statement, read its definitions first, in the order given, and compare each with the paper. Then compare the objects, hypotheses and conclusion with the printed statement, clause by clause. Look for a hypothesis that the paper does not have, a quantifier in another place, and an equality that holds only almost everywhere. Finally go through the conventions of Lean. The [errata](../errata.md) list the corrections to printed statements that the formalization uses.
+
+The wording is generated with one template for each notion and can be compared with the Lean text next to it. Definitions with a name and a notation from the paper are shown with them, and the others with their Lean names. [scripts/README.md](../../scripts/README.md) explains how the guides are made and how to add a notation.
+
 ## Statements and definitions
 
 For the Green's function paper, the result panel shows a plain-text statement of each theorem beside the Lean statement. Select a name or symbol in the Lean text to open its definition below it, and continue in the same way through this project, Mathlib and core Lean until only inductive types and axioms remain. **Reading view** gives the statement the full width of the page.
@@ -52,7 +67,7 @@ After imports or module paths change, regenerate and check the module map with `
 
 Use the [coverage key](../status.md) for status definitions and the [continuation guide](../continuation.md) to pick up open proof work.
 
-## Update the statements
+## Update the statements and reading guides
 
 Edit `docs/statements/PAPER.md` for theorems and `docs/statements/PAPER-definitions.md` for definitions. Each section starts with the Lean name. The **Paper** field links a theorem to its result in the map. The section **Arguments** at the top of the definitions file describes the arguments that have the same role everywhere, by name and type. A definition that uses a letter differently has its own **Arguments** field. An argument without a name is listed by its position. To add a paper, create the two files. After a change there or in the Lean sources, build the linked modules and regenerate the data.
 
@@ -62,4 +77,4 @@ node scripts/build-statements.mjs
 node scripts/check-statements.mjs
 ```
 
-The build stops if an argument of an explained definition is not described, if a theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, or if the value of an irreducible definition is not confirmed by the theorem that states it. The check follows every link and compares the σ-algebras and topologies named in the Lean sources with those shown.
+The build stops if a definition explained in these files has an argument that is not described, if a notation leaves out an argument, if a theorem depends on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, or if the value of an irreducible definition is not confirmed by the theorem that states it. The check follows every link and compares the σ-algebras and topologies named in the Lean sources with those shown.

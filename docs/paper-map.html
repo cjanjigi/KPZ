@@ -3,37 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper dependence map · KPZ</title>
+  <title>Paper dependence map</title>
   <link rel="stylesheet" href="assets/paper-map.css">
   <link rel="stylesheet" href="assets/statement-view.css">
   <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
   <script defer src="assets/statement-view.js"></script>
+  <script defer src="assets/reading-guide.js"></script>
   <script defer src="assets/paper-map.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#reading-panel">Skip to result details</a>
   <header class="page-header">
     <div class="header-line">
-      <a class="brand" href="https://github.com/cjanjigi/KPZ">KPZ</a>
+      <a class="brand" data-repository=""></a>
       <a href="import-map.html">Lean import map</a>
-      <a href="https://github.com/cjanjigi/KPZ/blob/main/docs/dependencies.md">Dependencies between papers</a>
-      <a id="guide-link" href="https://github.com/cjanjigi/KPZ#readme">Formalization guide</a>
+      <a data-repository="/blob/main/docs/dependencies.md">Dependencies between papers</a>
+      <a id="guide-link" data-repository="#readme">Formalization guide</a>
     </div>
     <label class="paper-picker" for="paper-select">Paper
-      <select id="paper-select">
-        <option value="directed-landscape">The directed landscape</option>
-        <option value="greens-cdrp">The Green’s function of the parabolic Anderson model and the continuum directed polymer</option>
-        <option value="kpz-ergodicity">Ergodicity and synchronization of the Kardar–Parisi–Zhang equation</option>
-        <option value="kpz-horizon">Jointly invariant measures for the Kardar–Parisi–Zhang equation</option>
-        <option value="brownian-invariance">Integration by parts and invariant measure for KPZ</option>
-        <option value="dynkin">Sufficient statistics and extreme points</option>
-        <option value="oconnell-toda">Directed polymers and the quantum Toda lattice</option>
-        <option value="corwin-hammond-airy">Brownian Gibbs property for Airy line ensembles</option>
-        <option value="corwin-hammond-kpz">KPZ line ensemble</option>
-        <option value="kpz-shocks">Viscous shock fluctuations in KPZ</option>
-      </select>
+      <select id="paper-select"></select>
     </label>
     <h1 id="paper-title">Paper dependence map</h1>
     <p id="paper-authors" class="authors"></p>
@@ -91,7 +81,7 @@
         </details>
       </aside>
     </div>
-    <p class="page-note">The result panel explains the scope of each linked theorem, the limitations of restricted results, and what remains open. <a href="https://github.com/cjanjigi/KPZ/blob/main/docs/status.md#reading-the-coverage-labels">Coverage labels and overview</a></p>
+    <p class="page-note">The result panel explains the scope of each linked theorem, the limitations of restricted results, and what remains open. <a data-repository="/blob/main/docs/status.md#reading-the-coverage-labels">Coverage labels and overview</a></p>
     <footer class="design-credit" id="graph-design-footnote">
       <p><a href="#graph-design-reference" aria-label="Back to graph title">1.</a> Interactive graph design adapted from Scott Armstrong’s <a href="https://scottnarmstrong.github.io/hcp-visual-paper/" target="_blank" rel="noopener noreferrer"><cite>Homogenization at a polynomial scale in high contrast</cite></a>.</p>
     </footer>

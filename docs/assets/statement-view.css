@@ -74,7 +74,7 @@
 .st-list { margin: 10px 0 0; }
 .st-list > summary { cursor: pointer; font-size: 13px; font-weight: 650; }
 .st-definitions { padding: 9px 0 0; }
-.st-definitions ol { margin: 0 0 10px; padding-left: 24px; font-size: 13px; }
+.st-definitions ol { margin: 0 0 10px; font-size: 13px; }
 .st-definitions li { margin-bottom: 3px; }
 .st-chip.st-row { font: inherit; border-color: transparent; background: transparent; padding: 2px 5px; }
 .st-chip.st-row:hover { background: #eaf4ee; }
@@ -82,6 +82,39 @@
 .reading-panel .st-error { color: #854537; }
 .st-tip { position: fixed; z-index: 40; max-width: min(430px, calc(100vw - 16px)); background: #22302c; color: #f5f8f6; border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; pointer-events: none; }
 .st-tip code { display: block; font-size: 11.5px; color: #bfe0d2; overflow-wrap: anywhere; }
+
+/* Reading guide: a bar that opens it, then words next to the Lean text that they describe. */
+.rg-holder { margin-top: 14px; }
+.rg-holder > summary { background: #eaf4ee; border-radius: 6px; padding: 9px 13px; font-size: 14px; }
+.rg-section { margin: 0 0 18px; }
+.rg-section > h4 { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; margin: 20px 0 5px; }
+.rg-step { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #e3efe9; color: #17614f; font-size: 11.5px; line-height: 20px; text-align: center; }
+.rg-count { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 8px; }
+.rg-line { padding: 2px 0 4px; }
+.rg-say { font-size: 14.5px; line-height: 1.6; overflow-x: auto; overflow-y: hidden; }
+.rg-objects td, .rg-events p { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.rg-label { display: inline-block; min-width: 1.9em; color: #17614f; font-size: 12px; font-weight: 700; }
+.rg-lean { overflow-x: auto; margin-top: 1px; }
+.rg-lean code, .rg-ladder code, .rg-objects code { font: 11.5px/1.55 ui-monospace, "JuliaMono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; color: #53636b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reading-panel p.rg-lead { margin: 4px 0 2px; font-size: 14px; color: #44525a; }
+.reading-panel p.rg-only { color: #17614f; font-size: 12px; font-weight: 700; }
+.rg-inner { border-left: 2px solid #dbe7e1; margin-left: 5px; padding-left: 13px; }
+.rg-list { list-style: none; margin: 0; padding: 0 0 0 5px; }
+.rg-list > li { margin: 0 0 5px; padding-left: 9px; border-left: 2px solid transparent; }
+.rg-list > li:hover { border-left-color: #b9d4c8; }
+.rg-ladder { list-style: none; margin: 3px 0 0; padding: 0 0 0 12px; }
+.rg-ladder li { margin: 0 0 2px; }
+.rg-tag { font-size: 11px; color: var(--muted); }
+.rg-events p { font-size: 13.5px; background: #eef4f8; border-radius: 6px; padding: 7px 11px; margin: 8px 0; }
+.rg-conventions > details { border: 1px solid #ead9b5; background: #fdfaf2; border-radius: 6px; margin: 0 0 5px; padding: 6px 10px; font-size: 13.5px; }
+.rg-conventions summary, .rg-behind summary { cursor: pointer; }
+.rg-conventions ul { margin: 5px 0 2px; padding-left: 18px; }
+.rg-conventions li { margin-bottom: 4px; overflow-x: auto; overflow-y: hidden; }
+.rg-behind { font-size: 13px; margin: 6px 0; }
+.rg-formula { overflow-x: auto; overflow-y: hidden; font-size: 14px; }
+.rg-about { color: var(--muted); font-size: 12.5px; margin-left: 9px; }
+.rg-library { line-height: 2; }
+.st-definitions ol { list-style: none; padding-left: 2px; }
 
 /* On a narrow screen the parts of a row stand below each other. */
 @container (max-width: 520px) {
@@ -99,6 +132,10 @@
   .st-lean { margin-left: calc(46% + 15px); }
   .st-text > h4:first-child, .st-lean > h4:first-child { margin-top: 0; }
   .st-lean::after { content: ""; display: block; clear: both; }
+  .rg-holder { clear: both; }
+  .rg-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; }
+  .rg-line > .rg-say:only-child { grid-column: 1 / -1; }
+  .rg-lean { margin-top: 4px; }
 }
 
 /* Reading view: the panel takes the whole width and the graph is hidden. */

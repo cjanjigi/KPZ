@@ -386,7 +386,7 @@
       "summary": "Horizon symmetries",
       "coverage": {
         "status": "certified",
-        "scope": "Spatial reanchoring, scaling, stationarity of drift increments and reflection all preserve the stated laws. The corrected reflection formula uses the left limit at the reversed drift (KH-E23).",
+        "scope": "Spatial reanchoring, scaling, stationarity of drift increments and reflection all preserve the stated laws. The corrected reflection formula uses the left limit at the reversed drift.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_translation_invariance",
@@ -430,7 +430,7 @@
       "summary": "Positive-temperature drift discontinuity",
       "coverage": {
         "status": "certified",
-        "scope": "In the corrected statement (KH-E24), the probability of continuity in drift is strictly less than one at every fixed nonzero spatial coordinate. At the origin all profiles are pinned to zero.",
+        "scope": "In the corrected statement, the probability of continuity in drift is strictly less than one at every fixed nonzero spatial coordinate. At the origin all profiles are pinned to zero.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.horizon_drift_continuity_probability_lt_one",
@@ -446,7 +446,7 @@
       "summary": "SHE Green-field symmetries and second moment",
       "coverage": {
         "status": "certified",
-        "scope": "The continuous Green field satisfies the three distributional symmetries. The corrected second-moment bound uses a constant depending on inverse temperature and a finite upper bound on the elapsed time, in place of the printed constant uniform in elapsed time (KH-E30).",
+        "scope": "The continuous Green field satisfies the three distributional symmetries. The corrected second-moment bound uses a constant depending on inverse temperature and a finite upper bound on the elapsed time, in place of the printed constant uniform in elapsed time.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_green_shift_invariant",
@@ -489,7 +489,7 @@
       "title": "Uniqueness of the invariant SHE density law",
       "coverage": {
         "status": "certified",
-        "scope": "In the corrected density formulation (KH-E1 and KH-E34), the jointly measurable positive tuple is pinned to one at zero, belongs to the prescribed static slope classes and is independent as a whole of the common future noise. Slopes may repeat. Invariance identifies its law with the exponentiated Busemann law on the canonical reference space and gives a measurable continuous realization.",
+        "scope": "In the corrected density formulation, the jointly measurable positive tuple is pinned to one at zero, belongs to the prescribed static slope classes and is independent as a whole of the common future noise. Slopes may repeat. Invariance identifies its law with the exponentiated Busemann law on the canonical reference space and gives a measurable continuous realization.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.she_invariant_law_unique",
@@ -541,7 +541,7 @@
       "summary": "Semi-discrete chaos expansion",
       "coverage": {
         "status": "certified",
-        "scope": "The normalized kernel has an $L^2$ chaos expansion and second-moment identity, with orthogonality and a factorial remainder bound. The variance estimate applies at positive order, level gap and duration. Separate formulas cover the boundary cases (KH-E39 and KH-E41).",
+        "scope": "The normalized kernel has an $L^2$ chaos expansion and second-moment identity, with orthogonality and a factorial remainder bound. The variance estimate applies at positive order, level gap and duration. Separate formulas cover the boundary cases.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.exists_polymer_chaos_expansion",
@@ -692,7 +692,7 @@
       "summary": "Brownian Burke product law and cut independence",
       "coverage": {
         "status": "certified",
-        "scope": "The residual and departure jointly have the Brownian input product law. The corrected cut statement uses the proper input order and past output increments based at the cut. Those increments are independent of the entire future workload at each deterministic cut (KH-E56 and KH-E57).",
+        "scope": "The residual and departure jointly have the Brownian input product law. The corrected cut statement uses the proper input order and past output increments based at the cut. Those increments are independent of the entire future workload at each deterministic cut.",
         "links": [
           {
             "label": "KPZHorizon.Horizon.Reading.burke_product_law",

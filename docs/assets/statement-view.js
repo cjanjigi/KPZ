@@ -345,6 +345,8 @@ window.LeanStatements = (() => {
     else if (record.doc) card.append(prose(record.doc));
     const reading = argumentTable(selected, link.a, data.meanings[selected.name]?.arguments, place);
     if (reading) card.append(reading);
+    const guide = isProject(record.name) ? window.ReadingGuide?.definition(record) : null;
+    if (guide) card.append(guide);
     card.append(leanText(record, field));
     if (primitives[record.kind]) card.append(el('p', 'st-note', primitives[record.kind]));
     const footer = el('p', 'st-source'), url = sourceUrl(record);
@@ -355,7 +357,7 @@ window.LeanStatements = (() => {
 
   /** Open or close the definition behind a symbol, directly below the text that contains it. */
   async function toggle(source, link) {
-    const anchor = source.closest('.st-code, .st-local, .st-definitions');
+    const anchor = source.closest('.st-code, .st-local, .rg-line, .rg-ladder, .rg-anchor');
     const key = JSON.stringify(link);
     let place = anchor.nextElementSibling;
     if (!place?.classList.contains('st-opened')) { place = el('div', 'st-opened'); anchor.after(place); }
@@ -413,29 +415,6 @@ window.LeanStatements = (() => {
     return box;
   }
 
-  function definitionList(entry) {
-    const box = el('details', 'st-list');
-    const [own, library] = entry.count;
-    box.append(el('summary', '', own ? `Definitions in this statement (${own})` : 'Definitions in this statement'));
-    box.addEventListener('toggle', () => {
-      if (!box.open || box.childElementCount > 1) return;
-      const body = el('div', 'st-definitions');
-      if (own) {
-        body.append(el('p', 'st-note', 'In reading order: each definition uses only the ones above it and Mathlib.'));
-        const list = el('ol');
-        for (const name of entry.definitions) {
-          const item = el('li'), button = nameButton(name, '');
-          button.classList.add('st-row'); inline(button, data.meanings[name]?.name ?? '');
-          button.append(el('code', '', shortName(name))); item.append(button); list.append(item);
-        }
-        body.append(list);
-      }
-      body.append(el('p', 'st-note', `Fully unfolded, the statement uses ${library.toLocaleString('en')} definitions from Mathlib and Lean. Select a symbol in the Lean text to follow any of them.`));
-      box.append(body); typeset(body);
-    });
-    return box;
-  }
-
   function statementBody(name) {
     const entry = data.theorems[name], record = data.declarations[name];
     const body = el('div', 'st-statement');
@@ -446,15 +425,21 @@ window.LeanStatements = (() => {
       if (entry['compared with the paper']) text.append(el('h4', '', 'Compared with the paper'), prose(entry['compared with the paper']));
       body.append(text);
     } else {
-      body.classList.add('st-lean-only');
-      if (record.doc) lean.append(prose(record.doc));
+      if (record.doc) text.append(prose(record.doc));
+      body.append(text);
     }
     lean.append(el('h4', '', 'Lean'));
-    lean.append(el('p', 'st-note', 'Select a name or symbol to see its definition and what each of its arguments stands for. Square brackets give the σ-algebra or topology in use when it is not the usual one.'), leanText(record), syntaxGuide(), definitionList(entry));
+    lean.append(el('p', 'st-note', 'Select a name or symbol to see its definition and what each of its arguments stands for. Square brackets give the σ-algebra or topology in use when it is not the usual one.'), leanText(record), syntaxGuide());
     const footer = el('p', 'st-source'), a = el('a', '', 'Lean source');
     a.href = sourceUrl(record); a.target = '_blank'; a.rel = 'noopener noreferrer'; footer.append(a);
     if (record.axioms) footer.append(` · The proof uses only the axioms ${record.axioms.map(axiom => axiom).join(', ') || '(none)'}.`);
     lean.append(footer); body.append(lean);
+    if (window.ReadingGuide && record.guide) {
+      const holder = entry.statement ? el('details', 'st-list rg-holder') : el('div', 'rg-holder');
+      const fill = () => { if (holder.querySelector('.rg-guide')) return; holder.append(window.ReadingGuide.statement(name)); typeset(holder); };
+      if (entry.statement) { holder.append(el('summary', '', 'Reading guide: compare the Lean statement with the paper')); holder.addEventListener('toggle', () => { if (holder.open) fill(); }); } else fill();
+      body.append(holder);
+    }
     return body;
   }
 
@@ -463,7 +448,11 @@ window.LeanStatements = (() => {
     const item = el('details', 'st-item'); item.dataset.name = name;
     const summary = el('summary');
     if (entry.statement) { const number = el('span', 'st-number'); inline(number, entry.paper.replace(/^No numbered result\. /, '').replace(/\.? Compare .*$/, '')); summary.append(number); const title = el('span', 'st-title'); inline(title, entry.title); summary.append(title); }
-    else summary.append(el('code', '', shortName(name)));
+    else {
+      const title = data.meanings[name]?.name;
+      if (title) { const text = el('span', 'st-title'); inline(text, title); summary.append(text, ' '); }
+      summary.append(el('code', '', shortName(name)));
+    }
     item.append(summary);
     const fill = () => { if (item.open && item.childElementCount === 1) { const body = statementBody(name); item.append(body); typeset(body); } };
     item.addEventListener('toggle', fill);
@@ -484,7 +473,7 @@ window.LeanStatements = (() => {
     }
     if (other.length) {
       parent.append(el('h3', '', written.length ? 'Other Lean declarations for this result' : 'Lean statements'));
-      if (!written.length) parent.append(el('p', 'st-note', 'A plain-text version has not been written yet.'));
+      if (!written.length) parent.append(el('p', 'st-note', 'The wording below is generated from the Lean statement.'));
       other.forEach((name, index) => parent.append(statementItem(name, !written.length && index === 0)));
     }
     typeset(parent);
@@ -552,5 +541,6 @@ window.LeanStatements = (() => {
   });
   document.addEventListener('scroll', () => { tip.hidden = true; }, true);
 
-  return { render, renderUnnumbered };
+  const kit = { el, inline, prose, tokens, typeset, nameButton, shortName, cleanName, firstSentence, data: () => data };
+  return { render, renderUnnumbered, kit };
 })();

@@ -614,8 +614,8 @@ async function loadPaper(slug, initialResult) {
     ui['paper-title'].textContent = paper.title;
     ui['paper-authors'].textContent = (paper.authors || []).join(', ');
     ui['show-external'].closest('label').hidden = !externals.size;
-    ui['guide-link'].href = paper.guide || 'https://github.com/cjanjigi/KPZ#readme';
-    document.title = `${paper.title} · Dependence map · KPZ`;
+    ui['guide-link'].href = paper.guide || `${repository.repository}#readme`;
+    document.title = `${paper.title} · Dependence map · ${repository.name}`;
     ui['result-search'].value = ''; ui['search-results'].hidden = true;
     ui['result-search'].setAttribute('aria-expanded', 'false');
     ui['focus-result'].disabled = true;
@@ -661,8 +661,17 @@ ui['result-search'].addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!event.target.closest('.search-wrap')) { ui['search-results'].hidden = true; ui['result-search'].setAttribute('aria-expanded', 'false'); }
 });
+let repository = null;
 const initial = new URL(location.href);
 const initialSlug = initial.searchParams.get('paper');
 setReadingView(initial.searchParams.get('view') === 'reading');
-const allowedSlugs = Array.from(ui['paper-select'].options, option => option.value);
-loadPaper(allowedSlugs.includes(initialSlug) ? initialSlug : 'directed-landscape', initial.searchParams.get('result'));
+/** The name of the repository, its address and its papers are in repository.json. */
+async function start() {
+  repository = await (await fetch('repository.json')).json();
+  document.querySelectorAll('[data-repository]').forEach(link => { link.href = repository.repository + link.dataset.repository; });
+  document.querySelector('.brand').textContent = repository.name;
+  const slugs = Object.keys(repository.papers);
+  ui['paper-select'].append(...slugs.map(slug => new Option(repository.papers[slug].title, slug)));
+  loadPaper(slugs.includes(initialSlug) ? initialSlug : slugs[0], initial.searchParams.get('result'));
+}
+start().catch(error => { ui['graph-error'].hidden = false; ui['graph-error'].textContent = error.message; });

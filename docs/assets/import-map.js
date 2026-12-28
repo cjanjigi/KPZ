@@ -260,3 +260,9 @@ load().catch(error => {
   ui['load-status'].textContent = 'Module imports could not be loaded. ' + error.message;
   ui['load-status'].dataset.error = '';
 });
+
+/* The name and address of the repository. */
+fetch('repository.json').then(response => response.json()).then(repository => {
+  document.querySelector('.brand').textContent = repository.name;
+  document.querySelectorAll('[data-repository]').forEach(link => { link.href = repository.repository + link.dataset.repository; });
+}, () => {});

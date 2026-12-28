@@ -244,7 +244,7 @@
       "summary": "Green-field evolution and its mild solution interface",
       "coverage": {
         "status": "certified",
-        "scope": "For each admissible realization, one continuous normalized Green field has noise-measurable slabs and supplies the unique continuous mild solution for each admissible initial measure and starting time at unit inverse temperature. The deterministic heat term uses elapsed time (KE4).",
+        "scope": "For each admissible realization, one continuous normalized Green field has noise-measurable slabs and supplies the unique continuous mild solution for each admissible initial measure and starting time at unit inverse temperature. The deterministic heat term uses elapsed time.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.exists_green_mild_solution_of_realization",
@@ -315,7 +315,7 @@
       "summary": "Busemann shift, reflection and shear covariance",
       "coverage": {
         "status": "certified",
-        "scope": "Each fixed shift, reflection or shear has its own event of covariance for the reconstructed family on an admissible realization with a normalized Green field. Reflection exchanges the signs (KE8). The canonical declarations also give the corresponding joint laws.",
+        "scope": "Each fixed shift, reflection or shear has its own event of covariance for the reconstructed family on an admissible realization with a normalized Green field. Reflection exchanges the signs. The canonical declarations also give the corresponding joint laws.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.busemann_covariance",
@@ -650,7 +650,7 @@
       "summary": "Admissible line-source data",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected initial-data class includes eventual local integrability of the line slices. Its cone and tail conditions use common witnesses, and at zero slope the core integral must be finite for all sufficiently remote starts (KE12).",
+        "scope": "The corrected initial-data class includes eventual local integrability of the line slices. Its cone and tail conditions use common witnesses, and at zero slope the core integral must be finite for all sufficiently remote starts.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.initialDataClass",
@@ -701,7 +701,7 @@
       "summary": "Line-source ratios and pullback convergence",
       "coverage": {
         "status": "certified",
-        "scope": "For the canonical family, one full event gives line-source bounds for every slope and all admissible data and locally uniform ratio convergence off the exceptional set. The corrected line-data class uses eventual local integrability and shared witnesses (KE12).",
+        "scope": "For the canonical family, one full event gives line-source bounds for every slope and all admissible data and locally uniform ratio convergence off the exceptional set. The corrected line-data class uses eventual local integrability and shared witnesses.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.line_busemann_limits",
@@ -716,7 +716,7 @@
       "title": "Fixed-slope line-source limit",
       "coverage": {
         "status": "certified",
-        "scope": "For the canonical family and each fixed slope, sign agreement and ratio convergence hold on one full event for every datum in the corrected initial-data class (KE12).",
+        "scope": "For the canonical family and each fixed slope, sign agreement and ratio convergence hold on one full event for every datum in the corrected initial-data class.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.line_busemann_limit_fixed_slope",
@@ -839,7 +839,7 @@
       "summary": "Extremal KPZ height laws",
       "coverage": {
         "status": "certified",
-        "scope": "For a height law invariant and ergodic under the stated evolution, equal slopes or invariance under a nonzero spatial shift suffice for Brownian-law identification. The corrected statement separately assumes invariance under the height flow (KE14).",
+        "scope": "For a height law invariant and ergodic under the stated evolution, equal slopes or invariance under a nonzero spatial shift suffice for Brownian-law identification. The corrected statement separately assumes invariance under the height flow.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.ergodic_height_eq_brownian_of_equal_slopes",
@@ -869,7 +869,7 @@
       "summary": "Joint height invariance and ergodicity",
       "coverage": {
         "status": "certified",
-        "scope": "On an admissible realization with a reconstructed Busemann family, the joint height initial law is invariant and its two-sided path law is totally ergodic. In the product of height quotients (KE15), the classification gives deterministic coordinate slopes and identifies the joint Busemann law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the joint height initial law is invariant and its two-sided path law is totally ergodic. In the product of height quotients, the classification gives deterministic coordinate slopes and identifies the joint Busemann law if $a_-(i)\\ne -a_+(i)$ or $a_-(i)=a_+(i)=0$ in every coordinate.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.busemann_height_tuple_stationary_totally_ergodic",
@@ -925,7 +925,7 @@
       "title": "Fixed-slope pullback synchronization",
       "coverage": {
         "status": "certified",
-        "scope": "On an admissible realization with a reconstructed Busemann family, the invariant graph at each deterministic slope is almost surely unique among graphs in the prescribed growth class (KE20 and KE21). For the stated Borel slope class, forward attraction holds in probability and sampled pullback attraction holds on a full event for each prescribed countable unbounded set, as in the paper.",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the invariant graph at each deterministic slope is almost surely unique among graphs in the prescribed growth class. For the stated Borel slope class, forward attraction holds in probability and sampled pullback attraction holds on a full event for each prescribed countable unbounded set, as in the paper.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.exists_synchronizing_cocycle",
@@ -969,7 +969,7 @@
       "summary": "Simultaneous synchronization and its scope",
       "coverage": {
         "status": "certified",
-        "scope": "On an admissible realization with a reconstructed Busemann family, the attractor is measurable in the past Green field (KE22 and KE23). For each prescribed countable unbounded time set, as in the paper, one full event covers all slopes and signs. It gives normalized positive profiles, covariance at sampled times, pullback attraction in the stated basin off the exceptional set and strict separation of the two signed profiles at exceptional slopes.",
+        "scope": "On an admissible realization with a reconstructed Busemann family, the attractor is measurable in the past Green field. For each prescribed countable unbounded time set, as in the paper, one full event covers all slopes and signs. It gives normalized positive profiles, covariance at sampled times, pullback attraction in the stated basin off the exceptional set and strict separation of the two signed profiles at exceptional slopes.",
         "links": [
           {
             "label": "KPZErgodicity.Reading.exists_simultaneous_attractor",
@@ -1032,8 +1032,12 @@
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/MarkovEvolution/HeightEvolutionConjugacy.lean#L43"
           },
           {
-            "label": "Synchronization",
-            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean"
+            "label": "Synchronization at a fixed slope",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L35"
+          },
+          {
+            "label": "Simultaneous synchronization",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Synchronization.lean#L114"
           }
         ]
       }
@@ -1348,7 +1352,7 @@
       "title": "Shape of tilted velocity integrals",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected tilted Green-function velocity-integral bounds are uniform for terminal locations and times in each bounded box. This replaces the printed all-space domain (KE42).",
+        "scope": "The corrected tilted Green-function velocity-integral bounds are uniform for terminal locations and times in each bounded box. This replaces the printed all-space domain.",
         "links": [
           {
             "label": "KPZErgodicity.tilted_integral_shape",
@@ -1375,7 +1379,7 @@
       "title": "Busemann velocity-integral shape",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected signed Busemann velocity-integral bounds are uniform for terminal locations and times in each bounded box, simultaneously for all slopes and signs on a full event of the extended law (KE42).",
+        "scope": "The corrected signed Busemann velocity-integral bounds are uniform for terminal locations and times in each bounded box, simultaneously for all slopes and signs on a full event of the extended law.",
         "links": [
           {
             "label": "KPZErgodicity.busemann_integral_shape",
@@ -1446,7 +1450,7 @@
       "title": "Same-time point-source flank bounds",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected same-time flank comparison on the extended law uses bounded terminal windows and strictly separated exterior source velocities (KE44).",
+        "scope": "The corrected same-time flank comparison on the extended law uses bounded terminal windows and strictly separated exterior source velocities.",
         "links": [
           {
             "label": "KPZErgodicity.same_time_flank_bounds",
@@ -1492,7 +1496,7 @@
       "title": "Cross-time point-source flank bounds",
       "coverage": {
         "status": "certified",
-        "scope": "The corrected cross-time flank comparison on the extended law has a common full event and a sample-dependent cone width for the comparison on bounded terminal windows (KE46).",
+        "scope": "The corrected cross-time flank comparison on the extended law has a common full event and a sample-dependent cone width for the comparison on bounded terminal windows.",
         "links": [
           {
             "label": "KPZErgodicity.cross_time_flank_bounds",

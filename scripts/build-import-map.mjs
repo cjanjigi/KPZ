@@ -126,11 +126,12 @@ for (let start = 0; start < modules.length; start += 64) {
 const external = [...externalNames].sort();
 const externalIdByName = new Map(external.map((name, id) => [name, id]));
 
+const { repository } = JSON.parse(await readFile(new URL('../docs/repository.json', import.meta.url), 'utf8'));
 // IDs are row indices. Reverse imports are derived from these same direct edges in the browser.
 const lines = [
   '{',
   '  "version": 1,',
-  '  "sourceBase": "https://github.com/cjanjigi/KPZ/blob/main/",',
+  `  "sourceBase": "${repository}/blob/main/",`,
   '  "libraries": ' + JSON.stringify(libraries) + ',',
   '  "columns": ["name","path","imports","externalImports"],',
   '  "modules": [',

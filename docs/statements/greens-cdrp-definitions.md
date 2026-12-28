@@ -41,6 +41,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.planeL2`
 **Name.** The space $L^2(\mathbb R^2)$ of time-space test functions
+**Notation.** $L^2(\mathbb R^2)$
 **Meaning.** The real Hilbert space of square-integrable functions on $\mathbb R\times\mathbb R$ with Lebesgue measure, modulo equality almost everywhere. The first coordinate is time and the second is space.
 
 ## `GreensCDRP.GreensFunction.Reading.SpaceTimeNoise`
@@ -49,12 +50,14 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsWhiteNoise`
 **Name.** Space-time white noise
+**Reads.** {W} is a space-time white noise under {P}
 **Meaning.** $W$ is a white noise under $\mathbb P$ if each $W(f)$ is measurable, $W$ is a Gaussian process with $\mathbb E[W(f)]=0$ and $\mathbb E[W(f)W(g)]=\int_{\mathbb R^2}fg$, and $W(af+bg)=aW(f)+bW(g)$ almost surely. The exceptional event in the last identity may depend on $a,b,f,g$.
 **Arguments.**
 - `W`: the family $W(f)(\omega)$ that is claimed to be a white noise, with the test function $f$ first and the outcome $\omega$ second
 
 ## `GreensCDRP.GreensFunction.Reading.HasChaosSeriesSum`
 **Name.** Sum of the chaos series of positive order
+**Reads.** {V} is the sum over $k\ge 1$ of ${β}^k$ times the integrals {I} of the kernels {f}, in $L^2({P})$
 **Meaning.** Given maps $I_k:L^2((\mathbb R^2)^k)\to L^2(\mathbb P)$ and kernels $f_k$, this says that $f_k$ is square integrable for every $k\ge 1$ and that $\sum_{k=1}^n\beta^kI_k(f_k)\to V$ in $L^2(\mathbb P)$ as $n\to\infty$. The term $k=0$ is not included.
 **Arguments.**
 - `I`: the maps $k\mapsto I_k$, used with the multiple Wiener integrals
@@ -63,6 +66,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.heatKernel`
 **Name.** Heat kernel $\rho$
+**Notation.** $\rho({t},{x})$
 **Meaning.** $\rho(t,x)=(2\pi t)^{-1/2}e^{-x^2/(2t)}$ for $t > 0$ and $\rho(t,x)=0$ for $t\le 0$. It is the heat kernel of $\frac12\partial_x^2$. The arguments are the duration, then the displacement.
 **Arguments.**
 - `t`: the elapsed time
@@ -70,6 +74,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsMultipleWienerIntegral`
 **Name.** Multiple Wiener integral of order $k$
+**Reads.** {I} is the multiple Wiener integral of order {k} of {W} under {P}
 **Meaning.** A continuous linear map $I_k:L^2((\mathbb R^2)^k)\to L^2(\mathbb P)$ with $I_k(\mathbf 1_{A_1\times\cdots\times A_k})=\prod_{i=1}^kW(\mathbf 1_{A_i})$ almost surely for all pairwise disjoint Borel sets $A_1,\dots,A_k\subset\mathbb R^2$ of finite measure. This is the integral $\int f W(dp_1)\cdots W(dp_k)$ over all of $(\mathbb R^2)^k$, without a factor $1/k!$. For $k=0$ it sends the constant $1$ to $1$.
 **Arguments.**
 - `k`: the order $k$
@@ -85,10 +90,12 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.normalizedGreen`
 **Name.** Normalized Green field $\mathcal Z_\beta(t,x\mid s,y)$
+**Notation.** ${z:90}_{ {β} }({t},{x}\mid {s},{y})$
 **Meaning.** For $z$ in the space of continuous functions of endpoints and inverse temperature and $s\le t$, this is the value $\mathcal Z_\beta(t,x\mid s,y)=z(s,y,t,x;\beta)$. The Lean argument order is $\beta,s,y,t,x$, with the starting point before the terminal point.
 
 ## `GreensCDRP.GreensFunction.Reading.greenFunction`
 **Name.** Green's function $Z_\beta(t,x\mid s,y)$
+**Notation.** $Z^{ {z} }_{ {β} }({t},{x}\mid {s},{y})$
 **Meaning.** $Z_\beta(t,x\mid s,y)=\rho(t-s,x-y)\mathcal Z_\beta(t,x\mid s,y)$, defined only for $s < t$. The Lean argument order is $\beta,s,y,t,x$, with the starting point before the terminal point.
 
 ## `GreensCDRP.GreensFunction.Reading.PositiveField`
@@ -101,6 +108,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.chaosKernel`
 **Name.** Kernel $\rho_k$ of the chaos expansion
+**Notation.** $\rho_{ {k} }({p}\mid {s},{y};{t},{x})$
 **Meaning.** $\rho_k(p_1,\dots,p_k\mid s,y;t,x)=\prod_{i=0}^k\rho(t_{i+1}-t_i,x_{i+1}-x_i)$ with $p_i=(t_i,x_i)$, $(t_0,x_0)=(s,y)$ and $(t_{k+1},x_{k+1})=(t,x)$. It vanishes unless $s < t_1 < \dots < t_k < t$.
 **Arguments.**
 - `k`: the order $k$, the number of intermediate points
@@ -108,12 +116,14 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsNormalizedGreenField`
 **Name.** Normalized Green field driven by $W$
+**Reads.** {Z} is a normalized Green field driven by the white noise {W} under {P}
 **Meaning.** A random variable $\mathcal Z$ with values in the continuous functions of $(s,y,t,x;\beta)$, $s\le t$, such that for one family of multiple Wiener integrals and each fixed $(s,y,t,x,\beta)$ with $s < t$, almost surely $\mathcal Z_\beta(t,x\mid s,y)=1+\sum_{k\ge 1}\beta^kI_k(\rho_k/\rho(t-s,x-y))$, with convergence in $L^2(\mathbb P)$. For each fixed parameter with $s=t$, and for each fixed parameter with $\beta=0$, $\mathcal Z_\beta(t,x\mid s,y)=1$ almost surely. The exceptional event may depend on the parameters. Positivity is not part of the definition.
 **Arguments.**
 - `Z`: the random continuous function $\omega\mapsto\mathcal Z(\omega)$ that is claimed to be the normalized Green field
 
 ## `GreensCDRP.GreensFunction.Reading.dyadicPoints`
 **Name.** Dyadic rational points $\mathbb D^d$
+**Notation.** $\mathbb D^{ {d} }$
 **Meaning.** The set of $r\in\mathbb R^d$ whose coordinates are of the form $k/2^n$ with $k$ an integer and $n\ge 0$. The exponent $n$ may differ between coordinates.
 **Arguments.**
 - `d`: the dimension $d$
@@ -122,8 +132,18 @@ Arguments with the same name and type have the same role in all the definitions 
 **Name.** Probability space with a white noise and its Green field
 **Meaning.** A probability measure $\mathbb P$ on $\Omega$, a white noise $W$ under $\mathbb P$, and a normalized Green field $\mathcal Z$ driven by $W$. Neither completeness of $\mathbb P$ nor the existence of noise symmetries is assumed.
 
+## `GreensCDRP.GreensFunction.Reading.Environment.P`
+**Notation.** $\mathbb P$
+
+## `GreensCDRP.GreensFunction.Reading.Environment.W`
+**Notation.** $W$
+
+## `GreensCDRP.GreensFunction.Reading.Environment.Z`
+**Notation.** $\mathcal Z$
+
 ## `GreensCDRP.GreensFunction.Reading.nullSigmaAlgebra`
 **Name.** $\sigma$-algebra generated by the null events
+**Notation.** $\mathcal N_{ {P} }$
 **Meaning.** The $\sigma$-algebra generated by the measurable events $A$ with $\mathbb P(A)=0$. Subsets of null events that are not themselves measurable are not added.
 
 ## `GreensCDRP.GreensFunction.Reading.timeBandL2`
@@ -135,6 +155,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.noiseSigma`
 **Name.** Noise in a time band, $\mathcal F^{W,0}_{a,b}$
+**Notation.** $\mathcal F^{ {W},0,{P} }_{ {a},{b} }$
 **Meaning.** For $-\infty\le a < b\le\infty$, the $\sigma$-algebra generated by the null events and by $W(f)$ for all $f\in L^2(\mathbb R^2)$ that vanish almost everywhere outside $[a,b]\times\mathbb R$.
 **Arguments.**
 - `a`: the lower end of the time interval, possibly $-\infty$
@@ -142,6 +163,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.noiseFiltration`
 **Name.** Augmented filtration of the noise, $\mathcal F^W_{s,t}$
+**Notation.** $\mathcal F^{ {W},{P} }_{ {s},{t} }$
 **Meaning.** For real $s\le t$, $\mathcal F^W_{s,t}=\bigcap_{a < s,\ b > t}\mathcal F^{W,0}_{a,b}$, where $a,b$ may be infinite. For $s=t$ this is the intersection over all time bands around $s$.
 **Arguments.**
 - `s`: the lower end $s$ of the time interval
@@ -165,6 +187,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsMildSolution`
 **Name.** Mild solution of the stochastic heat equation
+**Reads.** {U} is a mild solution of the stochastic heat equation after time {s}, with noise {W} under {P}, filtration {G}, inverse temperature {β} and deterministic part {J₀}
 **Meaning.** A field $U(t,x)$ that is jointly measurable in $(\omega,t,x)$ for $t > s$, with $U(t,x)$ measurable with respect to $\mathcal G_t$, such that for each $t > s$ and $x$ almost surely $U(t,x)=J_0(t,x)+\beta\int_s^t\int\rho(t-r,x-z)U(r,z)W(dr dz)$. The integrand is required to be in the domain of the Walsh integral for each $t$ and $x$. Continuity in $(t,x)$ is not required, and the values of $U$ for $t\le s$ play no role.
 **Arguments.**
 - `J₀`: the first term $J_0(t,x)$ of the mild equation, given by the initial data. Its arguments are $t$, $x$, then the outcome $\omega$
@@ -179,6 +202,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsNoiseCompatible`
 **Name.** Filtration compatible with the noise
+**Reads.** the filtration {G} after time {s} is compatible with the noise {W} under {P}
 **Meaning.** A family $(\mathcal G_t)_{t\ge s}$ of sub-$\sigma$-algebras, increasing in $t$, such that $\mathcal G_t$ contains $\mathcal F^{W,0}_{s,t}$ for $t > s$ and is independent of $\mathcal F^{W,0}_{t,\infty}$ for $t\ge s$.
 **Arguments.**
 - `G`: the family $(\mathcal G_t)_{t\ge s}$ that is claimed to be compatible: a time $t$, then the condition $s\le t$, give $\mathcal G_t$
@@ -211,16 +235,19 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsStationaryPath`
 **Name.** Stationary random path
+**Reads.** the random path {X} is stationary under {P}
 **Meaning.** A random element $X$ of $\mathcal C(\mathbb R,\mathbb R)$ such that, for every $z\in\mathbb R$, the shifted path $x\mapsto X(x+z)$ has the same law on $\mathcal C(\mathbb R,\mathbb R)$ as $X$. $X$ is required to be measurable up to a null event.
 **Arguments.**
 - `X`: the random path $X$
 
 ## `GreensCDRP.GreensFunction.Reading.Path`
 **Name.** Path space $\mathcal C([s,t],\mathbb R)$
+**Notation.** $\mathcal C([{s},{t}],\mathbb R)$
 **Meaning.** Continuous real functions on $[s,t]$ with the topology of uniform convergence and its Borel $\sigma$-algebra.
 
 ## `GreensCDRP.GreensFunction.Reading.PathLaw`
 **Name.** Probability laws on path space
+**Notation.** $\mathcal M_1(\mathcal C([{s},{t}],\mathbb R))$
 **Meaning.** Borel probability measures on $\mathcal C([s,t],\mathbb R)$ with the topology of weak convergence.
 
 ## `GreensCDRP.GreensFunction.Reading.restrictPath`
@@ -382,6 +409,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.ActsOnNoise`
 **Name.** A transformation of $\Omega$ acting on the noise
+**Reads.** {θ} acts on the noise {W} under {P} by the map {A} of test functions
 **Meaning.** A map $\theta:\Omega\to\Omega$ acts on $W$ by the transformation $A$ of test functions if, for each $f\in L^2(\mathbb R^2)$, almost surely $W(f)\circ\theta=W(Af)$. The exceptional event may depend on $f$. Neither measurability of $\theta$ nor invariance of $\mathbb P$ is included.
 **Arguments.**
 - `θ`: the map $\theta$ of the sample space
@@ -456,14 +484,17 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.initialMeasures`
 **Name.** Class $\mathcal M_{\mathrm{HE}}$ of initial measures
+**Notation.** $\mathcal M_{\mathrm{HE} }$
 **Meaning.** The nonzero Borel measures $\mu$ on $\mathbb R$ with $\int e^{-ax^2}\mu(dx) < \infty$ for every $a > 0$. Such measures are locally finite.
 
 ## `GreensCDRP.GreensFunction.Reading.InitialMeasure`
 **Name.** The space $\mathcal M_{\mathrm{HE}}$
+**Notation.** $\mathcal M_{\mathrm{HE} }$
 **Meaning.** The class of initial measures regarded as a space. Its topology is that of vague convergence together with convergence of $\int e^{-ax^2}\mu(dx)$ for every $a > 0$.
 
 ## `GreensCDRP.GreensFunction.Reading.InitialMeasureWithZero`
 **Name.** The space $\mathcal M_{\mathrm{HE}}$ with the zero measure
+**Notation.** $\mathcal M_{\mathrm{HE} }\cup\{0\}$
 **Meaning.** $\mathcal M_{\mathrm{HE}}\cup\lbrace\overline 0\rbrace$, with the topology of vague convergence together with convergence of $\int e^{-ax^2}\mu(dx)$ for every $a > 0$.
 
 ## `GreensCDRP.GreensFunction.Reading.measureTopology`
@@ -472,6 +503,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.initialFunctions`
 **Name.** Class $\mathcal C_{\mathrm{HE}}$ of initial functions
+**Notation.** $\mathcal C_{\mathrm{HE} }$
 **Meaning.** The continuous functions $f:\mathbb R\to(0,\infty)$ with $\int e^{-ax^2}f(x)dx < \infty$ for every $a > 0$.
 
 ## `GreensCDRP.GreensFunction.Reading.functionTopology`
@@ -480,6 +512,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.heights`
 **Name.** Class $\mathcal C_{\mathrm{KPZ}}$ of initial heights
+**Notation.** $\mathcal C_{\mathrm{KPZ} }$
 **Meaning.** The continuous functions $f:\mathbb R\to\mathbb R$ with $\int e^{f(x)-ax^2}dx < \infty$ for every $a > 0$, that is, those with $e^f\in\mathcal C_{\mathrm{HE}}$.
 
 ## `GreensCDRP.GreensFunction.Reading.heightTopology`
@@ -488,10 +521,12 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.InitialFunction`
 **Name.** The space $\mathcal C_{\mathrm{HE}}$
+**Notation.** $\mathcal C_{\mathrm{HE} }$
 **Meaning.** The class of initial functions regarded as a space, with locally uniform convergence of $f$ and $1/f$ and convergence of all Gaussian integrals.
 
 ## `GreensCDRP.GreensFunction.Reading.Height`
 **Name.** The space $\mathcal C_{\mathrm{KPZ}}$
+**Notation.** $\mathcal C_{\mathrm{KPZ} }$
 **Meaning.** The class of initial heights regarded as a space, with the topology carried over from $\mathcal C_{\mathrm{HE}}$ by $f\mapsto e^f$.
 
 ## `GreensCDRP.GreensFunction.Reading.initialTopology`
@@ -514,6 +549,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.measureDistance`
 **Name.** Metric $d_{\mathcal M_{\mathrm{HE}}}$
+**Notation.** $d^{ {φ} }_{\mathcal M_{\mathrm{HE} } }({ζ},{η})$
 **Meaning.** $d_{\mathcal M_{\mathrm{HE}}}(\zeta,\eta)=\sum_{j\ge 1}2^{-j}\left(1\wedge\left|\int\varphi_jd\zeta-\int\varphi_jd\eta\right|\right)+\sum_{m\ge 1}2^{-m}\left(1\wedge\left|\int e^{-y^2/m}\zeta(dy)-\int e^{-y^2/m}\eta(dy)\right|\right)$. It depends on the chosen sequence of test functions. In Lean both sums are indexed from $0$. The test functions are $\varphi_0,\varphi_1,\dots$, and $\varphi_j$ has weight $2^{-(j+1)}$.
 **Arguments.**
 - `φ`: the chosen sequence of test functions
@@ -522,6 +558,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.functionDistance`
 **Name.** Metric $d_{\mathcal C_{\mathrm{HE}}}$
+**Notation.** $d_{\mathcal C_{\mathrm{HE} } }({f},{g})$
 **Meaning.** $d_{\mathcal C_{\mathrm{HE}}}(f,g)=\sum_{m\ge 1}2^{-m}\left(1\wedge\sup_{|x|\le m}\left[|f-g|+\left|\frac1f-\frac1g\right|\right](x)\right)+\sum_{m\ge 1}2^{-m}\left(1\wedge\left|\int e^{-y^2/m}(f(y)-g(y))dy\right|\right)$. In Lean both sums are indexed from $0$, with the same terms.
 **Arguments.**
 - `f`: the first function
@@ -529,12 +566,14 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.admissiblePairs`
 **Name.** Admissible pairs of endpoint measures, $\mathcal M_{\mathrm{HE}}^2(p)$
+**Notation.** $\mathcal M_{\mathrm{HE} }^2({p})$
 **Meaning.** The pairs $(\mu,\zeta)$ of measures in $\mathcal M_{\mathrm{HE}}$ with $\iint e^{-a(w-z)^2}(1+|w|^p+|z|^p)\mu(dw)\zeta(dz) < \infty$ for every $a > 0$, for real $p\ge 0$. The initial measure comes first and the terminal measure second. The polymer results use $p=4$.
 **Arguments.**
 - `p`: the exponent $p$ of the polynomial weight
 
 ## `GreensCDRP.GreensFunction.Reading.TendstoVaguely`
 **Name.** Vague convergence of measures
+**Reads.** {μs} converges vaguely to {μ}
 **Meaning.** $\mu_n$ and $\mu$ are locally finite and $\int\varphi d\mu_n\to\int\varphi d\mu$ for every $\varphi\in \mathcal C_c(\mathbb R)$. Integrability of the test functions is recorded explicitly.
 **Arguments.**
 - `μs`: the sequence $n\mapsto\mu_n$
@@ -542,6 +581,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.variation`
 **Name.** Variation measure $|\mu-\zeta|$ of a difference
+**Notation.** $|{μ}-{ζ}|$
 **Meaning.** For locally finite measures $\mu,\zeta$ on $\mathbb R$, $|\mu-\zeta|=\sup_M\left|\mu|_{[-M,M]}-\zeta|_{[-M,M]}\right|$ over integers $M\ge 0$, where each term is the variation of a finite signed measure and the supremum is an increasing limit. The difference $\mu-\zeta$ itself need not be a signed measure.
 **Arguments.**
 - `μ`: the first measure of the difference $\mu-\zeta$
@@ -549,6 +589,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.endpointVariation`
 **Name.** Variation measure $|\mu-\zeta|$ for initial measures
+**Notation.** $|{μ}-{ζ}|$
 **Meaning.** The variation measure of the difference of two measures in $\mathcal M_{\mathrm{HE}}$, defined through restrictions to $[-M,M]$.
 **Arguments.**
 - `μ`: the first measure of the difference $\mu-\zeta$
@@ -556,6 +597,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.pathVariation`
 **Name.** Total variation norm $\lVert M-N\rVert_{TV}$ of two path laws
+**Notation.** $\|{M}-{N}\|_{TV}$
 **Meaning.** The total mass $|M-N|(\mathcal C([s,t],\mathbb R))$ of the variation of the signed measure $M-N$. With this convention the norm is at most $2$, and half of it is the largest value of $|M(A)-N(A)|$.
 **Arguments.**
 - `M`: the first path law
@@ -563,18 +605,22 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.positivePartKernel`
 **Name.** Green's function with values in $[0,\infty]$
+**Notation.** $Z^{ {z},+}_{ {β} }({t},{x}\mid {s},{y})$
 **Meaning.** $\max(Z_\beta(t,x\mid s,y),0)$, regarded as an element of $[0,\infty]$. For a strictly positive field this is $Z_\beta(t,x\mid s,y)$. It is defined for $s < t$, with Lean argument order $\beta,s,y,t,x$.
 
 ## `GreensCDRP.GreensFunction.Reading.superposition`
 **Name.** Solution with initial measure $\mu$, $Z_\beta(t,x\mid s;\mu)$
+**Notation.** $Z^{ {z} }_{ {β} }({t},{x}\mid {s};{μ})$
 **Meaning.** $Z_\beta(t,x\mid s;\mu)=\int Z_\beta(t,x\mid s,y)\mu(dy)\in[0,\infty]$, for $s < t$ and any Borel measure $\mu$. The Lean argument order is $\beta,s,t,x$, then $\mu$.
 
 ## `GreensCDRP.GreensFunction.Reading.terminalSuperposition`
 **Name.** Solution with terminal measure $\zeta$, $Z_\beta(t;\zeta\mid s,y)$
+**Notation.** $Z^{ {z} }_{ {β} }({t};{ζ}\mid {s},{y})$
 **Meaning.** $Z_\beta(t;\zeta\mid s,y)=\int Z_\beta(t,x\mid s,y)\zeta(dx)\in[0,\infty]$, for $s < t$ and any Borel measure $\zeta$. The Lean argument order is $\beta,s,t,y$, then $\zeta$.
 
 ## `GreensCDRP.GreensFunction.Reading.partition`
 **Name.** Partition function $Z_\beta(t;\zeta\mid s;\mu)$
+**Notation.** $Z^{ {z} }_{ {β} }({t};{ζ}\mid {s};{μ})$
 **Meaning.** $Z_\beta(t;\zeta\mid s;\mu)=\iint Z_\beta(t,x\mid s,y)\mu(dy)\zeta(dx)\in[0,\infty]$, for $s < t$. In Lean the initial measure $\mu$ comes before the terminal measure $\zeta$, the opposite of the order in the paper's notation.
 
 ## `GreensCDRP.GreensFunction.Reading.explosionThreshold`
@@ -653,6 +699,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.asymptoticSlopeClass`
 **Name.** Heights with asymptotic slopes, $H(\lambda_-,\lambda_+)$
+**Notation.** $H({lm},{lp})$
 **Meaning.** The Borel measurable, locally bounded functions $f:\mathbb R\to\mathbb R$ with $f(x)/x\to\lambda_-$ as $x\to-\infty$ and $f(x)/x\to\lambda_+$ as $x\to+\infty$. The slope at $-\infty$ comes first.
 **Arguments.**
 - `lm`: the slope $\lambda_-$ at $-\infty$
@@ -695,12 +742,14 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.forwardHeight`
 **Name.** KPZ height forward in time, $h_\beta(t,x\mid s;f)$
+**Notation.** $h^{ {z} }_{ {β} }({t},{x}\mid {s};{f})$
 **Meaning.** $x\mapsto\log Z_\beta(t,x\mid s;e^f)$ for $s < t$. The definition requires that $Z_\beta(t,x\mid s;e^f)$ be strictly positive and finite for every $x$.
 **Arguments.**
 - `f`: the initial height $f$, at time $s$
 
 ## `GreensCDRP.GreensFunction.Reading.backwardHeight`
 **Name.** KPZ height backward in time, $h_\beta(t;f\mid s,y)$
+**Notation.** $h^{ {z} }_{ {β} }({t};{f}\mid {s},{y})$
 **Meaning.** $y\mapsto\log Z_\beta(t;e^f\mid s,y)$ for $s < t$. The definition requires that $Z_\beta(t;e^f\mid s,y)$ be strictly positive and finite for every $y$.
 **Arguments.**
 - `f`: the terminal height $f$, at time $t$
@@ -728,12 +777,14 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsPointPolymer`
 **Name.** Point-to-point polymer law $Q^\beta_{(s,y),(t,x)}$
+**Reads.** {Q} is the polymer law from $({s},{y})$ to $({t},{x})$ in the field {z} at inverse temperature {β}
 **Meaning.** A probability measure on $\mathcal C([s,t],\mathbb R)$ such that, for all $k\ge 0$ and $s=t_0 < t_1 < \dots < t_k < t_{k+1}=t$, the law of $(X_{t_1},\dots,X_{t_k})$ has density $\prod_{i=0}^kZ_\beta(t_{i+1},x_{i+1}\mid t_i,x_i)/Z_\beta(t,x\mid s,y)$, with $x_0=y$ and $x_{k+1}=x$. The definition also requires every value of $\mathcal Z_\beta$ entering these densities to be strictly positive. Only interior times are prescribed. That $X_s=y$ and $X_t=x$ almost surely is a theorem.
 **Arguments.**
 - `Q`: the path law that is claimed to be the polymer
 
 ## `GreensCDRP.GreensFunction.Reading.IsMeasurePolymer`
 **Name.** Mixture of point-to-point polymers
+**Reads.** {M} is the mixture of the point-to-point laws {Q} over the endpoint measures {μ} at time {s} and {ζ} at time {t} in the field {z} at inverse temperature {β}
 **Meaning.** For $(\mu,\zeta)\in\mathcal M_{\mathrm{HE}}^2(4)$ and the point-to-point laws $Q_{y,x}$ from $(s,y)$ to $(t,x)$, $M$ is the probability measure on paths with $M(A)=Z_\beta(t;\zeta\mid s;\mu)^{-1}\iint Z_\beta(t,x\mid s,y)Q_{y,x}(A)\zeta(dx)\mu(dy)$ for every Borel $A$. The definition includes $0 < Z_\beta(t;\zeta\mid s;\mu) < \infty$ and measurability of $(y,x)\mapsto Q_{y,x}(A)$. In Lean the family $Q$ is indexed by the starting position first.
 **Arguments.**
 - `Q`: the point-to-point laws $(y,x)\mapsto Q_{y,x}$, starting position first
@@ -741,6 +792,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsMeasurePolymerLaw`
 **Name.** Measure-to-measure polymer law $Q^\beta_{(s;\mu),(t;\zeta)}$
+**Reads.** {M} is the polymer law from the measure {μ} at time {s} to the measure {ζ} at time {t} in the field {z} at inverse temperature {β}
 **Meaning.** The mixture of the point-to-point polymer laws over initial measure $\mu$ and terminal measure $\zeta$, for some choice of the point-to-point laws. That choice is unique almost surely. The definition includes the condition $(\mu,\zeta)\in\mathcal M_{\mathrm{HE}}^2(4)$. This condition holds whenever both measures are in $\mathcal M_{\mathrm{HE}}$ and one of them is a point mass (Remark 2.4). The initial measure comes first.
 **Arguments.**
 - `M`: the path law that is claimed to be the polymer
@@ -798,6 +850,7 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.weylChamber`
 **Name.** Weyl chamber $\mathbb W_n$
+**Notation.** $\mathbb W_{ {n} }$
 **Meaning.** The set of $x\in\mathbb R^n$ with $x_1 < \dots < x_n$.
 **Arguments.**
 - `n`: the number of points
@@ -811,10 +864,12 @@ Arguments with the same name and type have the same role in all the definitions 
 
 ## `GreensCDRP.GreensFunction.Reading.IsStrictlyTotallyPositive`
 **Name.** Strict total positivity
+**Reads.** the Green's function of {z} is strictly totally positive
 **Meaning.** $\det[Z_\beta(t,x_j\mid s,y_i)]_{i,j=1}^n > 0$ for all $n\ge 1$, $s < t$, $\beta\in\mathbb R$, $x_1 < \dots < x_n$ and $y_1 < \dots < y_n$.
 
 ## `GreensCDRP.GreensFunction.Reading.IsStochasticallyDominated`
 **Name.** Stochastic order of path laws
+**Reads.** {P} is stochastically dominated by {Q}
 **Meaning.** $P$ and $Q$ are probability measures on $\mathcal C([s,t],\mathbb R)$ with $\int FdP\le\int FdQ$ for every bounded continuous $F$ that is increasing for the pointwise order of paths. The smaller law comes first.
 **Arguments.**
 - `P`: the smaller law
