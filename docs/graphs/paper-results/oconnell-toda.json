@@ -4,20 +4,6 @@
   "authors": [
     "Neil O’Connell"
   ],
-  "introduction": [
-    {
-      "title": "The paper",
-      "text": "Let $B_0,\\ldots,B_N$ be independent standard Brownian motions and let $X(t)$ be their O’Connell–Yor transform, the diffusion associated with the quantum Toda Hamiltonian. Its zero-drift generator is $\\frac12\\Delta+\\nabla\\log\\psi_0\\cdot\\nabla$, where $\\psi_0$ is the positive Whittaker eigenfunction. The transform is Markov; with the Brownian rows in reverse order, its first coordinate is the logarithm of the semi-discrete polymer partition function. At each $t>0$, the state $X(t)\\in\\mathbb R^{N+1}$ has density $\\psi_0(x)\\vartheta_t(x)$ with respect to Lebesgue measure, where $\\vartheta_t$ is a Whittaker integral against the Gaussian spectral weight and Sklyanin measure. Product Wiener measure is the law of the Brownian input paths, not the measure with respect to which this state-space density is taken."
-    },
-    {
-      "title": "Main results",
-      "text": "- [Theorem 3.1(1)](https://cjanjigi.github.io/KPZ/docs/?paper=oconnell-toda&result=theorem-3.1-1&view=reading). Without drift, the transform is a Markov process with the Toda generator.\n- [Theorem 3.1(4)](https://cjanjigi.github.io/KPZ/docs/?paper=oconnell-toda&result=theorem-3.1-4&view=reading). Its density at each positive time, as an integral over Whittaker functions.\n- [Corollary 4.1](https://cjanjigi.github.io/KPZ/docs/?paper=oconnell-toda&result=corollary-4.1&view=reading). The logarithm of the polymer partition function is the first coordinate of the transform.\n- [Section 2](https://cjanjigi.github.io/KPZ/docs/?paper=oconnell-toda&result=2&view=reading). The Whittaker transform is an isometry onto the permutation-invariant part of $L^2$ of the Sklyanin measure."
-    },
-    {
-      "title": "Scope",
-      "text": "All statements are proved for zero drift. General drift in Theorem 3.1, the conditional laws of the triangle and the endpoint given the whole entrance history (parts (2) and (3)), and the contour integral of Corollary 4.2 are not formalized.\n\nLean also proves two results of Borodin, Corwin and Ferrari for the same polymer at zero drift: the [Fredholm determinant formula](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/OcyLaplaceFredholm.lean#L15) for its Laplace transform, and the [limit of the determinant](https://github.com/cjanjigi/KPZ/blob/main/PathLaws/Polymer/OCY/OcyFredholmLimit.lean#L40) to the weighted Airy determinant."
-    }
-  ],
   "notes": [
     "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
   ],
@@ -259,7 +245,7 @@
       "summary": "Laplace transform as a multiple integral along shifted vertical contours",
       "coverage": {
         "status": "not_in_release",
-        "scope": "For the same Laplace transform at zero drift, Lean has the Fredholm determinant formula of Borodin, Corwin and Ferrari.",
+        "scope": "For the same Laplace transform at zero drift, Lean has the Fredholm determinant formula of Borodin, Corwin and Ferrari (KPZErgodicity.GridTail.ocy_laplace_fredholm) and the limit of the determinant to the weighted Airy determinant (bcf_ocy_fredholm_limit).",
         "links": []
       }
     },

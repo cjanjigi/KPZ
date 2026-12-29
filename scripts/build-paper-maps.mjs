@@ -2,12 +2,11 @@
 
    Inputs
    - docs/repository.json      name and address of the repository, papers, sections, dependencies
-   - docs/guides/PAPER.md      introduction to a paper: every section "## …" is shown on its page
    - docs/coverage/PAPER.md    one row for each numbered result
 
    Outputs
    - docs/graphs/papers.json               the list of papers with the number of results of each status
-   - docs/graphs/paper-results/PAPER.json  introduction, results, coverage and arrows of one paper
+   - docs/graphs/paper-results/PAPER.json  results, coverage and arrows of one paper
 
    Usage: node scripts/build-paper-maps.mjs [--check]
    With --check the files are compared with the ones in the repository. */
@@ -42,20 +41,6 @@ function linksIn(text) {
 /** Text of a cell. Links to Lean are listed below it on the site, so only the words of other links stay. */
 const plain = text => text.replaceAll(/\[([^\[\]]+)\]\([^)]+\.lean[^)]*\)/g, '').replaceAll(/\[([^\[\]]+)\]\([^)]+\)/g, '$1').replaceAll('<br>', ' ')
   .replaceAll('&#124;', '|').replaceAll(/`|\*\*/g, '').replace(/\s+([.,])/g, '$1').trim();
-
-/** The sections of an introduction. Relative links become addresses, since the site has another folder. */
-function introduction(slug, file) {
-  const base = `${repo}/blob/main/docs/${file}`;
-  const sections = read(file).split(/^## /m).slice(1).map(section => {
-    const end = section.indexOf('\n');
-    const text = section.slice(end).trim()
-      .replace(/^```math\n([\s\S]*?)\n```$/gm, (_, formula) => `$$${formula}$$`)
-      .replace(/\]\((?!https?:)([^)\s]+)\)/g, (_, target) => `](${new URL(target, base).href})`);
-    return { title: section.slice(0, end).trim(), text };
-  });
-  if (!sections.length) throw new Error(`docs/${file} has no section`);
-  return sections;
-}
 
 /* ---------- Coverage ---------- */
 
@@ -120,7 +105,6 @@ for (const [slug, config] of Object.entries(papers)) {
   list.push({ slug, title: config.title, authors: config.authors, counts });
   files.set(`paper-results/${slug}.json`, {
     slug, title: config.title, authors: config.authors,
-    introduction: introduction(slug, config.guide.replace(/^docs\//, '')),
     notes: [...(config.version ? [`Numbering follows the ${config.version}.`] : []), `Lean snapshot ${snapshot.slice(0, 7)}. The graph shows selected dependencies between the printed proofs.`],
     coverage: `${repo}/blob/main/docs/coverage/${slug}.md`,
     clusters, results, edges,

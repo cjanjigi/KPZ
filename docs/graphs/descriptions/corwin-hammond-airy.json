@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Results",
+    "text": "The coverage table has 6 entries, one for each numbered result or topic of the paper.\n\n- **Restricted:** 4. [Definition 2.13](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=definition-2.13&view=reading), [Theorem 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=theorem-3.1&view=reading), [Proposition 3.6](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=proposition-3.6&view=reading), [Proposition 3.7](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=proposition-3.7&view=reading).\n- **Supporting Lean:** 2. [Theorem 3.8](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=theorem-3.8&view=reading), [Proposition 3.12](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=proposition-3.12&view=reading)."
+  },
+  {
+    "title": "Lean statements",
+    "text": "The entries refer to 10 theorems and 1 definition, from the library `PathLaws`."
+  },
+  {
+    "title": "Conventions of Lean",
+    "text": "Lean gives a value to every expression, also where the mathematical expression has none. The conventions that occur in the statements or in the definitions behind them, with the number of statements: indices start at zero (10); object given by a choice (8); division by zero (7); from real numbers to $[0,\\infty]$ (7); real powers (7); image of a measure (6); supremum or infimum in $\\mathbb R$ (5); square root of a negative number (3); limit points and one-sided limits (1); truncated subtraction (1). The Lean guide of each statement explains them and gives the places."
+  }
+]

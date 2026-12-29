@@ -2,7 +2,7 @@
 
      node scripts/check-pages.mjs [--paper PAPER] [--width 390] [--every N] [--port N]
 
-   The script opens the list of papers, the introduction to each paper and each result, with all
+   The script opens the list of papers, the page of each paper and each result, with all
    statements and guides and three definitions of each guide, and uses the graph as a reader does. It
    reports errors of the page, formulas that MathJax cannot read, text that contains unprocessed TeX,
    and pages that are wider than the window. Run it at the default width of 1500 and at 390.
@@ -79,13 +79,13 @@ try {
     await card.click(); await page.waitForSelector('.detail .scope');
     if (new URL(page.url()).searchParams.get('result') !== name) problems.push('selecting a result does not change the address');
     await page.goBack(); await page.waitForSelector('.detail h2');
-    if (await page.locator('.card.selected').count()) problems.push('the way back does not lead to the introduction');
+    if (await page.locator('.card.selected').count()) problems.push('the way back does not lead to the page of the paper');
     await page.fill('#search', 'no such result'); if (await page.locator('.card:visible').count()) problems.push('the search does not filter');
     for (const link of await page.$$eval('.detail .st-prose a', links => links.map(link => link.href))) {
       const query = new URL(link).searchParams, id = query.get('result');
-      if (id && !await page.locator(`.card[data-id="${id}"]`).count() && query.get('paper') === slug) problems.push(`the introduction links to ${id}, which does not exist`);
+      if (id && !await page.locator(`.card[data-id="${id}"]`).count() && query.get('paper') === slug) problems.push(`the description links to ${id}, which does not exist`);
     }
-    report(`${slug}, introduction`, problems);
+    report(`${slug}, description`, problems);
   }
 
   const total = { results: 0, statements: 0, guides: 0, definitions: 0 };

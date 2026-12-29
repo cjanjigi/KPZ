@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Results",
+    "text": "The coverage table has 43 entries, one for each numbered result or topic of the paper.\n\n- **Formalized:** 36.\n- **Restricted:** 1. [1.5](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=1.5&view=reading).\n- **Not in this snapshot:** 6. 1.6, B.1, B.2, B.3, B.4, B.5."
+  },
+  {
+    "title": "Lean statements",
+    "text": "The entries refer to 56 theorems, from the libraries `KPZHorizon` (48) and `PathLaws` (8)."
+  },
+  {
+    "title": "Definitions in the statements",
+    "text": "The definitions of this repository that occur in the largest number of the statements above:\n\n- The inverse temperature β of the KPZ horizon is strictly positive. [`KPZHorizon.Horizon.Reading.PositiveTemperature`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Setting.lean#L166), in 24 statements.\n- The horizon H lies in D(ℝ,C(ℝ)), with local uniform convergence in space. [`KPZHorizon.Horizon.Reading.HorizonPath`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Definitions/Heights.lean#L283), in 15 statements.\n- The horizon law Pᵦ has marginal μ at every finite ordered list of drifts. [`KPZHorizon.Horizon.Reading.IsHorizonLaw`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Definitions/Heights.lean#L291), in 15 statements.\n- Right-continuous paths with left limits, indexed by all real drifts. [`KPZHorizon.Horizon.Reading.CadlagPath`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Definitions/Heights.lean#L275), in 15 statements.\n- The strictly ordered drift vector λ. [`KPZHorizon.Horizon.Reading.OrderedDrifts`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Definitions/Heights.lean#L257), in 11 statements.\n- **Real process indexed by $L^2(\\mathbb R^2)$.** A family $W(f)(\\omega)$ of real numbers indexed by $f\\in L^2(\\mathbb R^2)$ and $\\omega\\in\\Omega$. [`KPZHorizon.Horizon.Reading.SpaceTimeNoise`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Setting.lean#L282), in 9 statements.\n- **Space-time white noise.** $W$ is a white noise under $\\mathbb P$ if each $W(f)$ is measurable, $W$ is a Gaussian process with $\\mathbb E[W(f)]=0$ and $\\mathbb E[W(f)W(g)]=\\int_{\\mathbb R^2}fg$, and $W(af+bg)=aW(f)+bW(g)$ almost surely. [`KPZHorizon.Horizon.Reading.IsSpaceTimeWhiteNoise`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Setting.lean#L271), in 9 statements.\n- **Random normalized field.** A function that assigns to each outcome $\\omega$ a continuous function of $(s,y,t,x;\\beta)$, $s\\le t$. [`KPZHorizon.Horizon.Reading.NormalizedGreenField`](https://github.com/cjanjigi/KPZ/blob/main/KPZHorizon/Horizon/Reading/Setting.lean#L135), in 8 statements."
+  },
+  {
+    "title": "Conventions of Lean",
+    "text": "Lean gives a value to every expression, also where the mathematical expression has none. The conventions that occur in the statements or in the definitions behind them, with the number of statements: division by zero (54); integral of a function that is not integrable (53); indices start at zero (46); logarithm outside $(0,\\infty)$ (38); square root of a negative number (36); image of a measure (23); classes of functions up to null sets (16); from $[0,\\infty]$ to real numbers (13); real powers (9); limit points and one-sided limits (6); from real numbers to $[0,\\infty]$ (4); derivative of a function that is not differentiable (4); integral with values in $[0,\\infty]$ (3); series that does not converge (1); truncated subtraction (1). The Lean guide of each statement explains them and gives the places."
+  }
+]

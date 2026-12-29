@@ -35,13 +35,13 @@ The words are generated from the compiled statement, with one template for each 
 
 ## Sources of the site
 
-These files are written by hand and are easier to read on the site.
+These files are written by hand, except for `guides/`, and are easier to read on the site.
 
 | Source | Shown as |
 | --- | --- |
-| `guides/PAPER.md` | Introduction to a paper |
+| `guides/PAPER.md`, generated | Description of the formalization of a paper: coverage, definitions, conventions of Lean |
 | `coverage/PAPER.md` | Results of a paper with their scope and Lean declarations |
 | `statements/PAPER.md`, `PAPER-definitions.md` | Plain-text statements, names and notation |
 | `repository.json` | Papers, sections and arrows between results |
 
-Everything in `graphs/` is generated. [scripts/README.md](../scripts/README.md) has the commands.
+Everything in `graphs/` and `guides/` is generated. [scripts/README.md](../scripts/README.md) has the commands.

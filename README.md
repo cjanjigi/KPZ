@@ -6,7 +6,7 @@ This repository collects Lean 4 formalizations of results on the Kardar–Parisi
 
 ## Reading the statements
 
-**The place to read this formalization is the [interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/).** Choose a paper there to see its introduction and its results, with what each of them uses. Select a result to read it. Every Lean statement is taken apart into its objects, hypotheses and conclusion, in words next to the Lean text, and every name in it can be opened, down to Mathlib and core Lean. No knowledge of Lean is needed.
+**The place to read this formalization is the [interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/).** Choose a paper there to see which of its results are formalized and how they depend on each other. Select a result to read it. Every Lean statement is taken apart into its objects, hypotheses and conclusion, in words next to the Lean text, and every name in it can be opened, down to Mathlib and core Lean. No knowledge of Lean is needed.
 
 The Lean kernel checks the proofs. Whether a formal statement says what the paper says is for a reader to decide, and the Lean guide is made for this. [How to verify a statement](docs/README.md#how-to-verify-a-statement)
 

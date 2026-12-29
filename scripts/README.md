@@ -3,7 +3,7 @@
 These scripts build the [interactive graph and Lean guide](../docs/README.md) from the compiled library and the Markdown sources in `docs/`. None of them changes a Lean file. They need Node 20 or later and, except for `check-pages.mjs`, no other package.
 
 ```
-docs/guides/PAPER.md, docs/repository.json
+docs/repository.json
         ▼
 docs/coverage/PAPER.md ──────► build-paper-maps ──► docs/graphs/paper-results/PAPER.json, papers.json
         │ links to declarations                                   │
@@ -13,14 +13,17 @@ compiled library ──► export-statements.lean ──► build-statements ─
         docstrings, docs/statements/ ──────────────┘     │                       │
         reading/phrases.json, conventions.json ──────────┘                       ▼
                                                                  docs/paper-map.html
+
+paper-results, statements ──► build-descriptions ──► docs/graphs/descriptions/PAPER.json, docs/guides/PAPER.md
 ```
 
 | Command | Purpose | Needs Lean |
 | --- | --- | --- |
-| `node scripts/build-paper-maps.mjs` | List of papers, introductions, results and arrows, from `docs/guides/`, `docs/coverage/` and `docs/repository.json` | no |
+| `node scripts/build-paper-maps.mjs` | List of papers, results and arrows, from `docs/coverage/` and `docs/repository.json` | no |
 | `node scripts/build-import-map.mjs` | Graph of module imports | no |
 | `node scripts/build-statements.mjs` | Statements, guides and definitions. Run `lake build` first. `--save FILE` keeps the export. | yes |
 | `node scripts/build-statements.mjs --export FILE` | The same from an earlier export, after a change of wording only | no |
+| `node scripts/build-descriptions.mjs` | Description of the formalization of each paper: coverage, definitions, conventions of Lean. Run it last. | no |
 | `node scripts/check-statements.mjs` | Consistency of the generated data | no |
 | `node scripts/check-docs.mjs [--write]` | Links of the Markdown files. A link to a theorem has to lead to its Lean guide. `--write` corrects links. | no |
 | `node scripts/update-links.mjs REF [--write]` | Corrects the line numbers in links after a change of Lean files. `REF` is a revision with correct links. | no |
@@ -29,14 +32,14 @@ compiled library ──► export-statements.lean ──► build-statements ─
 | `node scripts/check-pages.mjs` | Opens every page of the graph and Lean guide in a browser and looks for errors. Needs Playwright. | no |
 | `node scripts/serve-docs.mjs` | Local preview | no |
 
-After a change of a Markdown source, run `build-paper-maps`, `build-statements` and `check-docs`.
+After a change of a Markdown source, run `build-paper-maps`, `build-statements`, `build-descriptions` and `check-docs`.
 
 ## Addresses
 
 | Address | Page |
 | --- | --- |
 | `docs/` | List of papers |
-| `docs/?paper=PAPER` | Introduction to a paper beside the graph of its results |
+| `docs/?paper=PAPER` | Description of the formalization of a paper beside the graph of its results |
 | `docs/?paper=PAPER&result=ID` | A result beside the graph |
 | `docs/?paper=PAPER&result=ID&view=reading` | The same in the reader view, where the text has the whole window |
 | `…&statement=LEAN.NAME` | One Lean statement of the result, opened |
@@ -95,7 +98,6 @@ Metadata has no effect on proofs. A change of docstrings does change the source 
 Copy `scripts/`, `docs/assets/`, `docs/paper-map.html`, `docs/import-map.html` and `docs/index.html` without changes. They contain nothing about a particular library. Then write
 
 - `docs/repository.json`, with the settings below;
-- `docs/guides/PAPER.md` for each paper, the introduction. Each section that begins with `## ` is shown;
 - `docs/coverage/PAPER.md` for each paper, with links to the declarations.
 
 This is enough for the graph and the Lean guides. `check-docs.mjs --write` adds the links of the coverage tables to the site. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
@@ -105,7 +107,7 @@ This is enough for the graph and the Lean guides. `check-docs.mjs --write` adds 
 | `name`, `repository`, `site` | Name, address on GitHub, address of `docs/` on the web |
 | `snapshot` | Commit of the Lean development that is published |
 | `startModule` | Module at which the import map opens. Optional. |
-| `papers` | For each paper, under its short name: `title`, `authors`, `guide` (path of the introduction), `columns`, `sections` (titles in order), `dependencies`, and optionally `version` and `groupBySection` |
+| `papers` | For each paper, under its short name: `title`, `authors`, `reference` (journal and link, in Markdown), `columns`, `sections` (titles in order), `dependencies`, and optionally `version` and `groupBySection` |
 
 `columns` names the columns of the coverage table in order, without the title, which is always the second column. The first is `label`, then come `topic` (a description, optional), `scope` (label and scope) and `links` (optional, if the links stand in the scope). The header row of the table begins with `Paper` or `Source`. `dependencies` maps the number of a result to the numbers of the results that its printed proof uses, separated by spaces, or as a list if a label contains a space.
 

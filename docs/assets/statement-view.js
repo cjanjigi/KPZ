@@ -95,7 +95,7 @@ window.LeanStatements = (() => {
         parent.append(piece.slice(from, match.index));
         if (match[1]) parent.append(el('code', '', match[1]));
         else if (match[2]) parent.append(el('strong', '', match[2]));
-        else { const link = el('a', '', match[3]); link.href = match[4]; link.target = '_blank'; link.rel = 'noopener noreferrer'; parent.append(link); }
+        else { const code = match[3].match(/^`(.+)`$/), link = el('a', '', code ? '' : match[3]); if (code) link.append(el('code', '', code[1])); link.href = match[4]; link.target = '_blank'; link.rel = 'noopener noreferrer'; parent.append(link); }
         from = match.index + match[0].length;
       }
       parent.append(piece.slice(from));
@@ -482,7 +482,7 @@ window.LeanStatements = (() => {
     return true;
   }
 
-  /** Statements whose results have no number in the paper, for the introduction panel. */
+  /** Statements whose results have no number in the paper, for the page of the paper. */
   async function renderUnnumbered(parent, slug) {
     const loaded = await load(slug);
     if (!parent.isConnected || !loaded?.unnumbered.length) return;

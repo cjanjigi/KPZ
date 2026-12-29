@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Results",
+    "text": "The coverage table has 20 entries, one for each numbered result or topic of the paper.\n\n- **Formalized:** 7.\n- **Restricted:** 4. [§§2.1–2.4](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=2.1-2.4&view=reading), [Theorem 3.3](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-3.3&view=reading), [Theorem 9.1](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-9.1&view=reading), [Theorem 12.1 and §12.2](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-12.1-and-12.2&view=reading).\n- **Not in this snapshot:** 9. §3.5, Lemma 4.2 and its corollary, Theorem 6.1 and the group remark, Theorems 6.2–6.3, §7 and Theorem 7.1, §8, §10, §11 and Theorem 11.1, §12.3 and Theorems 12.2–12.3."
+  },
+  {
+    "title": "Lean statements",
+    "text": "The entries refer to 27 theorems and 5 definitions, from the library `ExtremeDecomposition`."
+  },
+  {
+    "title": "Definitions in the statements",
+    "text": "The definitions of this repository that occur in the largest number of the statements above:\n\n- §3.3: Q is a kernel on Ω bundled with Mathlib's Markov property for its rows. [`ExtremeDecomposition.Dynkin.Reading.MarkovKernel`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L100), in 11 statements.\n- §2.3: P is the barycentre of μ when each event probability is its μ-average. [`ExtremeDecomposition.Dynkin.Reading.IsBarycentre`](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=2.1-2.4&statement=ExtremeDecomposition.Dynkin.Reading.IsBarycentre&view=reading), in 9 statements.\n- §2.1: Mₑ is the set of extreme points of M. [`ExtremeDecomposition.Dynkin.Reading.extremePoints`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L57), in 7 statements.\n- §3.1: F₀ is H-sufficient for M by (3.1) and (3.2) with the same Q. [`ExtremeDecomposition.Dynkin.Reading.IsHSufficient`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L123), in 7 statements.\n- §2.1: P is extreme if only the point mass at P represents it. [`ExtremeDecomposition.Dynkin.Reading.IsExtremePoint`](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=2.1-2.4&statement=ExtremeDecomposition.Dynkin.Reading.IsExtremePoint&view=reading), in 6 statements.\n- §2.1: μ is concentrated on S when μ-almost every point belongs to S. [`ExtremeDecomposition.Dynkin.Reading.IsConcentratedOn`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L64), in 5 statements.\n- §4.2: a B-space admits a support system W. [`ExtremeDecomposition.Dynkin.Reading.IsBSpace`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L220), in 5 statements.\n- §6.1: the probability P is invariant, PQ = P. [`ExtremeDecomposition.Dynkin.Reading.IsInvariantMeasure`](https://github.com/cjanjigi/KPZ/blob/main/ExtremeDecomposition/Dynkin/Reading/Definitions.lean#L159), in 4 statements."
+  },
+  {
+    "title": "Conventions of Lean",
+    "text": "Lean gives a value to every expression, also where the mathematical expression has none. The conventions that occur in the statements or in the definitions behind them, with the number of statements: integral with values in $[0,\\infty]$ (25); integral of a function that is not integrable (25); from $[0,\\infty]$ to real numbers (18); division by zero (2); indices start at zero (2); image of a measure (2). The Lean guide of each statement explains them and gives the places."
+  }
+]

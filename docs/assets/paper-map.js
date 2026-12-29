@@ -1,6 +1,6 @@
 /* The interactive graph and Lean guide.
 
-   Three pages in one file: the list of papers, a paper (its introduction beside the graph of its
+   Three pages in one file: the list of papers, a paper (the description of its formalization beside the graph of its
    results), and a result (its statements beside the graph). In the reader view the graph becomes a
    narrow list, and the text has the rest of the window. The address holds the state:
 
@@ -81,7 +81,7 @@ async function show(state) {
     document.body.classList.add('app');
     setReader(state.reading);
     if (results.has(state.result)) await openResult(state.result, state.statement);
-    else await openIntroduction(state.statement);
+    else await openDescription(state.statement);
   } catch (error) {
     ui.problem.hidden = false; ui.problem.textContent = error.message;
   }
@@ -114,10 +114,13 @@ function showHome() {
 /* ---------- A paper ---------- */
 
 async function openPaper(slug) {
-  const response = await fetch(`graphs/paper-results/${encodeURIComponent(slug)}.json`);
-  if (!response.ok) throw new Error('The data of this paper could not be loaded.');
-  const data = await response.json();
-  paper = { ...data, slug };
+  const read = async folder => {
+    const response = await fetch(`graphs/${folder}/${encodeURIComponent(slug)}.json`);
+    if (!response.ok) throw new Error('The data of this paper could not be loaded.');
+    return response.json();
+  };
+  const [data, description] = await Promise.all([read('paper-results'), read('descriptions')]);
+  paper = { ...data, description, slug };
   results = new Map(paper.results.map(result => [result.id, result]));
   uses = new Map(paper.results.map(({ id }) => [id, []])); usedBy = new Map(paper.results.map(({ id }) => [id, []]));
   for (const { from, to } of paper.edges) { uses.get(to).push(from); usedBy.get(from).push(to); }
@@ -304,13 +307,15 @@ function setDetail(...nodes) {
   ui.reader.scrollTop = 0;
 }
 
-async function openIntroduction(statement) {
+async function openDescription(statement) {
   selected = null; hovered = null; onlyConnected = false;
   refresh(); setSteps();
   document.title = `${paper.title} · Interactive graph and Lean guide · ${repository.name}`;
   const unnumbered = el('div', 'statements');
-  setDetail(el('h1', '', paper.title), el('p', 'authors', paper.authors.join(', ')),
-    ...paper.introduction.flatMap(({ title, text }) => [el('h2', '', title), kit().prose(text)]),
+  // Titles of journals are in italics in Markdown, which the page does not need.
+  const reference = repository.papers[paper.slug].reference?.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1$2');
+  setDetail(el('h1', '', paper.title), el('p', 'authors', paper.authors.join(', ')), reference && kit().prose(reference),
+    ...paper.description.flatMap(({ title, text }) => [el('h2', '', title), kit().prose(text)]),
     unnumbered,
     el('p', 'small', ...paper.notes.flatMap(note => [note, ' ']), link('Coverage table', paper.coverage)));
   kit().typeset(ui.detail);
