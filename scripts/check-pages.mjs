@@ -2,12 +2,13 @@
 
      node scripts/check-pages.mjs [--paper PAPER] [--width 390] [--every N] [--port N]
 
-   For each result the script opens all statements and guides and three definitions of each guide. It
+   The script opens the list of papers, the introduction to each paper and each result, with all
+   statements and guides and three definitions of each guide, and uses the graph as a reader does. It
    reports errors of the page, formulas that MathJax cannot read, text that contains unprocessed TeX,
    and pages that are wider than the window. Run it at the default width of 1500 and at 390.
 
    Needs Playwright with Chromium: `npm install --no-save playwright && npx playwright install chromium`.
-   Without a network, --cdn FOLDER takes Cytoscape and MathJax from a folder of npm packages, and the
+   Without a network, --cdn FOLDER takes MathJax from a folder of npm packages, and the
    environment variable CHROMIUM names the browser to use. */
 
 import { spawn } from 'node:child_process';
@@ -63,6 +64,30 @@ try {
     const file = new URL(route.request().url()).pathname.replace('/npm/', '').replace(/@[\d.]+/, '');
     route.fulfill({ body: readFileSync(path.join(cdn, file)), contentType: 'text/javascript' });
   });
+  const address = query => `http://127.0.0.1:${port}/paper-map.html${query}`;
+  const report = (place, problems) => { const all = [...new Set([...problems, ...errors.splice(0)])]; if (all.length) { failed++; console.error(`${place}\n  ${all.slice(0, 5).join('\n  ')}`); } };
+
+  await page.goto(address('')); await page.waitForSelector('.papers li');
+  const { problems: onList } = await page.evaluate(inspect);
+  report('list of papers', onList);
+  for (const slug of await page.$$eval('#paper-select option', options => options.map(option => option.value).filter(Boolean))) {
+    if (only && only !== slug) continue;
+    await page.goto(address(`?paper=${slug}`)); await page.waitForSelector('.detail h2');
+    const { problems } = await page.evaluate(inspect);
+    // A result, its neighbours, the way back, and the search, as a reader uses them.
+    const card = page.locator('.card').first(), name = await card.getAttribute('data-id');
+    await card.click(); await page.waitForSelector('.detail .scope');
+    if (new URL(page.url()).searchParams.get('result') !== name) problems.push('selecting a result does not change the address');
+    await page.goBack(); await page.waitForSelector('.detail h2');
+    if (await page.locator('.card.selected').count()) problems.push('the way back does not lead to the introduction');
+    await page.fill('#search', 'no such result'); if (await page.locator('.card:visible').count()) problems.push('the search does not filter');
+    for (const link of await page.$$eval('.detail .st-prose a', links => links.map(link => link.href))) {
+      const query = new URL(link).searchParams, id = query.get('result');
+      if (id && !await page.locator(`.card[data-id="${id}"]`).count() && query.get('paper') === slug) problems.push(`the introduction links to ${id}, which does not exist`);
+    }
+    report(`${slug}, introduction`, problems);
+  }
+
   const total = { results: 0, statements: 0, guides: 0, definitions: 0 };
   let index = 0;
   for (const file of readdirSync(path.join(root, 'docs/graphs/statements'))) {
@@ -70,8 +95,8 @@ try {
     if (only && only !== slug) continue;
     for (const id of Object.keys(JSON.parse(readFileSync(path.join(root, 'docs/graphs/statements', file), 'utf8')).results)) {
       if (index++ % every) continue;
-      const view = total.results % 2 ? '&view=reading' : '';
-      await page.goto(`http://127.0.0.1:${port}/paper-map.html?paper=${slug}&result=${encodeURIComponent(id)}${view}`);
+      const view = total.results % 2 ? '&view=reading' : '';   // both views in turn
+      await page.goto(address(`?paper=${slug}&result=${encodeURIComponent(id)}${view}`));
       let found;
       try { await page.waitForSelector('.st-item', { timeout: 15000 }); found = await page.evaluate(inspect); }
       catch (error) { found = { statements: 0, guides: 0, definitions: 0, problems: [error.message.split('\n')[0]] }; }

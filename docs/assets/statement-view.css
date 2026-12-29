@@ -1,11 +1,13 @@
 /* Statements in the result panel. */
 .st-item { border: 1px solid var(--line); border-radius: 7px; margin: 0 0 9px; background: #fff; }
+.st-item { scroll-margin-top: 62px; }
 .st-item > summary { cursor: pointer; padding: 10px 13px; font-size: 14px; line-height: 1.45; }
 .st-item > summary code { overflow-wrap: anywhere; }
 .st-item[open] > summary { border-bottom: 1px solid var(--line); }
 .st-number { font-weight: 700; margin-right: 8px; }
 .st-statement { padding: 15px 15px 6px; container-type: inline-size; }
 .st-statement h4 { font-size: 13px; font-weight: 700; margin: 18px 0 6px; }
+.st-statement > :first-child > h4:first-child { margin-top: 0; }
 .st-prose { font-size: 15px; }
 .st-prose p, .st-prose ul { margin: 0 0 11px; }
 .st-prose ul { padding-left: 20px; }
@@ -14,8 +16,8 @@
 .st-prose code, .st-item summary code, .st-card h4 code { font-size: .9em; }
 .st-words { color: #44525a; border-left: 3px solid #cfe0d7; padding-left: 12px; }
 .st-words p:last-child { margin-bottom: 0; }
-.reading-panel p.st-note { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
-.reading-panel p.st-source { color: var(--muted); font-size: 12px; margin: 9px 0 10px; }
+.detail p.st-note { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+.detail p.st-source { color: var(--muted); font-size: 12px; margin: 9px 0 10px; }
 
 /* Lean text. Names from this project are green. Every other symbol is a link as well. */
 .st-code { border: 1px solid #e0e6e3; border-radius: 6px; background: #fafbf9; overflow-x: auto; }
@@ -46,13 +48,13 @@
 .st-close { font-size: 12px; padding: 3px 8px; flex: none; }
 .st-card .st-prose { font-size: 14px; overflow-x: auto; overflow-y: hidden; }
 .st-local { font-size: 13px; background: #fff; border: 1px solid #e0e6e3; border-radius: 6px; padding: 8px 11px; margin-bottom: 9px; }
-.reading-panel .st-local p { margin: 0 0 4px; }
+.detail .st-local p { margin: 0 0 4px; }
 .st-local summary { cursor: pointer; }
 .st-local ul { margin: 6px 0 2px; padding-left: 18px; }
 .st-local li { margin-bottom: 4px; }
 /* What each argument of a definition stands for. */
 .st-reading { margin-bottom: 10px; }
-.reading-panel p.st-pattern { margin: 0 0 5px; font-size: 13px; }
+.detail p.st-pattern { margin: 0 0 5px; font-size: 13px; }
 .st-arguments-scroll { overflow-x: auto; }
 .st-arguments { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; border: 1px solid #e0e6e3; }
 .st-arguments th, .st-arguments td { text-align: left; vertical-align: top; padding: 5px 9px; border-top: 1px solid #e8edea; font-weight: 400; line-height: 1.45; }
@@ -79,7 +81,7 @@
 .st-chip.st-row { font: inherit; border-color: transparent; background: transparent; padding: 2px 5px; }
 .st-chip.st-row:hover { background: #eaf4ee; }
 .st-row code { color: #17614f; font-size: 12px; margin-left: 8px; }
-.reading-panel .st-error { color: #854537; }
+.detail .st-error { color: #854537; }
 .st-tip { position: fixed; z-index: 40; max-width: min(430px, calc(100vw - 16px)); background: #22302c; color: #f5f8f6; border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; pointer-events: none; }
 .st-tip code { display: block; font-size: 11.5px; color: #bfe0d2; overflow-wrap: anywhere; }
 
@@ -96,8 +98,8 @@
 .rg-label { display: inline-block; min-width: 1.9em; color: #17614f; font-size: 12px; font-weight: 700; }
 .rg-lean { overflow-x: auto; margin-top: 1px; }
 .rg-lean code, .rg-ladder code, .rg-objects code { font: 11.5px/1.55 ui-monospace, "JuliaMono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; color: #53636b; white-space: pre-wrap; overflow-wrap: anywhere; }
-.reading-panel p.rg-lead { margin: 4px 0 2px; font-size: 14px; color: #44525a; }
-.reading-panel p.rg-only { color: #17614f; font-size: 12px; font-weight: 700; }
+.detail p.rg-lead { margin: 4px 0 2px; font-size: 14px; color: #44525a; }
+.detail p.rg-only { color: #17614f; font-size: 12px; font-weight: 700; }
 .rg-inner { border-left: 2px solid #dbe7e1; margin-left: 5px; padding-left: 13px; }
 .rg-list { list-style: none; margin: 0; padding: 0 0 0 5px; }
 .rg-list > li { margin: 0 0 5px; padding-left: 9px; border-left: 2px solid transparent; }
@@ -129,7 +131,7 @@
 /* Side by side when there is room. */
 @container (min-width: 940px) {
   .st-text { float: left; width: calc(46% - 15px); }
-  .st-lean { margin-left: calc(46% + 15px); }
+  .st-text + .st-lean { margin-left: calc(46% + 15px); }
   .st-text > h4:first-child, .st-lean > h4:first-child { margin-top: 0; }
   .st-lean::after { content: ""; display: block; clear: both; }
   .rg-holder { clear: both; }
@@ -138,9 +140,4 @@
   .rg-lean { margin-top: 4px; }
 }
 
-/* Reading view: the panel takes the whole width and the graph is hidden. */
-.reading-view .workspace { grid-template-columns: minmax(0, 1fr); height: auto; }
-.reading-view .graph-region, .reading-view .legend, .reading-view .map-toolbar .button-group { display: none; }
-.reading-view .reading-panel { border-left: 0; overflow: visible; padding: 24px 34px; }
-.view-toggle { float: right; margin: 0 0 8px 12px; font-size: 13px; }
-@media print { .st-close, .view-toggle, .st-tip { display: none; } }
+@media print { .st-close, .st-tip { display: none; } }

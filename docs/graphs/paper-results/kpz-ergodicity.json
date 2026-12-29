@@ -6,23 +6,36 @@
     "Firas Rassoul-Agha",
     "Timo Seppäläinen"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result.",
-    "Numbering follows the 12 May 2026 resubmission."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "Write $Z(t,y\\mid s,x)$ for the stochastic heat equation’s fundamental solution from $(s,x)$ to $(t,y)$, and $h=\\log Z$ for its Hopf–Cole height. The paper indexes stationary profiles by their spatial slope $\\lambda$. Its Busemann cocycles $b^{\\lambda-}$ and $b^{\\lambda+}$ are limits of logarithmic Green-function ratios as the source recedes along slope $\\lambda$; the superscripts denote limits from below and above in the slope parameter. At a fixed time their spatial increments have the law of $B(y)-B(x)+\\lambda(y-x)$ for two-sided standard Brownian motion $B$. A slope is exceptional when the two limiting cocycles differ. In the paper’s notation, the backward semi-infinite polymer ending at $(t,y)$ has quenched law $Q^{Z,b}_{(t,y)}$.\n\nThe shape theorem gives the free-energy rate $-1/24$ and the effective Hamiltonian $\\overline H(p)=p^2/2-1/24$. The Busemann cocycles are the correctors and couple the stationary solutions, and the dynamics synchronizes initial profiles at slopes that are not exceptional."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.1&view=reading). The Busemann process, constructed from the driving noise, with its Brownian marginals, independence of the future, and regularity on one event.\n- [Theorem 3.8](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.8&view=reading). The shape theorem for the logarithm of the Green’s function.\n- [Theorem 3.23](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.23&view=reading). Limits of ratios of solutions, on one event for all admissible initial data and all slopes that are not exceptional.\n- [Theorem 3.29](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.29&view=reading). Brownian motion with drift is invariant and totally ergodic for the height. Every ergodic invariant law has deterministic slopes $a_-$ and $a_+$, and it is a Brownian law unless these are nonzero and opposite.\n- [Theorem 3.35](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.35&view=reading). Synchronization at a fixed slope.\n- [Theorem 3.38](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity&result=theorem-3.38&view=reading). Simultaneous attraction for all slopes, and two strictly separated profiles at each exceptional slope."
+    },
+    {
+      "title": "Scope",
+      "text": "All numbered theorems, propositions, lemmas and corollaries are formalized, with the scope stated at each result. Theorems 3.35 and 3.38 concern attraction along each prescribed countable unbounded set of times. A few remarks are covered in part."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-ergodicity.md",
+  "notes": [
+    "Numbering follows the 12 May 2026 resubmission.",
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/kpz-ergodicity.md",
   "clusters": [
     {
       "id": "section-1",
-      "title": "Introduction",
+      "title": "1. Introduction",
       "members": [
         "remark-1.1"
       ]
     },
     {
       "id": "section-2",
-      "title": "Solutions of SHE and KPZ",
+      "title": "2. Solutions of SHE and KPZ",
       "members": [
         "remark-2.1",
         "theorem-2.2",
@@ -31,7 +44,7 @@
     },
     {
       "id": "section-3",
-      "title": "Main results",
+      "title": "3. Main results",
       "members": [
         "theorem-3.1",
         "theorem-3.2",
@@ -79,7 +92,7 @@
     },
     {
       "id": "section-5",
-      "title": "Busemann construction",
+      "title": "5. Busemann construction",
       "members": [
         "proposition-5.1",
         "proposition-5.2",
@@ -92,7 +105,7 @@
     },
     {
       "id": "section-6",
-      "title": "Shape theorems",
+      "title": "6. Shape theorems",
       "members": [
         "lemma-6.1",
         "proposition-6.2",
@@ -106,7 +119,7 @@
     },
     {
       "id": "section-7",
-      "title": "Busemann limits",
+      "title": "7. Busemann limits",
       "members": [
         "remark-7.1",
         "proposition-7.2",
@@ -118,7 +131,7 @@
     },
     {
       "id": "section-8",
-      "title": "Ergodicity and symmetries",
+      "title": "8. Ergodicity and symmetries",
       "members": [
         "corollary-8.1",
         "theorem-8.2"
@@ -126,7 +139,7 @@
     },
     {
       "id": "section-9",
-      "title": "Semi-infinite polymers",
+      "title": "9. Semi-infinite polymers",
       "members": [
         "theorem-9.1",
         "remark-9.2",
@@ -142,7 +155,7 @@
     },
     {
       "id": "section-11",
-      "title": "Ergodic solutions",
+      "title": "11. Ergodic solutions",
       "members": [
         "lemma-11.1",
         "remark-11.2",
@@ -721,6 +734,10 @@
           {
             "label": "KPZErgodicity.Reading.line_busemann_limit_fixed_slope",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Ergodicity/Reading/Theorems/Limits.lean#L188"
+          },
+          {
+            "label": "Line limit at a fixed slope",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/LineLimit/LineBusemannLimitFixedSlope.lean#L31"
           }
         ]
       }
@@ -1605,6 +1622,10 @@
           {
             "label": "KPZErgodicity.semi_infinite_polymers",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/PolymerSpeed/SemiInfinitePolymers.lean#L47"
+          },
+          {
+            "label": "Backward polymer laws",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZErgodicity/Frozen/Main/BackwardPolymer/BackwardPolymerExistsUnique.lean#L37"
           }
         ]
       }
@@ -2380,43 +2401,35 @@
   "edges": [
     {
       "from": "theorem-3.1",
-      "to": "theorem-3.5",
-      "evidence": "3.5, proof"
+      "to": "theorem-3.5"
     },
     {
       "from": "theorem-3.2",
-      "to": "theorem-3.5",
-      "evidence": "3.5, proof"
+      "to": "theorem-3.5"
     },
     {
       "from": "corollary-3.4",
-      "to": "theorem-3.5",
-      "evidence": "3.5, proof"
+      "to": "theorem-3.5"
     },
     {
       "from": "theorem-3.8",
-      "to": "corollary-3.10",
-      "evidence": "3.10, proof"
+      "to": "corollary-3.10"
     },
     {
       "from": "theorem-3.16",
-      "to": "corollary-3.17",
-      "evidence": "3.17, proof"
+      "to": "corollary-3.17"
     },
     {
       "from": "theorem-3.5",
-      "to": "corollary-3.17",
-      "evidence": "3.17, proof"
+      "to": "corollary-3.17"
     },
     {
       "from": "theorem-3.23",
-      "to": "corollary-3.24",
-      "evidence": "3.24, proof"
+      "to": "corollary-3.24"
     },
     {
       "from": "theorem-3.5",
-      "to": "corollary-3.24",
-      "evidence": "3.24, proof"
+      "to": "corollary-3.24"
     }
   ]
 }

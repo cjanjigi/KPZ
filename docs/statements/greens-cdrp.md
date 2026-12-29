@@ -1,6 +1,6 @@
 # Statements: the Green's function and the continuum directed polymer
 
-**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)** shows these statements beside the Lean text.
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)** shows these statements beside the Lean text. This file is their source.
 
 Alberts, Janjigian, Rassoul-Agha and Seppäläinen, *The Green's function of the parabolic Anderson model and the continuum directed polymer*, arXiv:2208.11255v3. Result numbers are those of the arXiv version.
 

@@ -7,15 +7,28 @@
     "Firas Rassoul-Agha",
     "Timo Seppäläinen"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "The paper studies the multiplicative stochastic heat equation (the parabolic Anderson model) and the continuum directed polymer in one space dimension. The Green kernel $Z_\\beta(t,x\\mid s,y)$ evolves from $(s,y)$ to $(t,x)$ for $s<t$ and solves the SHE with heat operator $\\tfrac12\\partial_x^2$ and noise coefficient $\\beta$. Dividing by the heat kernel $\\rho(t-s,x-y)$ gives the normalized field $\\mathcal Z_\\beta$, which extends to $s=t$ with value one. At zero inverse temperature, $\\beta=0$, the Green kernel is the heat kernel and the point-to-point polymer is a Brownian bridge. In the KPZ notation shared here, the logarithm of a positive SHE solution is its Hopf–Cole height, $h_\\beta=\\log Z_\\beta$.\n\nThe main result is a single regular Green field, defined jointly for all pairs of endpoints and all real $\\beta$. It evolves initial measures by superposition, and it determines the quenched point-to-point polymer laws and their mixtures over endpoint measures."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 2.1](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.1&view=reading). One normalized field, continuous in all endpoints and inverse temperatures, and positive on one event of full probability. For nonzero $\\beta$ it is the unique mild solution from each initial point.\n- [Theorem 2.5](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.5&view=reading). Superposition of initial measures: finiteness, regularity, the semigroup property and the initial traces, on one event.\n- [Theorem 2.8](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.8&view=reading). Joint continuity of superposition in inverse temperature, initial data and both times.\n- [Theorem 2.13](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.13&view=reading). On one event, exactly one point-to-point polymer law for all endpoints and all inverse temperatures.\n- [Theorem 2.14](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.14&view=reading). Exactly one polymer law for each admissible pair of endpoint measures.\n- [Theorem 2.16](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-2.16&view=reading). Strict total positivity of the Green’s function, simultaneously for all ranks."
+    },
+    {
+      "title": "Scope",
+      "text": "The theorems of Section 2 are formalized, with the estimates of Sections 3–5 and Appendices B–D. The [errata](https://github.com/cjanjigi/KPZ/blob/main/docs/errata.md) list the corrections to auxiliary statements that Lean uses. Remarks 2.10 and 2.11 and the results quoted from other papers in Appendix A are covered in part. Theorem A.1 is not formalized."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/greens-cdrp.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/greens-cdrp.md",
   "clusters": [
     {
       "id": "section-2",
-      "title": "Setting and results",
+      "title": "2. Setting and results",
       "members": [
         "theorem-2.1",
         "proposition-2.2",
@@ -38,7 +51,7 @@
     },
     {
       "id": "section-3",
-      "title": "Green-field estimates",
+      "title": "3. Green-field estimates",
       "members": [
         "lemma-3.1",
         "lemma-3.2",
@@ -56,7 +69,7 @@
     },
     {
       "id": "section-4",
-      "title": "Polymer construction",
+      "title": "4. Polymer construction",
       "members": [
         "lemma-4.1",
         "lemma-4.2",
@@ -66,7 +79,7 @@
     },
     {
       "id": "section-5",
-      "title": "Regularity and strict positivity",
+      "title": "5. Regularity and strict positivity",
       "members": [
         "proposition-5.1",
         "proposition-5.2"
@@ -243,6 +256,10 @@
           {
             "label": "GreensCDRP.superposition_holder_lt_top",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Frozen/InitialConditions/Holder.lean"
+          },
+          {
+            "label": "Semigroup law",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/GreensCDRP/Readable/SuperpositionSemigroup.lean#L25"
           }
         ]
       }
@@ -1194,33 +1211,27 @@
   "edges": [
     {
       "from": "theorem-2.8",
-      "to": "corollary-2.9",
-      "evidence": "2.9, proof"
+      "to": "corollary-2.9"
     },
     {
       "from": "corollary-2.9",
-      "to": "remark-2.10",
-      "evidence": "2.10, proof"
+      "to": "remark-2.10"
     },
     {
       "from": "lemma-a.5",
-      "to": "remark-2.10",
-      "evidence": "2.10, proof"
+      "to": "remark-2.10"
     },
     {
       "from": "corollary-2.9",
-      "to": "remark-2.11",
-      "evidence": "2.11, proof"
+      "to": "remark-2.11"
     },
     {
       "from": "proposition-5.2",
-      "to": "theorem-2.16",
-      "evidence": "2.16, proof"
+      "to": "theorem-2.16"
     },
     {
       "from": "proposition-5.2",
-      "to": "proposition-2.17",
-      "evidence": "2.17, proof"
+      "to": "proposition-2.17"
     }
   ]
 }

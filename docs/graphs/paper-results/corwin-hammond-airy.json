@@ -5,22 +5,35 @@
     "Ivan Corwin",
     "Alan Hammond"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "In Corwin and Hammond’s notation, $\\mathcal A=(\\mathcal A_i)_{i\\ge1}$ is the spatially stationary Airy line ensemble. The paper constructs the parabolically shifted ensemble $\\mathcal L_i(x)=2^{-1/2}(\\mathcal A_i(x)-x^2)$ from edge-scaled Dyson bridges. The curves are continuous and strictly ordered. The Brownian Gibbs property of $\\mathcal L$ says that, given the exterior, a finite consecutive block on an interval has the law of independent standard Brownian bridges conditioned to stay ordered and between the neighboring curves. In the Dauvergne–Ortmann–Virág convention the parabolic curves are $\\sqrt{2}\\mathcal L_i$ and the resampling bridges have variance rate two."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=theorem-3.1&view=reading). Weak convergence of the rescaled Brownian melon to a strictly ordered ensemble with the Brownian Gibbs property.\n- [Proposition 3.7](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=proposition-3.7&view=reading). Given the exterior, each finite block of consecutive curves is distributed as Brownian bridges conditioned to stay ordered and between their neighbours.\n- [Definition 2.13](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy&result=definition-2.13&view=reading). Nonintersecting Brownian bridges whose endpoints coalesce, at a fixed rank."
+    },
+    {
+      "title": "Scope",
+      "text": "Lean proves these results for the Brownian melon in the normalization of Dauvergne, Ortmann and Virág, with the missing curves set to zero. The paper starts from Dyson bridges scaled at the edge, and the convergence of these remains open. Propositions 3.6 and 3.7 are stated in the paper for general sequences."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/corwin-hammond-airy.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/corwin-hammond-airy.md",
   "clusters": [
     {
       "id": "section-2",
-      "title": "Brownian Gibbs and Dyson bridge setup",
+      "title": "2. Brownian Gibbs and Dyson bridge setup",
       "members": [
         "definition-2.13"
       ]
     },
     {
       "id": "section-3",
-      "title": "Airy ensemble construction",
+      "title": "3. Airy ensemble construction",
       "members": [
         "theorem-3.1",
         "proposition-3.6",
@@ -159,38 +172,31 @@
   "edges": [
     {
       "from": "proposition-3.6",
-      "to": "proposition-3.7",
-      "evidence": "3.7, proof"
+      "to": "proposition-3.7"
     },
     {
       "from": "proposition-3.6",
-      "to": "theorem-3.8",
-      "evidence": "3.8, proof"
+      "to": "theorem-3.8"
     },
     {
       "from": "proposition-3.7",
-      "to": "theorem-3.8",
-      "evidence": "3.8, proof"
+      "to": "theorem-3.8"
     },
     {
       "from": "definition-2.13",
-      "to": "theorem-3.1",
-      "evidence": "3.1, proof"
+      "to": "theorem-3.1"
     },
     {
       "from": "proposition-3.6",
-      "to": "theorem-3.1",
-      "evidence": "3.1, proof"
+      "to": "theorem-3.1"
     },
     {
       "from": "theorem-3.8",
-      "to": "theorem-3.1",
-      "evidence": "3.1, proof"
+      "to": "theorem-3.1"
     },
     {
       "from": "proposition-3.12",
-      "to": "theorem-3.1",
-      "evidence": "3.1, proof"
+      "to": "theorem-3.1"
     }
   ]
 }

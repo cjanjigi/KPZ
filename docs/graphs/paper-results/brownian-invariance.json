@@ -5,15 +5,28 @@
     "Yu Gu",
     "Jeremy Quastel"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "The Cole–Hopf height of a positive stochastic heat equation solution $Z$ is $h=\\log Z$. In Gu and Quastel’s notation $u=\\partial_x h$ is its spatial derivative, interpreted as a distribution, and evolves by the stochastic Burgers equation. The driving noise is white in space and time. The invariant law is spatial white noise for the slope at a fixed time. A two-sided Brownian profile $B(x)+\\lambda x$, considered modulo additive constants in height, has spatial derivative equal in law to white noise with drift $\\lambda$.\n\nThe paper gives a direct Gaussian integration-by-parts proof of invariance. Smoothing the noises produces two terms, one from the forcing and one from the initial slope. Their cancellation in the white-noise limit gives the Gaussian integration-by-parts identity for the evolved slope."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 2.1](https://cjanjigi.github.io/KPZ/docs/?paper=brownian-invariance&result=theorem-2.1&view=reading). At a fixed time the spatial derivative of the height, started from Brownian motion, is again white noise.\n- [With drift, and the future noise](https://cjanjigi.github.io/KPZ/docs/?paper=brownian-invariance&result=drifted-profile-and-future-noise&view=reading). Brownian motion with drift is invariant up to a constant, and the profile is independent of the noise after the time of observation."
+    },
+    {
+      "title": "Scope",
+      "text": "Lean also proves that the evolution can be restarted from the profile at a later time. The integration-by-parts identities (Propositions 2.2, 2.3 and 3.1) and the four-path estimates (Section 4) are proved for Brownian initial data and one common mollifier, where the paper allows more general data. The first-meeting bound of Proposition 3.2 has the rate $\\sqrt\\varepsilon$ for Brownian initial data. The paper has an additional factor $\\lvert\\log\\varepsilon\\rvert^{1/4}$ for deterministic profiles of linear growth."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/brownian-invariance.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/brownian-invariance.md",
   "clusters": [
     {
       "id": "section-2",
-      "title": "Invariance and integration by parts",
+      "title": "2. Invariance and integration by parts",
       "members": [
         "theorem-2.1",
         "proposition-2.2",
@@ -24,7 +37,7 @@
     },
     {
       "id": "section-3",
-      "title": "Forcing integration by parts",
+      "title": "3. Forcing integration by parts",
       "members": [
         "proposition-3.1",
         "proposition-3.2"
@@ -32,7 +45,7 @@
     },
     {
       "id": "section-4",
-      "title": "First-meeting estimates",
+      "title": "4. First-meeting estimates",
       "members": [
         "lemma-4.1",
         "lemma-4.2",
@@ -234,7 +247,7 @@
       "title": "Drifted Brownian profile invariance and independence of future noise",
       "coverage": {
         "status": "certified",
-        "scope": "For fixed $s<t$ and drift $\\lambda$ under the same noise and Green-field hypotheses, any measurable continuous version of the normalized SHE superposition has the law of $\\exp(B(x)+\\lambda x)$. Lean constructs measurable slice versions with equal laws and proves the product law of the output and the entire future noise vector both on the slice and on continuous paths.",
+        "scope": "For fixed $s<t$ and drift $\\lambda$ under the same noise and Green-field hypotheses, any measurable continuous version of the normalized SHE superposition has the law of $\\exp(B(x)+\\lambda x)$. Lean constructs measurable slice versions with equal laws and proves the product law of the output and the entire future noise vector both on the slice and on continuous paths. On one event, restarting from the output gives the normalized solution at every later time.",
         "links": [
           {
             "label": "Normalized profile law",
@@ -243,6 +256,14 @@
           {
             "label": "Joint-law construction",
             "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L221"
+          },
+          {
+            "label": "Independence of the future noise",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L152"
+          },
+          {
+            "label": "Restart at a later time",
+            "url": "https://github.com/cjanjigi/KPZ/blob/main/KPZInvariance/BrownianInvariance/Reading/Theorems.lean#L261"
           }
         ]
       }
@@ -251,43 +272,35 @@
   "edges": [
     {
       "from": "proposition-2.2",
-      "to": "theorem-2.1",
-      "evidence": "2.1, proof"
+      "to": "theorem-2.1"
     },
     {
       "from": "proposition-2.3",
-      "to": "theorem-2.1",
-      "evidence": "2.1, proof"
+      "to": "theorem-2.1"
     },
     {
       "from": "proposition-3.1",
-      "to": "proposition-2.2",
-      "evidence": "2.2, proof"
+      "to": "proposition-2.2"
     },
     {
       "from": "proposition-3.2",
-      "to": "proposition-2.2",
-      "evidence": "2.2, proof"
+      "to": "proposition-2.2"
     },
     {
       "from": "lemma-4.1",
-      "to": "proposition-3.2",
-      "evidence": "3.2, proof"
+      "to": "proposition-3.2"
     },
     {
       "from": "lemma-4.2",
-      "to": "proposition-3.2",
-      "evidence": "3.2, proof"
+      "to": "proposition-3.2"
     },
     {
       "from": "lemma-4.3",
-      "to": "proposition-3.2",
-      "evidence": "3.2, proof"
+      "to": "proposition-3.2"
     },
     {
       "from": "lemma-4.4",
-      "to": "proposition-3.2",
-      "evidence": "3.2, proof"
+      "to": "proposition-3.2"
     }
   ]
 }

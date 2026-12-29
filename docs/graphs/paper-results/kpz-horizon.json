@@ -7,15 +7,28 @@
     "Timo Seppäläinen",
     "Evan Sorensen"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "At inverse temperature $\\beta>0$, the KPZ horizon $\\{F_\\beta^\\lambda\\}_{\\lambda\\in\\mathbb R}$ is a random family of spatial height profiles indexed by drift $\\lambda$. The paper uses $h=\\beta^{-1}\\log Z_\\beta$ for the height, so an initial height $F_\\beta^\\lambda$ corresponds to the starting density $e^{\\beta F_\\beta^\\lambda}$. Each fixed-drift profile is a two-sided Brownian motion of variance rate one with that drift. Queue maps specify the joint law for every finite strictly ordered drift list, coupling profiles that then evolve under common KPZ noise; the stationary initial tuple is independent of the future driving noise. These finite laws determine a unique horizon law, càdlàg in drift and continuous in space."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 1.1](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=1.1&view=reading). For each finite list of strictly ordered drifts there is exactly one law of pinned profiles with these slopes that is jointly stationary and ergodic in time.\n- [Theorem 1.2](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=1.2&view=reading). The difference of two horizon profiles is $\\beta^{-1}$ times the logarithm of a ratio of Brownian integrals. On the half-line its law is that of $\\beta^{-1}\\log(1+XY)$, with a Gamma variable $X$ independent of the Brownian integral path $Y$.\n- [Theorem 1.3](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=1.3&view=reading). On one event, the drifts at which the horizon jumps form the same countable dense set for every pair of points.\n- [Theorem 1.4](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=1.4&view=reading). The exceptional directions of the Busemann process of the stochastic heat equation are almost surely countable and dense.\n- [Corollary 4.3](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon&result=4.3&view=reading). At time zero, the Busemann process has the law of $\\beta$ times the KPZ horizon, as a function of direction and space."
+    },
+    {
+      "title": "Scope",
+      "text": "For Theorem 1.5, both high-temperature limits are formalized. The limit at zero temperature, the limits to the KPZ fixed point and the directed landscape in Corollary 1.6, and Appendix B are not."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-horizon.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/kpz-horizon.md",
   "clusters": [
     {
       "id": "section-1",
-      "title": "Main results",
+      "title": "1. Main results",
       "members": [
         "1.1",
         "1.2",
@@ -27,7 +40,7 @@
     },
     {
       "id": "section-2",
-      "title": "Queues and horizon laws",
+      "title": "2. Queues and horizon laws",
       "members": [
         "2.1",
         "2.2",
@@ -46,7 +59,7 @@
     },
     {
       "id": "section-3",
-      "title": "SHE and semi-discrete limits",
+      "title": "3. SHE and semi-discrete limits",
       "members": [
         "3.1",
         "3.2",
@@ -63,7 +76,7 @@
     },
     {
       "id": "section-4",
-      "title": "Joint invariance",
+      "title": "4. Joint invariance",
       "members": [
         "4.1",
         "4.2",
@@ -827,318 +840,255 @@
   "edges": [
     {
       "from": "2.1",
-      "to": "1.1",
-      "evidence": "1.1, proof"
+      "to": "1.1"
     },
     {
       "from": "2.10",
-      "to": "1.1",
-      "evidence": "1.1, proof"
+      "to": "1.1"
     },
     {
       "from": "4.2",
-      "to": "1.1",
-      "evidence": "1.1, proof"
+      "to": "1.1"
     },
     {
       "from": "3.3",
-      "to": "1.1",
-      "evidence": "1.1, proof"
+      "to": "1.1"
     },
     {
       "from": "4.3",
-      "to": "1.1",
-      "evidence": "1.1, proof"
+      "to": "1.1"
     },
     {
       "from": "2.1",
-      "to": "1.2",
-      "evidence": "1.2, proof"
+      "to": "1.2"
     },
     {
       "from": "2.10",
-      "to": "1.2",
-      "evidence": "1.2, proof"
+      "to": "1.2"
     },
     {
       "from": "2.13",
-      "to": "1.3",
-      "evidence": "1.3, proof"
+      "to": "1.3"
     },
     {
       "from": "3.2",
-      "to": "1.3",
-      "evidence": "1.3, proof"
+      "to": "1.3"
     },
     {
       "from": "4.3",
-      "to": "1.3",
-      "evidence": "1.3, proof"
+      "to": "1.3"
     },
     {
       "from": "1.3",
-      "to": "1.4",
-      "evidence": "1.4, proof"
+      "to": "1.4"
     },
     {
       "from": "3.2",
-      "to": "1.4",
-      "evidence": "1.4, proof"
+      "to": "1.4"
     },
     {
       "from": "4.3",
-      "to": "1.4",
-      "evidence": "1.4, proof"
+      "to": "1.4"
     },
     {
       "from": "1.5",
-      "to": "1.6",
-      "evidence": "1.6, proof"
+      "to": "1.6"
     },
     {
       "from": "2.1",
-      "to": "2.2",
-      "evidence": "2.2, proof"
+      "to": "2.2"
     },
     {
       "from": "2.1",
-      "to": "2.3",
-      "evidence": "2.3, proof"
+      "to": "2.3"
     },
     {
       "from": "2.2",
-      "to": "2.4",
-      "evidence": "2.4, proof"
+      "to": "2.4"
     },
     {
       "from": "2.3",
-      "to": "2.4",
-      "evidence": "2.4, proof"
+      "to": "2.4"
     },
     {
       "from": "2.1",
-      "to": "2.6",
-      "evidence": "2.6, proof"
+      "to": "2.6"
     },
     {
       "from": "2.1",
-      "to": "2.7",
-      "evidence": "2.7, proof"
+      "to": "2.7"
     },
     {
       "from": "2.6",
-      "to": "2.7",
-      "evidence": "2.7, proof"
+      "to": "2.7"
     },
     {
       "from": "a.3",
-      "to": "2.8",
-      "evidence": "2.8, proof"
+      "to": "2.8"
     },
     {
       "from": "a.5",
-      "to": "2.8",
-      "evidence": "2.8, proof"
+      "to": "2.8"
     },
     {
       "from": "2.4",
-      "to": "2.9",
-      "evidence": "2.9, proof"
+      "to": "2.9"
     },
     {
       "from": "a.3",
-      "to": "2.9",
-      "evidence": "2.9, proof"
+      "to": "2.9"
     },
     {
       "from": "a.4",
-      "to": "2.9",
-      "evidence": "2.9, proof"
+      "to": "2.9"
     },
     {
       "from": "a.5",
-      "to": "2.9",
-      "evidence": "2.9, proof"
+      "to": "2.9"
     },
     {
       "from": "2.4",
-      "to": "2.10",
-      "evidence": "2.10, proof"
+      "to": "2.10"
     },
     {
       "from": "2.5",
-      "to": "2.10",
-      "evidence": "2.10, proof"
+      "to": "2.10"
     },
     {
       "from": "2.8",
-      "to": "2.10",
-      "evidence": "2.10, proof"
+      "to": "2.10"
     },
     {
       "from": "1.2",
-      "to": "2.13",
-      "evidence": "2.13, proof"
+      "to": "2.13"
     },
     {
       "from": "2.10",
-      "to": "2.13",
-      "evidence": "2.13, proof"
+      "to": "2.13"
     },
     {
       "from": "2.11",
-      "to": "2.13",
-      "evidence": "2.13, proof"
+      "to": "2.13"
     },
     {
       "from": "2.12",
-      "to": "2.13",
-      "evidence": "2.13, proof"
+      "to": "2.13"
     },
     {
       "from": "3.1",
-      "to": "3.3",
-      "evidence": "3.3, proof"
+      "to": "3.3"
     },
     {
       "from": "3.2",
-      "to": "3.3",
-      "evidence": "3.3, proof"
+      "to": "3.3"
     },
     {
       "from": "3.4",
-      "to": "3.6",
-      "evidence": "3.6, proof"
+      "to": "3.6"
     },
     {
       "from": "3.5",
-      "to": "3.6",
-      "evidence": "3.6, proof"
+      "to": "3.6"
     },
     {
       "from": "3.6",
-      "to": "3.7",
-      "evidence": "3.7, proof"
+      "to": "3.7"
     },
     {
       "from": "3.4",
-      "to": "3.9",
-      "evidence": "3.9, proof"
+      "to": "3.9"
     },
     {
       "from": "3.6",
-      "to": "3.9",
-      "evidence": "3.9, proof"
+      "to": "3.9"
     },
     {
       "from": "3.7",
-      "to": "3.9",
-      "evidence": "3.9, proof"
+      "to": "3.9"
     },
     {
       "from": "3.8",
-      "to": "3.9",
-      "evidence": "3.9, proof"
+      "to": "3.9"
     },
     {
       "from": "3.11",
-      "to": "3.9",
-      "evidence": "3.9, proof"
+      "to": "3.9"
     },
     {
       "from": "3.5",
-      "to": "3.10",
-      "evidence": "3.10, proof"
+      "to": "3.10"
     },
     {
       "from": "3.8",
-      "to": "3.10",
-      "evidence": "3.10, proof"
+      "to": "3.10"
     },
     {
       "from": "3.9",
-      "to": "3.10",
-      "evidence": "3.10, proof"
+      "to": "3.10"
     },
     {
       "from": "2.1",
-      "to": "4.1",
-      "evidence": "4.1, proof"
+      "to": "4.1"
     },
     {
       "from": "2.9",
-      "to": "4.1",
-      "evidence": "4.1, proof"
+      "to": "4.1"
     },
     {
       "from": "2.10",
-      "to": "4.1",
-      "evidence": "4.1, proof"
+      "to": "4.1"
     },
     {
       "from": "2.10",
-      "to": "4.2",
-      "evidence": "4.2, proof"
+      "to": "4.2"
     },
     {
       "from": "2.11",
-      "to": "4.2",
-      "evidence": "4.2, proof"
+      "to": "4.2"
     },
     {
       "from": "3.10",
-      "to": "4.2",
-      "evidence": "4.2, proof"
+      "to": "4.2"
     },
     {
       "from": "4.1",
-      "to": "4.2",
-      "evidence": "4.2, proof"
+      "to": "4.2"
     },
     {
       "from": "2.10",
-      "to": "4.3",
-      "evidence": "4.3, proof"
+      "to": "4.3"
     },
     {
       "from": "3.2",
-      "to": "4.3",
-      "evidence": "4.3, proof"
+      "to": "4.3"
     },
     {
       "from": "3.3",
-      "to": "4.3",
-      "evidence": "4.3, proof"
+      "to": "4.3"
     },
     {
       "from": "4.2",
-      "to": "4.3",
-      "evidence": "4.3, proof"
+      "to": "4.3"
     },
     {
       "from": "2.7",
-      "to": "a.3",
-      "evidence": "A.3, proof"
+      "to": "a.3"
     },
     {
       "from": "2.2",
-      "to": "a.4",
-      "evidence": "A.4, proof"
+      "to": "a.4"
     },
     {
       "from": "a.1",
-      "to": "a.5",
-      "evidence": "A.5, proof"
+      "to": "a.5"
     },
     {
       "from": "a.4",
-      "to": "a.5",
-      "evidence": "A.5, proof"
+      "to": "a.5"
     },
     {
       "from": "b.1",
-      "to": "b.4",
-      "evidence": "B.4, proof"
+      "to": "b.4"
     }
   ]
 }

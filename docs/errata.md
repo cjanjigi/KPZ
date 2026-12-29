@@ -1,6 +1,6 @@
 # Errata
 
-[Paper catalogue](../README.md#paper-catalogue) · [Coverage overview](status.md) · [Notation](notation.md)
+[Paper catalogue](../README.md#paper-catalogue) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/)** · [Notation](notation.md)
 
 This page corrects printed statements of the papers formalized here. A **correction** concerns a statement that does not hold as printed. Each entry gives the printed text, the corrected text and the effect on the rest of the paper. **Typographical corrections** are listed separately. Where a Lean statement is linked, Lean proves the corrected statement. Notation and numbering are those of the version named at the head of each section.
 
@@ -35,7 +35,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None on the main results. The continuous modification in part (a), and part (b), hold as printed. Lemma 4.3 uses the case of equal exponents. Proposition 3.8 uses different exponents, and its printed Hölder ranges follow from the corrected theorem and moments of higher order.
 
-**Lean.** [Equal exponents](../GreensCDRP/Frozen/Continuity/KolmogorovChentsovIsotropic.lean) · [General exponents](../GreensCDRP/Frozen/Continuity/KolmogorovChentsovAnisotropic.lean)
+**Lean.** [Equal exponents](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-b.1&statement=GreensCDRP.kolmogorov_chentsov_isotropic&view=reading) · [General exponents](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=theorem-b.1&statement=GreensCDRP.kolmogorov_chentsov_anisotropic&view=reading)
 
 ### Remark 3.3
 
@@ -53,7 +53,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. The lemma is used only for $p>14$.
 
-**Lean.** [Statement for $p\ge4$](../GreensCDRP/Frozen/Chaos/ChaosInverseTemperatureIncrementMomentLe.lean)
+**Lean.** [Statement for $p\ge4$](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=lemma-3.5&statement=GreensCDRP.chaos_inverse_temperature_increment_moment_le&view=reading)
 
 ### Lemma 3.6
 
@@ -63,7 +63,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. The lemma is used in the proof of Proposition 3.7, whose statement has the factor $D_{p,T,B}$ and $\delta<1$.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/Chaos/ChaosTimeIncrementMomentLeMinGapLeOne.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=lemma-3.6&statement=GreensCDRP.chaos_time_increment_moment_le_min_gap_le_one&view=reading)
 
 ### Proposition 3.7
 
@@ -73,7 +73,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. The proposition is applied with $B\ge1$. For $B<1$ one can use the bounds with $B=1$.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/Chaos/EndpointMoment.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-3.7&view=reading)
 
 ### Proposition 3.8(ii)
 
@@ -83,7 +83,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None on later results. Corollary 3.10(ii) is stated with the horizon $2T$.
 
-**Lean.** [First bound](../GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureV2.lean) · [Second bound](../GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldHolderMomentLeFixedInverseTemperatureOfPosTimeGapV2.lean)
+**Lean.** [First bound](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-3.8&statement=GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_v2&view=reading) · [Second bound](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-3.8&statement=GreensCDRP.normalizedGreenField_holder_moment_le_fixed_inverse_temperature_of_pos_time_gap_v2&view=reading)
 
 ### Corollary 3.10(ii)
 
@@ -93,7 +93,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. No later result of the paper uses (ii).
 
-**Lean.** [Statement](../GreensCDRP/Frozen/SharpEstimates/NormalizedGreenFieldSupAndReciprocalSupMomentsLeV2.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=corollary-3.10&statement=GreensCDRP.normalizedGreenField_sup_and_reciprocal_sup_moments_le_v2&view=reading)
 
 ### Lemma 4.3(i)
 
@@ -103,7 +103,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. Later results use (i) at fixed $s<t$. Part (ii) holds as printed.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/Polymer/P2pPolymerLintegralPathHolderSeminormLeAe.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=lemma-4.3&statement=GreensCDRP.p2pPolymer_lintegral_pathHolderSeminorm_le_ae&view=reading)
 
 ### Proposition 5.1(iii)
 
@@ -113,7 +113,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None. Theorem 2.15(ii) allows a choice of $a<\frac1{2(t-s)}$.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/Polymer/M2MTotalVariationVagueConvergence.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-5.1&statement=GreensCDRP.m2mPolymer_totalVariation_tendsto_of_formalTV_tendstoVaguely_ae&view=reading)
 
 ### Proposition 5.2(i), second identity
 
@@ -123,7 +123,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None on the main results. The proof of Theorem 2.16 uses the second identity, and it applies with the corrected event.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/KMG/KarlinMcgregorAndStrictTotalPositivityAe.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-5.2&statement=GreensCDRP.karlin_mcgregor_and_strict_total_positivity_ae&view=reading)
 
 ### Appendix A, enlarged filtration
 
@@ -143,7 +143,7 @@ Here $D_{p,t,\beta}=\sup_{0\le s\le t}\mathbb E[\mathcal Z_\beta(s,0\mid 0,0)^p]
 
 **Effect.** None on later results. The bound is used with $\delta<1$, except in Lemma 3.6, which is corrected above.
 
-**Lean.** [Statement](../GreensCDRP/Frozen/Computations/IntegralBridgeTimeIncrementSqLeMinGapLeOne.lean)
+**Lean.** [Statement](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp&result=proposition-c.10&statement=GreensCDRP.integral_bridge_time_increment_sq_le_min_gap_le_one&view=reading)
 
 ### Typographical corrections
 
@@ -156,4 +156,4 @@ The intended statement is clear from the context in each case.
 
 ## Other papers
 
-The [source checks](source-checks.md) record details of the directed landscape paper. The coverage tables of the other papers state where a formalized result differs from the printed one.
+The scope of each result in the [interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/) says where a formalized statement differs from the printed one.

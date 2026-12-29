@@ -1,677 +1,409 @@
-/* The graph and the accessible result list are two views of the same paper data. */
+/* The interactive graph and Lean guide.
+
+   Three pages in one file: the list of papers, a paper (its introduction beside the graph of its
+   results), and a result (its statements beside the graph). In the reader view the graph becomes a
+   narrow list, and the text has the rest of the window. The address holds the state:
+
+     ?paper=PAPER                     the paper
+     &result=ID                       a result
+     &statement=LEAN.NAME             one of its Lean statements, opened and scrolled to
+     &view=reading                    the reader view
+
+   Data: repository.json, graphs/papers.json and graphs/paper-results/PAPER.json, which
+   scripts/build-paper-maps.mjs writes. statement-view.js shows the Lean statements. */
 'use strict';
 
-const ui = Object.fromEntries([
-  'paper-select', 'paper-title', 'paper-authors', 'guide-link', 'result-search',
-  'search-results', 'expand-all', 'collapse-all', 'fit-map', 'show-external',
-  'graph', 'graph-error', 'graph-summary', 'zoom-in', 'zoom-out', 'focus-result',
-  'result-detail', 'all-results', 'all-results-title', 'result-list', 'reading-view'
-].map(id => [id, document.getElementById(id)]));
+const ui = Object.fromEntries(['brand', 'paper-select', 'problem', 'home', 'work', 'search', 'filters', 'focus', 'scroll', 'graph',
+  'arrows', 'lines', 'sections', 'nothing', 'reader', 'previous', 'next', 'overview', 'to-list', 'reader-view', 'detail', 'map'].map(id => [id, document.getElementById(id)]));
 
 const statuses = {
-  certified: { symbol: '✓', label: 'Formalized', className: 'certified' },
-  restricted: { symbol: '◐', label: 'Restricted', className: 'restricted' },
-  supporting: { symbol: '◇', label: 'Supporting Lean', className: 'supporting' },
-  unfinished: { symbol: '⊘', label: 'Unfinished', className: 'unfinished' },
-  not_assessed: { symbol: '?', label: 'Not assessed', className: 'not-assessed' },
-  not_in_release: { symbol: '○', label: 'Not in this snapshot', className: 'not-in-release' }
+  certified: ['✓', 'Formalized'],
+  restricted: ['◐', 'Restricted'],
+  supporting: ['◇', 'Supporting Lean'],
+  unfinished: ['⊘', 'Unfinished'],
+  not_assessed: ['?', 'Not assessed'],
+  not_in_release: ['○', 'Not in this snapshot'],
 };
+const narrow = matchMedia('(max-width: 900px)');
 
-let paper;
-let results = new Map();
-let externals = new Map();
-let groups = [];
-let groupFor = new Map();
-let expanded = new Set();
-let selected = null;
-let cy = null;
-let loadNumber = 0;
-let visibleIds = new Map();
+let repository, papers;
+let paper = null;              // data of the open paper
+let results = new Map();       // id → result
+let uses = new Map(), usedBy = new Map();   // id → ids, from the arrows of the paper
+let cards = new Map();         // id → button in the graph
+let selected = null, hovered = null;
+let onlyConnected = false, allArrows = false;
+const shown = new Set();       // statuses chosen as a filter; none means all
 
-function element(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined && text !== null) el.textContent = String(text);
-  return el;
+function el(tag, className, ...content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...content.filter(part => part !== undefined && part !== null));
+  return node;
+}
+const kit = () => window.LeanStatements.kit;
+
+/** The symbol of a status. The half circle is drawn, since few fonts have it at a readable size. */
+function symbolOf(status) {
+  const symbol = el('span', `symbol ${status}`, status === 'restricted' ? '' : statuses[status][0]);
+  symbol.setAttribute('aria-hidden', 'true');
+  return symbol;
+}
+const badge = status => el('span', `status ${status}`, symbolOf(status), ` ${statuses[status][1]}`);
+
+/* ---------- Address ---------- */
+
+const stateOf = url => ({ paper: url.searchParams.get('paper'), result: url.searchParams.get('result'), statement: url.searchParams.get('statement'), reading: url.searchParams.get('view') === 'reading' });
+
+function addressOf({ paper: slug, result, statement, reading }) {
+  const url = new URL(location.pathname, location.origin);
+  if (slug) url.searchParams.set('paper', slug);
+  if (result) url.searchParams.set('result', result);
+  if (statement) url.searchParams.set('statement', statement);
+  if (reading) url.searchParams.set('view', 'reading');
+  return url;
 }
 
-function statusFor(result) {
-  return statuses[result.coverage?.status] || statuses.not_assessed;
+/** Show a state. `history` is 'push' for a step of the reader, 'replace' for a change of the view. */
+async function go(state, step = 'push') {
+  const url = addressOf(state);
+  if (step === 'push' && url.href !== location.href) try { history.pushState(null, '', url); } catch { /* an embedded page may not change its address */ }
+  if (step === 'replace') try { history.replaceState(null, '', url); } catch { /* as above */ }
+  await show(state);
 }
 
-function statusBadge(result) {
-  const s = statusFor(result);
-  return element('span', `status ${s.className}`, `${s.symbol} ${s.label}`);
-}
-
-function labelFor(result) {
-  return result.label || result.number || result.id;
-}
-
-function addLink(parent, label, href, className) {
-  if (!href) return;
-  let url;
-  try { url = new URL(href, location.href); } catch { return; }
-  if (!['http:', 'https:'].includes(url.protocol)) return;
-  const link = element('a', className, label);
-  link.href = url.href;
-  if (url.origin !== location.origin) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+async function show(state) {
+  try {
+    ui.problem.hidden = true;
+    if (!state.paper || !papers.some(entry => entry.slug === state.paper)) { showHome(); return; }
+    if (paper?.slug !== state.paper) await openPaper(state.paper);
+    ui.home.hidden = true; ui.work.hidden = false;
+    document.body.classList.add('app');
+    setReader(state.reading);
+    if (results.has(state.result)) await openResult(state.result, state.statement);
+    else await openIntroduction(state.statement);
+  } catch (error) {
+    ui.problem.hidden = false; ui.problem.textContent = error.message;
   }
-  parent.append(link);
 }
 
-function linesText(lines) {
-  if (!Array.isArray(lines)) return lines ? String(lines) : '';
-  if (lines.some(Array.isArray)) return lines.map(linesText).join(', ');
-  return lines.length === 2 ? `${lines[0]}–${lines[1]}` : lines.join(', ');
-}
+/* ---------- List of papers ---------- */
 
-function sourceText(source) {
-  if (!source) return '';
-  if (Array.isArray(source)) return `lines ${linesText(source)}`;
-  if (typeof source === 'string') {
-    // Do not put a workstation file path in the reader interface.
-    const match = source.match(/(?:@?L)(\d+)(?:[-–]L?(\d+))?/);
-    if (match) return `lines ${match[1]}${match[2] ? `–${match[2]}` : ''}`;
-    return source.startsWith('/') ? '' : source;
+function showHome() {
+  paper = null; selected = null;
+  document.body.classList.remove('app');
+  ui.work.hidden = true; ui.home.hidden = false;
+  ui['paper-select'].value = '';
+  document.title = `Interactive graph and Lean guide · ${repository.name}`;
+  const list = el('ol', 'papers');
+  for (const entry of papers) {
+    const link = el('a', '', entry.title); link.href = addressOf({ paper: entry.slug });
+    const bar = el('div', 'bar-of-results'); bar.setAttribute('aria-hidden', 'true');
+    const counts = Object.keys(statuses).filter(status => entry.counts[status]);
+    for (const status of counts) { const part = el('span', status); part.style.flexGrow = entry.counts[status]; bar.append(part); }
+    list.append(el('li', '', el('h2', '', link), el('p', 'authors', entry.authors.join(', ')), bar,
+      el('p', 'counts', counts.map(status => `${entry.counts[status]} ${statuses[status][1].replace(/^./, first => first.toLowerCase())}`).join(' · '))));
   }
-  const parts = [];
-  if (source.page || source.pages) parts.push(`page ${source.page || source.pages}`);
-  if (source.lines || source.statement_lines) parts.push(`lines ${linesText(source.lines || source.statement_lines)}`);
-  if (source.locator) parts.push(String(source.locator));
-  return parts.join(' · ');
+  ui.home.replaceChildren(
+    el('h1', '', 'Interactive graph and Lean guide'),
+    el('p', 'lead', 'Choose a paper to see its results and how they depend on each other. Every result with a Lean statement can be read here: its objects, hypotheses and conclusion in words next to the Lean text, and every definition below it, down to Mathlib and core Lean.'),
+    list);
+  scrollTo(0, 0);
 }
 
-function updateLocation(resultId) {
-  const url = new URL(location.href);
-  url.searchParams.set('paper', paper.slug);
-  if (resultId) url.searchParams.set('result', resultId);
-  else url.searchParams.delete('result');
-  if (document.body.classList.contains('reading-view')) url.searchParams.set('view', 'reading');
-  else url.searchParams.delete('view');
-  try { history.replaceState(null, '', url); } catch { /* An embedded page may not change its address. */ }
+/* ---------- A paper ---------- */
+
+async function openPaper(slug) {
+  const response = await fetch(`graphs/paper-results/${encodeURIComponent(slug)}.json`);
+  if (!response.ok) throw new Error('The data of this paper could not be loaded.');
+  const data = await response.json();
+  paper = { ...data, slug };
+  results = new Map(paper.results.map(result => [result.id, result]));
+  uses = new Map(paper.results.map(({ id }) => [id, []])); usedBy = new Map(paper.results.map(({ id }) => [id, []]));
+  for (const { from, to } of paper.edges) { uses.get(to).push(from); usedBy.get(from).push(to); }
+  selected = null; hovered = null; onlyConnected = false; shown.clear();
+  ui['paper-select'].value = slug; ui.search.value = '';
+  drawCards(); drawFilters();
+  ui.scroll.scrollTop = 0;
 }
 
-function nodeHeight(result) {
-  return Math.max(82, 34 + Math.ceil(String(result.title || '').length / 25) * 18);
-}
-
-function groupCounts(group) {
-  const counts = {};
-  for (const id of group.members) {
-    const key = results.get(id)?.coverage?.status || 'not_assessed';
-    counts[key] = (counts[key] || 0) + 1;
-  }
-  return Object.entries(counts).map(([key, count]) => `${statuses[key]?.symbol || '?'} ${count}`).join('   ');
-}
-
-/* Collapsing a section projects its edges onto one box. SCCs keep the layout
-   usable when two sections genuinely use different results from one another. */
-function groupRanks(ids, arrows) {
-  const adjacency = new Map(ids.map(id => [id, new Set()]));
-  for (const [from, to] of arrows) if (from !== to && adjacency.has(from) && adjacency.has(to)) adjacency.get(from).add(to);
-  let next = 0;
-  const index = new Map(), low = new Map(), stack = [], onStack = new Set(), components = [];
-  function visit(id) {
-    index.set(id, next); low.set(id, next++); stack.push(id); onStack.add(id);
-    for (const target of adjacency.get(id)) {
-      if (!index.has(target)) { visit(target); low.set(id, Math.min(low.get(id), low.get(target))); }
-      else if (onStack.has(target)) low.set(id, Math.min(low.get(id), index.get(target)));
+function drawCards() {
+  cards = new Map();
+  ui.sections.replaceChildren(...paper.clusters.map(cluster => {
+    const grid = el('div', 'cards');
+    for (const id of cluster.members) {
+      const result = results.get(id), mark = symbolOf(result.coverage.status);
+      mark.title = statuses[result.coverage.status][1];
+      const card = el('button', `card ${result.coverage.status}`, el('span', 'number', result.label), mark, el('span', 'title', result.title));
+      card.type = 'button'; card.dataset.id = id;
+      cards.set(id, card); grid.append(card);
     }
-    if (low.get(id) === index.get(id)) {
-      const component = [];
-      let item;
-      do { item = stack.pop(); onStack.delete(item); component.push(item); } while (item !== id);
-      components.push(component);
-    }
-  }
-  ids.forEach(id => { if (!index.has(id)) visit(id); });
-  const owner = new Map(); components.forEach((items, i) => items.forEach(id => owner.set(id, i)));
-  const parents = components.map(() => new Set());
-  for (const [from, tos] of adjacency) for (const to of tos) if (owner.get(from) !== owner.get(to)) parents[owner.get(to)].add(owner.get(from));
-  const ranks = new Map();
-  function rank(i) {
-    if (!ranks.has(i)) ranks.set(i, parents[i].size ? 1 + Math.max(...Array.from(parents[i], rank)) : 0);
-    return ranks.get(i);
-  }
-  return new Map(ids.map(id => [id, rank(owner.get(id))]));
+    return el('section', 'section', el('h3', '', cluster.title), grid);
+  }));
 }
 
-function graphElements() {
-  const elements = [];
-  const layouts = [];
-  visibleIds = new Map();
-  for (const group of groups) {
-    const members = group.members.map(id => results.get(id)).filter(Boolean);
-    if (!members.length) continue;
-    const isOpen = expanded.has(group.id) || members.length === 1;
-    const layout = { id: group.id, members, open: isOpen, external: false };
-    if (members.length === 1) {
-      layout.width = 218; layout.height = nodeHeight(members[0]);
-    } else if (isOpen) {
-      layout.columns = members.length > 3 ? 2 : 1;
-      layout.rows = Math.ceil(members.length / layout.columns);
-      layout.rowHeight = Math.max(...members.map(nodeHeight)) + 35;
-      layout.width = layout.columns * 218 + 46;
-      layout.height = layout.rows * layout.rowHeight + 50;
-      elements.push({ data: { id: `g::${group.id}`, label: `${group.title}  −`, type: 'section', height: 100 }, classes: 'section' });
-    } else {
-      layout.width = 268; layout.height = 112;
-      elements.push({ data: { id: `g::${group.id}`, label: `${group.title}\n${members.length} results\n${groupCounts(group)}\nClick to expand`, type: 'group', groupId: group.id, height: 108 }, classes: 'group' });
-    }
-    for (const result of members) {
-      const id = isOpen ? `r::${result.id}` : `g::${group.id}`;
-      visibleIds.set(result.id, id);
-      if (!isOpen) continue;
-      const s = statusFor(result);
-      const data = { id, resultId: result.id, type: 'result', label: `${s.symbol} ${labelFor(result)}\n${result.title}`, height: nodeHeight(result) };
-      if (members.length > 1) data.parent = `g::${group.id}`;
-      const kind = String(result.kind || '').toLowerCase();
-      elements.push({ data, classes: `result ${s.className} ${kind === 'theorem' ? 'theorem' : ''}` });
-    }
-    layouts.push(layout);
-  }
-  if (ui['show-external'].checked) {
-    for (const input of externals.values()) {
-      const id = `x::${input.id}`;
-      layouts.push({ id, width: 218, height: Math.max(80, 30 + Math.ceil(input.title.length / 26) * 17), external: true, input });
-      elements.push({ data: { id, type: 'external', externalId: input.id, label: input.title, height: layouts.at(-1).height }, classes: 'external' });
-      visibleIds.set(input.id, id);
-    }
-  }
-  const projected = new Map();
-  for (const edge of paper.edges || []) {
-    const from = visibleIds.get(edge.from), to = visibleIds.get(edge.to);
-    if (!from || !to || from === to) continue;
-    const key = `${from}\u0000${to}`;
-    if (!projected.has(key)) projected.set(key, { from, to, sourceEdges: [] });
-    projected.get(key).sourceEdges.push(edge);
-  }
-  let edgeIndex = 0;
-  for (const edge of projected.values()) elements.push({ data: { id: `edge-${edgeIndex++}`, source: edge.from, target: edge.to, sourceEdges: edge.sourceEdges }, classes: edge.sourceEdges.every(e => e.route === 'bounded-proof') ? 'bounded-route' : '' });
-
-  const owner = id => results.has(id) ? groupFor.get(id) : `x::${id}`;
-  const arrows = (paper.edges || []).map(e => [owner(e.from), owner(e.to)]);
-  const ranks = groupRanks(layouts.map(g => g.id), arrows);
-  const rows = new Map();
-  for (const group of layouts) {
-    const rank = ranks.get(group.id) || 0;
-    if (!rows.has(rank)) rows.set(rank, []);
-    rows.get(rank).push(group);
-  }
-  const positions = new Map();
-  let top = 40;
-  for (const [, row] of Array.from(rows).sort((a, b) => a[0] - b[0])) {
-    const rowHeight = Math.max(...row.map(g => g.height));
-    const totalWidth = row.reduce((sum, g) => sum + g.width, 0) + (row.length - 1) * 70;
-    let left = -totalWidth / 2;
-    for (const group of row) {
-      const cx = left + group.width / 2;
-      const cy = top + rowHeight / 2;
-      if (group.external) positions.set(group.id, { x: cx, y: cy });
-      else if (!group.open) positions.set(`g::${group.id}`, { x: cx, y: cy });
-      else if (group.members.length === 1) positions.set(`r::${group.members[0].id}`, { x: cx, y: cy });
-      else {
-        group.members.forEach((result, i) => {
-          const column = i % group.columns, rowIndex = Math.floor(i / group.columns);
-          positions.set(`r::${result.id}`, {
-            x: cx + (column - (group.columns - 1) / 2) * 218,
-            y: cy - (group.rows - 1) * group.rowHeight / 2 + rowIndex * group.rowHeight + 12
-          });
-        });
-      }
-      left += group.width + 70;
-    }
-    top += rowHeight + 115;
-  }
-  for (const node of elements) if (!node.data.source && positions.has(node.data.id)) node.position = positions.get(node.data.id);
-  return elements;
+function drawFilters() {
+  const present = Object.keys(statuses).filter(status => paper.results.some(result => result.coverage.status === status));
+  ui.filters.replaceChildren(...present.map(status => {
+    const count = paper.results.filter(result => result.coverage.status === status).length;
+    const button = el('button', `filter ${status}`, symbolOf(status), ` ${statuses[status][1]} `, el('b', '', String(count)));
+    button.type = 'button'; button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      if (shown.has(status)) shown.delete(status); else shown.add(status);
+      button.setAttribute('aria-pressed', String(shown.has(status))); refresh();
+    });
+    return button;
+  }));
 }
 
-const graphStyle = [
-  { selector: 'node', style: { 'shape': 'roundrectangle', 'label': 'data(label)', 'text-wrap': 'wrap', 'text-max-width': 184, 'font-family': '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif', 'font-size': 12, 'line-height': 1.35, 'color': '#26362e', 'text-valign': 'center', 'text-halign': 'center', 'background-color': '#fff', 'border-color': '#aebcb5', 'border-width': 1.4, 'width': 198, 'height': 'data(height)', 'padding': 5, 'overlay-opacity': 0 } },
-  { selector: 'node.theorem', style: { 'background-color': '#fff1da', 'font-weight': 650 } },
-  { selector: 'node.certified', style: { 'border-color': '#287255', 'border-width': 2.6 } },
-  { selector: 'node.supporting', style: { 'border-color': '#44748a', 'border-width': 2.4 } },
-  { selector: 'node.unfinished', style: { 'border-color': '#935448', 'border-width': 2.4, 'border-style': 'dashed' } },
-  { selector: 'node.restricted', style: { 'border-color': '#b48336', 'border-width': 2.4, 'border-style': 'dashed' } },
-  { selector: 'node.not-in-release', style: { 'background-color': '#f4f4f2', 'border-color': '#87908f', 'border-style': 'dotted' } },
-  { selector: 'node.group', style: { 'width': 258, 'height': 108, 'background-color': '#eff4f0', 'border-color': '#829e90', 'border-width': 1.8, 'font-size': 13, 'text-max-width': 240, 'font-weight': 600 } },
-  { selector: 'node.section', style: { 'background-color': '#f6f9f6', 'background-opacity': .65, 'border-color': '#a7b9ad', 'border-width': 1.2, 'border-style': 'dashed', 'padding': 24, 'text-valign': 'top', 'text-margin-y': -9, 'font-size': 13, 'font-weight': 650, 'text-max-width': 420, 'compound-sizing-wrt-labels': 'include' } },
-  { selector: 'node.external', style: { 'background-color': '#f4f3f0', 'border-color': '#a29f93', 'border-style': 'dashed', 'font-size': 11 } },
-  { selector: 'edge', style: { 'width': 1.5, 'line-color': '#afbeb5', 'target-arrow-color': '#91a69a', 'target-arrow-shape': 'triangle', 'arrow-scale': .8, 'curve-style': 'bezier', 'opacity': .8, 'overlay-opacity': 0 } },
-  { selector: 'edge.bounded-route', style: { 'line-style': 'dashed' } },
-  { selector: '.muted', style: { 'opacity': .24 } },
-  { selector: 'edge.highlight', style: { 'line-color': '#c57b2c', 'target-arrow-color': '#c57b2c', 'width': 2.8, 'opacity': 1, 'z-index': 5 } },
-  { selector: 'node.highlight', style: { 'opacity': 1, 'border-width': 3 } },
-  { selector: 'node.selected-result', style: { 'border-color': '#b5681c', 'border-width': 4, 'background-color': '#fff2db', 'opacity': 1, 'z-index': 10 } }
-];
-
-function graphHighlight(id = selected) {
-  if (!cy) return;
-  cy.elements().removeClass('highlight muted selected-result');
-  if (!id || !visibleIds.has(id)) return;
-  const node = cy.getElementById(visibleIds.get(id));
-  if (!node.length) return;
-  const neighbors = node.closedNeighborhood();
-  cy.elements().difference(neighbors.union(node.parents())).addClass('muted');
-  neighbors.addClass('highlight');
-  node.addClass('selected-result');
+/** All results that a result uses, also indirectly. */
+function behind(id) {
+  const found = new Set(), open = [id];
+  while (open.length) for (const other of uses.get(open.pop())) if (!found.has(other)) { found.add(other); open.push(other); }
+  return found;
 }
 
-function drawGraph({ fit = true } = {}) {
-  if (!paper) return;
-  const elements = graphElements();
-  if (!window.cytoscape) {
-    ui['graph-error'].hidden = false;
-    ui['graph-error'].textContent = 'The graph library could not load. Use search or the complete result list to inspect every result and its dependencies.';
-    ui['all-results'].open = true;
-    ui['graph-summary'].textContent = `${paper.results.length} results available in the list.`;
-    document.documentElement.dataset.paperMapReady = 'fallback';
+/** Bring the graph up to date with the search, the filters and the selected result. */
+function refresh() {
+  const words = ui.search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const near = selected && onlyConnected ? new Set([selected, ...behind(selected), ...usedBy.get(selected)]) : null;
+  let count = 0;
+  for (const [id, card] of cards) {
+    const { label, title, coverage } = results.get(id), text = `${label} ${title}`.toLocaleLowerCase();
+    card.hidden = !(words.every(word => text.includes(word)) && (!shown.size || shown.has(coverage.status)) && (!near || near.has(id)));
+    if (!card.hidden) count++;
+  }
+  ui.graph.classList.toggle('only-connected', Boolean(near));
+  for (const section of ui.sections.children) section.hidden = !section.querySelector('.card:not([hidden])');
+  ui.nothing.hidden = count > 0;
+  mark();
+}
+
+/** Colour the neighbours of the result under the pointer, or else of the selected one, and draw the arrows. */
+function mark() {
+  const centre = hovered ?? selected;
+  ui.graph.classList.toggle('has-centre', Boolean(centre));
+  for (const [id, card] of cards) {
+    card.classList.toggle('selected', id === selected);
+    if (id === selected) card.setAttribute('aria-current', 'true'); else card.removeAttribute('aria-current');
+    card.classList.toggle('centre', id === centre);
+    card.classList.toggle('used', Boolean(centre) && uses.get(centre).includes(id));
+    card.classList.toggle('user', Boolean(centre) && usedBy.get(centre).includes(id));
+  }
+  drawFocus(); drawArrows();
+}
+
+function drawFocus() {
+  const centre = hovered ?? selected;
+  if (!centre) {
+    const button = el('button', 'link', allArrows ? 'Hide the arrows' : 'Show all arrows'); button.type = 'button';
+    button.addEventListener('click', () => { allArrows = !allArrows; mark(); });
+    ui.focus.replaceChildren('Point at a result to see what it uses and where it is used. Select it to read it.', button);
     return;
   }
-  if (!cy) {
-    cy = cytoscape({ container: ui.graph, elements: [], style: graphStyle, minZoom: .12, maxZoom: 2.8, wheelSensitivity: .2, layout: { name: 'preset' }, boxSelectionEnabled: false });
-    cy.on('tap', 'node', event => {
-      const node = event.target;
-      if (node.data('type') === 'group') toggleGroup(node.data('groupId'));
-      else if (node.data('type') === 'section') toggleGroup(node.id().slice(3));
-      else if (node.data('type') === 'result') selectResult(node.data('resultId'), { openGroup: false });
-      else if (node.data('type') === 'external') showExternal(node.data('externalId'));
-    });
-    cy.on('tap', 'edge', event => showEdge(event.target.data('sourceEdges')));
-    cy.on('mouseover', 'node', event => {
-      ui.graph.style.cursor = 'pointer';
-      const node = event.target;
-      if (node.data('type') === 'result') graphHighlight(node.data('resultId'));
-    });
-    cy.on('mouseout', 'node', () => { ui.graph.style.cursor = 'grab'; graphHighlight(); });
-    cy.on('tap', event => { if (event.target === cy) graphHighlight(); });
-    new ResizeObserver(() => cy?.resize()).observe(ui.graph);
+  const line = [el('strong', '', results.get(centre).label), ' '];
+  const before = uses.get(centre).length, after = usedBy.get(centre).length, further = behind(centre).size - before;
+  if (before) line.push(el('span', 'key used', `uses ${before}${further ? `, and ${further} indirectly` : ''}`));
+  if (after) line.push(el('span', 'key user', `is used by ${after}`));
+  if (!before && !after) line.push('has no recorded dependencies.');
+  if (selected && (uses.get(selected).length || usedBy.get(selected).length)) {
+    const button = el('button', 'link', onlyConnected ? 'Show all results' : 'Show only its dependencies');
+    button.type = 'button';
+    button.addEventListener('click', () => { onlyConnected = !onlyConnected; refresh(); reveal(selected); });
+    line.push(button);
   }
-  cy.batch(() => { cy.elements().remove(); cy.add(elements); });
-  cy.layout({ name: 'preset', fit: false }).run();
-  cy.resize();
-  if (fit) {
-    cy.fit(undefined, 32);
-    if (cy.zoom() < .6) {
-      const bounds = cy.elements().boundingBox();
-      cy.zoom(.6);
-      cy.pan({ x: 24 - bounds.x1 * .6, y: 24 - bounds.y1 * .6 });
+  ui.focus.replaceChildren(...line);
+}
+
+const inList = () => document.body.classList.contains('reader-view') || narrow.matches;
+
+function drawArrows() {
+  const lines = [];
+  if (paper && !inList()) {
+    const centre = hovered ?? selected, frame = ui.graph.getBoundingClientRect();
+    ui.arrows.setAttribute('width', frame.width); ui.arrows.setAttribute('height', ui.graph.scrollHeight);
+    const place = id => { const box = cards.get(id).getBoundingClientRect(); return { left: box.left - frame.left, top: box.top - frame.top, width: box.width, height: box.height }; };
+    for (const { from, to } of paper.edges) {
+      if (cards.get(from).hidden || cards.get(to).hidden) continue;
+      const kind = to === centre ? 'used' : from === centre ? 'user' : '';
+      if (!kind && !(centre ? onlyConnected && !hovered : allArrows)) continue;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', curve(place(from), place(to)));
+      path.setAttribute('class', `line ${kind}`); path.setAttribute('marker-end', 'url(#head)');
+      lines.push([kind ? 1 : 0, path]);
     }
   }
-  graphHighlight();
-  const visible = cy.nodes('.result').length;
-  ui.graph.dataset.visibleResults = String(visible);
-  ui.graph.dataset.totalResults = String(paper.results.length);
-  ui['graph-summary'].textContent = visible === paper.results.length
-    ? `All ${paper.results.length} results expanded.`
-    : `${paper.results.length} results in the map · ${visible} shown individually.`;
-  document.documentElement.dataset.paperMapReady = 'true';
-  updateGroupButtons();
+  ui.lines.replaceChildren(...lines.sort((a, b) => a[0] - b[0]).map(([, path]) => path));
 }
 
-function toggleGroup(id) {
-  if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
-  drawGraph();
-}
-
-function updateGroupButtons() {
-  for (const button of ui['result-list'].querySelectorAll('[data-group]')) {
-    const open = expanded.has(button.dataset.group);
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = `${open ? '−' : '+'} ${button.dataset.title}`;
+/** A curve from the border of one card to the border of another. */
+function curve(a, b) {
+  const ax = a.left + a.width / 2, bx = b.left + b.width / 2, ay = a.top + a.height / 2, by = b.top + b.height / 2;
+  if (Math.abs(ay - by) < a.height / 2) {      // the same row
+    const right = bx > ax, x1 = right ? a.left + a.width : a.left, x2 = right ? b.left - 2 : b.left + b.width + 2;
+    const far = Math.abs(x2 - x1) > 40;        // cards lie between: pass below them
+    if (!far) return `M${x1} ${ay} L${x2} ${by}`;
+    const y = a.top + a.height, z = b.top + b.height + 2;
+    return `M${ax} ${y} C${ax} ${y + 26} ${bx} ${z + 26} ${bx} ${z}`;
   }
+  const down = by > ay, y1 = down ? a.top + a.height : a.top, y2 = down ? b.top - 2 : b.top + b.height + 2;
+  const bend = Math.max(22, Math.min(90, Math.abs(y2 - y1) / 2)) * (down ? 1 : -1);
+  return `M${ax} ${y1} C${ax} ${y1 + bend} ${bx} ${y2 - bend} ${bx} ${y2}`;
 }
 
-function renderAllResults() {
-  ui['result-list'].replaceChildren();
-  ui['all-results-title'].textContent = `All results (${paper.results.length})`;
-  for (const group of groups) {
-    const section = element('div', 'result-group');
-    if (group.members.length > 1) {
-      const button = element('button', 'group-toggle');
-      button.type = 'button'; button.dataset.group = group.id; button.dataset.title = group.title;
-      button.addEventListener('click', () => toggleGroup(group.id)); section.append(button);
-    } else section.append(element('h3', '', group.title));
-    for (const id of group.members) {
-      const result = results.get(id);
-      if (!result) continue;
-      const button = element('button', 'result-choice');
-      button.type = 'button'; button.dataset.result = id;
-      button.append(element('span', 'choice-label', labelFor(result)), element('span', 'choice-name', result.title), statusBadge(result));
-      button.addEventListener('click', () => selectResult(id));
-      section.append(button);
-    }
-    ui['result-list'].append(section);
+/** Scroll the graph, and only the graph, until a card is visible. */
+function reveal(id) {
+  const card = cards.get(id);
+  if (!card || card.hidden || narrow.matches) return;
+  const box = card.getBoundingClientRect(), frame = ui.scroll.getBoundingClientRect();
+  if (box.top < frame.top + 40 || box.bottom > frame.bottom - 20) ui.scroll.scrollTop += box.top - frame.top - frame.height / 3;
+}
+
+/* ---------- The text beside the graph ---------- */
+
+function setReader(on) {
+  document.body.classList.toggle('reader-view', on);
+  ui['reader-view'].setAttribute('aria-pressed', String(on));
+  ui['reader-view'].textContent = on ? 'Show the graph' : 'Reader view';
+}
+
+/** Address of a link inside the site, or null. The Markdown sources link to the published address. */
+function inside(href) {
+  const url = new URL(href, location.href);
+  const site = new URL(repository.site);
+  const here = url.origin === location.origin && url.pathname === location.pathname;
+  const published = url.origin === site.origin && [site.pathname, `${site.pathname}index.html`, `${site.pathname}paper-map.html`].includes(url.pathname);
+  return (here || published) && !url.hash ? stateOf(url) : null;
+}
+
+function neighbours(title, ids, kind) {
+  if (!ids.length) return null;
+  const list = el('p', `neighbours ${kind}`, el('span', '', title));
+  for (const id of ids) {
+    const { label, title: name } = results.get(id);
+    const link = el('a', '', label); link.title = name;
+    link.href = addressOf({ paper: paper.slug, result: id, reading: document.body.classList.contains('reader-view') });
+    list.append(link);
   }
-  updateGroupButtons();
+  return list;
 }
 
-function showIntroduction() {
-  const detail = ui['result-detail']; detail.replaceChildren();
-  detail.append(element('p', 'intro-kicker', 'Explore the paper'), element('h2', '', 'Interactive graph and Lean guide'));
-  detail.append(element('p', '', 'Open a group to see its individual results. Select a result to read its statement, trace the results it uses, and inspect its formalization status.'));
-  const list = element('ul', 'intro-list');
-  for (const text of ['Every result with a Lean statement has a Lean guide: its objects, hypotheses and conclusion in words next to the Lean text, and the definitions below it. Every name can be opened, down to Mathlib and core Lean.', 'Expand all reveals every result in the graph.', 'A green check marks a formalized result in the stated scope. For restricted and supporting results, read the scope before using the linked Lean declarations.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
-  detail.append(list);
-  const guide = element('p'); addLink(guide, 'Summary of the paper and of what is formalized', paper.guide); detail.append(guide);
-  if (paper.notes?.length) {
-    const notes = element('details', 'source-notes'); notes.append(element('summary', '', 'Scope of this map'));
-    for (const note of paper.notes) notes.append(element('p', '', typeof note === 'string' ? note : note.text || note.note || JSON.stringify(note)));
-    detail.append(notes);
+/** Steps through the results in the order of the paper. */
+function setSteps() {
+  const order = paper.clusters.flatMap(cluster => cluster.members), place = selected ? order.indexOf(selected) : -1;
+  for (const [button, id] of [[ui.previous, order[place - 1]], [ui.next, order[place + 1]]]) {
+    button.hidden = !id; button.dataset.id = id ?? '';
+    if (id) { button.querySelector('span').textContent = results.get(id).label; button.title = results.get(id).title; }
   }
-  const unnumbered = element('div', 'result-statements');
-  detail.append(unnumbered);
-  window.LeanStatements?.renderUnnumbered(unnumbered, paper.slug);
+  ui.overview.hidden = !selected;
 }
 
-function evidenceText(edge) {
-  if (typeof edge.evidence === 'string') return sourceText(edge.evidence);
-  return sourceText(edge.evidence || edge.source || edge.consumer_use);
+function setDetail(...nodes) {
+  window.MathJax?.typesetClear?.([ui.detail]);
+  ui.detail.replaceChildren(...nodes.filter(Boolean));
+  ui.reader.scrollTop = 0;
 }
 
-function revealDetail() {
-  const panel = document.getElementById('reading-panel');
-  panel.scrollTop = 0;
-  if (matchMedia('(max-width: 900px)').matches) ui['result-detail'].scrollIntoView({ block: 'start' });
+async function openIntroduction(statement) {
+  selected = null; hovered = null; onlyConnected = false;
+  refresh(); setSteps();
+  document.title = `${paper.title} · Interactive graph and Lean guide · ${repository.name}`;
+  const unnumbered = el('div', 'statements');
+  setDetail(el('h1', '', paper.title), el('p', 'authors', paper.authors.join(', ')),
+    ...paper.introduction.flatMap(({ title, text }) => [el('h2', '', title), kit().prose(text)]),
+    unnumbered,
+    el('p', 'small', ...paper.notes.flatMap(note => [note, ' ']), link('Coverage table', paper.coverage)));
+  kit().typeset(ui.detail);
+  await window.LeanStatements.renderUnnumbered(unnumbered, paper.slug);
+  if (statement && !selected) openStatement(unnumbered, statement);
 }
 
-let mathQueue = Promise.resolve();
-function typesetDetail() {
-  document.documentElement.dataset.resultMathReady = 'false';
-  mathQueue = mathQueue.catch(() => {}).then(async () => {
-    if (window.MathJax?.startup?.promise) await window.MathJax.startup.promise;
-    if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([ui['result-detail']]);
-    document.documentElement.dataset.resultMathReady = 'true';
-  });
+function link(text, href) { const node = el('a', '', text); node.href = href; node.target = '_blank'; node.rel = 'noopener noreferrer'; return node; }
+
+/** A description that says more than the title. */
+function addsToTitle(summary, title) {
+  const words = text => new Set(text.toLowerCase().match(/[a-z]{4,}/g) ?? []);
+  const known = [...words(title)].map(word => word.slice(0, 5)), said = [...words(summary)];
+  return said.filter(word => !known.includes(word.slice(0, 5))).length > 2;
 }
 
-function proofScopeText(route) {
-  if (route === 'bounded-proof') return 'Bounded-weight proof';
-  if (route === 'general-proof') return 'General-weight proof';
-  if (route && !['all', 'printed proof', 'proof'].includes(route)) return route.replace(/-/g, ' ');
-  return '';
+/** Open one statement of the panel and bring it into view. */
+function openStatement(parent, name) {
+  const items = [...parent.querySelectorAll('.st-item')], item = items.find(node => node.dataset.name === name);
+  if (!item) return;
+  for (const other of items) other.open = other === item;
+  item.scrollIntoView({ block: 'start' });
 }
 
-function connectionList(parent, title, edges, direction) {
-  parent.append(element('h3', '', title));
-  if (!edges.length) { parent.append(element('p', 'empty-connections', direction === 'from' ? 'No named prerequisite is recorded in this map.' : 'No later use is recorded in this map.')); return; }
-  const list = element('ul', 'connection-list');
-  const grouped = new Map();
-  for (const edge of edges) {
-    const otherId = edge[direction];
-    if (!grouped.has(otherId)) grouped.set(otherId, []);
-    grouped.get(otherId).push(edge);
-  }
-  for (const [otherId, records] of grouped) {
-    const li = element('li');
-    const other = results.get(otherId);
-    if (other) {
-      const button = element('button', 'connection-button'); button.type = 'button';
-      button.append(element('span', '', `${statusFor(other).symbol} ${labelFor(other)}`), element('small', '', other.title));
-      button.addEventListener('click', () => selectResult(otherId)); li.append(button);
-    } else {
-      const input = externals.get(otherId);
-      const button = element('button', 'connection-button external-connection', input?.title || otherId);
-      button.type = 'button'; button.addEventListener('click', () => showExternal(otherId)); li.append(button);
-    }
-    const reason = records.map(e => e.reader_reason || e.reason).filter(Boolean).filter((r, i, all) => all.indexOf(r) === i).join(' ');
-    const evidenceBox = element('details', 'source-notes');
-    evidenceBox.append(element('summary', '', 'Why this arrow appears'));
-    if (reason) evidenceBox.append(element('p', 'connection-reason', reason));
-    const scopes = records.map(e => proofScopeText(e.route)).filter(Boolean).filter((r, i, all) => all.indexOf(r) === i);
-    if (scopes.length) evidenceBox.append(element('p', 'source-notes', scopes.join(' · ')));
-    const evidence = records.map(evidenceText).filter(Boolean).filter((r, i, all) => all.indexOf(r) === i).join('; ');
-    if (evidence) evidenceBox.append(element('p', 'paper-locator', `Use in the paper · ${evidence}`));
-    li.append(evidenceBox);
-    list.append(li);
-  }
-  parent.append(list);
+async function openResult(id, statement) {
+  const result = results.get(id);
+  selected = id; hovered = null;
+  if (cards.get(id).hidden) { ui.search.value = ''; shown.clear(); onlyConnected = false; drawFilters(); }
+  refresh(); setSteps(); reveal(id);
+  document.title = `${result.label} · ${paper.title} · ${repository.name}`;
+  const statements = el('div', 'statements'), links = el('p', 'declarations');
+  for (const { label, url } of result.coverage.links) links.append(link(label, url), ' ');
+  const scope = el('div', `scope ${result.coverage.status}`, badge(result.coverage.status),
+    el('p', '', result.coverage.scope || 'The correspondence with a Lean declaration has not been determined.'), links);
+  setDetail(el('p', 'label', result.label), el('h1', '', result.title),
+    result.summary && addsToTitle(result.summary, result.title) ? el('p', 'summary', result.summary) : null,
+    neighbours('Uses', uses.get(id), 'used'), neighbours('Used by', usedBy.get(id), 'user'), scope, statements);
+  kit().typeset(ui.detail);
+  if (narrow.matches) ui.reader.scrollIntoView({ block: 'start' });
+  // The statements link to the same declarations as the scope.
+  if (await window.LeanStatements.render(statements, paper.slug, id)) links.remove();
+  if (statement && selected === id) openStatement(statements, statement);
 }
 
-function showEdge(records) {
-  const detail = ui['result-detail']; detail.replaceChildren();
-  detail.append(element('p', 'result-label', 'Dependency'), element('h2', '', 'Uses in the written proof'));
-  for (const edge of records || []) {
-    const from = results.get(edge.from) || externals.get(edge.from);
-    const to = results.get(edge.to) || externals.get(edge.to);
-    const fromLabel = results.has(edge.from) ? labelFor(from) : from?.title || edge.from;
-    const toLabel = results.has(edge.to) ? labelFor(to) : to?.title || edge.to;
-    detail.append(element('h3', '', `${fromLabel} → ${toLabel}`));
-    if (from?.title) detail.append(element('p', '', from.title));
-    if (edge.reader_reason || edge.reason) detail.append(element('p', '', edge.reader_reason || edge.reason));
-    const scope = proofScopeText(edge.route);
-    if (scope) detail.append(element('p', 'source-notes', scope));
-    const evidence = evidenceText(edge);
-    if (evidence) detail.append(element('p', 'paper-locator', `Use in the paper · ${evidence}`));
-    if (results.has(edge.to)) {
-      const button = element('button', '', `Read ${labelFor(to)}`); button.type = 'button';
-      button.addEventListener('click', () => selectResult(edge.to)); detail.append(button);
-    }
-  }
-  revealDetail();
-  typesetDetail();
-}
+/* ---------- Events ---------- */
 
-function renderProofScope(parent, result) {
-  const routes = (paper.routes || []).filter(route => route.target === result.id);
-  for (const route of routes) {
-    parent.append(element('h3', '', 'Proof scope'));
-    if (route.note) parent.append(element('p', 'source-notes', route.note));
-    if (route.scope_warning) parent.append(element('p', 'source-notes', route.scope_warning));
-    for (const presentation of route.presentations || []) {
-      parent.append(element('p', 'source-notes', presentation.scope || proofScopeText(presentation.id) || presentation.id));
-      const links = element('div', 'connection-list');
-      for (const id of presentation.prerequisites || []) {
-        const item = results.get(id) || externals.get(id);
-        if (!item) continue;
-        const button = element('button', 'connection-button', `${results.has(id) ? `${labelFor(item)} · ` : ''}${item.title}`);
-        button.type = 'button'; button.addEventListener('click', () => results.has(id) ? selectResult(id) : showExternal(id)); links.append(button);
-      }
-      parent.append(links);
-    }
-  }
-}
+const reading = () => document.body.classList.contains('reader-view');
+const open = id => go({ paper: paper.slug, result: id, reading: reading() });
 
-function renderRelationships(parent, result) {
-  const relationships = (paper.relationships || []).filter(r => r.from === result.id || r.to === result.id);
-  if (!relationships.length) return;
-  parent.append(element('h3', '', 'Related formulations and proof reuse'));
-  parent.append(element('p', 'source-notes', 'These relationships are separate from prerequisite arrows.'));
-  const list = element('ul', 'connection-list');
-  for (const relationship of relationships) {
-    const otherId = relationship.from === result.id ? relationship.to : relationship.from;
-    const other = results.get(otherId); if (!other) continue;
-    const li = element('li');
-    const button = element('button', 'connection-button', `${labelFor(other)} · ${other.title}`); button.type = 'button';
-    button.addEventListener('click', () => selectResult(otherId)); li.append(button);
-    if (relationship.why) li.append(element('p', 'connection-reason', relationship.why));
-    const where = sourceText(relationship.consumer_lines);
-    if (where) li.append(element('p', 'paper-locator', where));
-    list.append(li);
-  }
-  parent.append(list);
-}
-
-function showResult(result) {
-  const detail = ui['result-detail'];
-  window.MathJax?.typesetClear?.([detail]);
-  detail.replaceChildren();
-  if (result.title) detail.append(element('div', 'result-label', labelFor(result)));
-  detail.append(element('h2', '', result.title || labelFor(result)));
-  if (result.summary) detail.append(element('p', 'result-summary', result.summary));
-  const definitions = [...(paper.common_notation || []), ...(result.definitions || [])];
-  if (definitions.length) {
-    detail.append(element('h3', '', 'Notation'));
-    for (const definition of definitions) detail.append(element('p', 'math-definition', typeof definition === 'string' ? definition : definition.text || definition.definition || ''));
-  }
-  if (result.statement) {
-    detail.append(element('h3', '', 'Statement'));
-    for (const paragraph of (Array.isArray(result.statement) ? result.statement : [result.statement])) detail.append(element('p', 'math-statement', paragraph));
-  }
-  const card = element('div', `coverage-card ${statusFor(result).className}`);
-  card.append(statusBadge(result));
-  const scope = result.coverage?.scope || (result.coverage?.status === 'not_in_release' ? 'This result is outside the formalized scope of the snapshot.' : 'The correspondence with a Lean declaration has not been determined for this entry.');
-  card.append(element('p', '', scope));
-  if (result.coverage?.links?.length) {
-    const links = element('div', 'certificate-links');
-    for (const link of result.coverage.links) addLink(links, link.label || 'Lean declaration', link.url);
-    card.append(links);
-  }
-  detail.append(card);
-  const statements = element('div', 'result-statements');
-  detail.append(statements);
-  // The statements link to the same declarations as the coverage card.
-  window.LeanStatements?.render(statements, paper.slug, result.id).then(shown => { if (shown) card.querySelector('.certificate-links')?.remove(); });
-  const locator = sourceText(result.source);
-  if (locator) detail.append(element('p', 'paper-locator', `Paper statement · ${locator}`));
-  if (result.note || result.notes) {
-    const notes = Array.isArray(result.notes) ? result.notes : [result.note || result.notes];
-    for (const note of notes) if (note) detail.append(element('p', 'source-notes', typeof note === 'string' ? note : note.text || note.note || ''));
-  }
-  const guide = element('p'); addLink(guide, 'Exact statements, scope, and proof changes', paper.guide); detail.append(guide);
-  if (paper.coverage) {
-    const link = element('p'); addLink(link, 'Paper coverage table', paper.coverage); detail.append(link);
-  }
-  renderProofScope(detail, result);
-  connectionList(detail, 'Uses', (paper.edges || []).filter(e => e.to === result.id), 'from');
-  connectionList(detail, 'Used by', (paper.edges || []).filter(e => e.from === result.id), 'to');
-  renderRelationships(detail, result);
-  typesetDetail();
-}
-
-function selectResult(id, { openGroup = true, center = true } = {}) {
-  const result = results.get(id); if (!result) return;
-  selected = id;
-  const group = groupFor.get(id);
-  if (openGroup && group && !expanded.has(group)) { expanded.add(group); drawGraph(); }
-  showResult(result); graphHighlight(); updateLocation(id);
-  revealDetail();
-  ui['focus-result'].disabled = false;
-  for (const button of ui['result-list'].querySelectorAll('[data-result]')) button.setAttribute('aria-current', String(button.dataset.result === id));
-  if (center && cy && visibleIds.has(id)) cy.center(cy.getElementById(visibleIds.get(id)));
-  ui['search-results'].hidden = true; ui['result-search'].setAttribute('aria-expanded', 'false');
-}
-
-function showExternal(id) {
-  const input = externals.get(id);
-  const detail = ui['result-detail']; detail.replaceChildren();
-  detail.append(element('p', 'result-label', 'External input'), element('h2', '', input?.title || id));
-  if (input?.scope || input?.summary) detail.append(element('p', '', input.scope || input.summary));
-  if (input?.locator) detail.append(element('p', 'paper-locator', input.locator));
-  detail.append(element('p', 'source-notes', 'This input comes from outside the paper. Its presence in the dependence map is separate from the formalization status of the paper’s own results.'));
-  connectionList(detail, 'Used by', (paper.edges || []).filter(e => e.from === id), 'to');
-  revealDetail();
-  typesetDetail();
-}
-
-function searchResults() {
-  const query = ui['result-search'].value.trim().toLocaleLowerCase();
-  const target = ui['search-results']; target.replaceChildren();
-  if (!query) { target.hidden = true; ui['result-search'].setAttribute('aria-expanded', 'false'); return; }
-  const terms = query.split(/\s+/);
-  const matches = paper.results.filter(r => {
-    const text = `${labelFor(r)} ${r.title} ${r.id}`.toLocaleLowerCase();
-    return terms.every(term => text.includes(term));
-  });
-  target.hidden = false; ui['result-search'].setAttribute('aria-expanded', 'true');
-  if (!matches.length) { target.append(element('p', 'search-empty', 'No matching result. Try its number or a word from its title.')); return; }
-  for (const result of matches.slice(0, 20)) {
-    const button = element('button', '', `${statusFor(result).symbol} ${labelFor(result)}`); button.type = 'button';
-    button.append(element('small', '', result.title));
-    button.addEventListener('click', () => selectResult(result.id)); target.append(button);
-  }
-  if (matches.length > 20) target.append(element('p', 'search-empty', `${matches.length} matches. Add another word to narrow the list.`));
-}
-
-async function loadPaper(slug, initialResult) {
-  const number = ++loadNumber;
-  document.documentElement.dataset.paperMapReady = 'loading';
-  ui['graph-summary'].textContent = 'Loading the graph…';
-  ui['graph-error'].hidden = true;
-  try {
-    const response = await fetch(`graphs/paper-results/${encodeURIComponent(slug)}.json`, { cache: 'no-store' });
-    if (!response.ok) throw new Error('The paper data could not be loaded.');
-    const data = await response.json();
-    if (number !== loadNumber) return;
-    if (!Array.isArray(data.results) || !Array.isArray(data.clusters)) throw new Error('The graph of this paper is not available yet.');
-    paper = { ...data, slug };
-    results = new Map(paper.results.map(r => [r.id, r]));
-    externals = new Map((paper.external_inputs || []).map(r => [r.id, r]));
-    groups = paper.clusters.map(g => ({ ...g, members: g.members.filter(id => results.has(id)) }));
-    groupFor = new Map();
-    for (const group of groups) for (const id of group.members) groupFor.set(id, group.id);
-    const other = paper.results.filter(r => !groupFor.has(r.id));
-    if (other.length) {
-      groups.push({ id: 'other-results', title: 'Further results', members: other.map(r => r.id) });
-      other.forEach(r => groupFor.set(r.id, 'other-results'));
-    }
-    expanded = new Set(); selected = null;
-    ui['paper-select'].value = slug;
-    ui['paper-title'].textContent = paper.title;
-    ui['paper-authors'].textContent = (paper.authors || []).join(', ');
-    ui['show-external'].closest('label').hidden = !externals.size;
-    ui['guide-link'].href = paper.guide || `${repository.repository}#readme`;
-    document.title = `${paper.title} · Interactive graph and Lean guide · ${repository.name}`;
-    ui['result-search'].value = ''; ui['search-results'].hidden = true;
-    ui['result-search'].setAttribute('aria-expanded', 'false');
-    ui['focus-result'].disabled = true;
-    renderAllResults(); showIntroduction(); drawGraph(); updateLocation(null);
-    if (initialResult && results.has(initialResult)) selectResult(initialResult);
-  } catch (error) {
-    ui['graph-error'].hidden = false;
-    ui['graph-error'].textContent = error.message;
-    ui['graph-summary'].textContent = 'The graph is unavailable.';
-    document.documentElement.dataset.paperMapReady = 'error';
-  }
-}
-
-ui['paper-select'].addEventListener('change', () => loadPaper(ui['paper-select'].value));
-ui['expand-all'].addEventListener('click', () => { expanded = new Set(groups.map(g => g.id)); drawGraph(); });
-ui['collapse-all'].addEventListener('click', () => { expanded.clear(); drawGraph(); });
-ui['fit-map'].addEventListener('click', () => cy?.fit(undefined, 32));
-function setReadingView(on) {
-  document.body.classList.toggle('reading-view', on);
-  ui['reading-view'].setAttribute('aria-pressed', String(on));
-  ui['reading-view'].textContent = on ? 'Show the graph' : 'Reading view';
-  if (!on) cy?.resize();
-}
-ui['reading-view'].addEventListener('click', () => {
-  setReadingView(!document.body.classList.contains('reading-view'));
-  if (paper) updateLocation(selected);
+ui.graph.addEventListener('click', event => {
+  const card = event.target.closest('.card');
+  if (card) open(card.dataset.id);
 });
-ui['show-external'].addEventListener('change', () => drawGraph());
-ui['zoom-in'].addEventListener('click', () => { if (cy) cy.zoom({ level: Math.min(cy.maxZoom(), cy.zoom() * 1.35), renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
-ui['zoom-out'].addEventListener('click', () => { if (cy) cy.zoom({ level: Math.max(cy.minZoom(), cy.zoom() / 1.35), renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
-ui['focus-result'].addEventListener('click', () => {
-  if (!cy || !selected || !visibleIds.has(selected)) return;
-  cy.fit(cy.getElementById(visibleIds.get(selected)).closedNeighborhood(), 60);
+ui.graph.addEventListener('pointerover', event => {
+  const id = event.pointerType === 'touch' ? null : event.target.closest('.card')?.dataset.id ?? null;
+  if (id !== hovered) { hovered = id === selected ? null : id; mark(); }
 });
-ui['result-search'].addEventListener('input', () => { if (paper) searchResults(); });
-ui['result-search'].addEventListener('keydown', event => {
-  if (event.key === 'Escape') { ui['search-results'].hidden = true; ui['result-search'].setAttribute('aria-expanded', 'false'); }
-  if (event.key === 'ArrowDown' || event.key === 'Enter') {
-    const first = ui['search-results'].querySelector('button');
-    if (first && !ui['search-results'].hidden) { event.preventDefault(); if (event.key === 'Enter') first.click(); else first.focus(); }
-  }
+ui.graph.addEventListener('pointerleave', () => { if (hovered) { hovered = null; mark(); } });
+ui.graph.addEventListener('focusin', event => { const id = event.target.closest('.card')?.dataset.id; if (id && event.target.matches(':focus-visible')) { hovered = id === selected ? null : id; mark(); } });
+ui.search.addEventListener('input', () => { hovered = null; refresh(); });
+ui.search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { ui.search.value = ''; refresh(); }
+  if (event.key === 'Enter') { const first = [...cards].find(([, card]) => !card.hidden); if (first) open(first[0]); }
 });
+for (const button of [ui.previous, ui.next]) button.addEventListener('click', () => open(button.dataset.id));
+ui.overview.addEventListener('click', () => go({ paper: paper.slug, reading: reading() }));
+ui['to-list'].addEventListener('click', () => ui.map.scrollIntoView({ block: 'start' }));
+ui['reader-view'].addEventListener('click', () => {
+  setReader(!reading());
+  try { history.replaceState(null, '', addressOf({ paper: paper.slug, result: selected, reading: reading() })); } catch { /* embedded page */ }
+  mark(); if (selected) reveal(selected);
+});
+ui['paper-select'].addEventListener('change', () => go({ paper: ui['paper-select'].value, reading: reading() }));
 document.addEventListener('click', event => {
-  if (!event.target.closest('.search-wrap')) { ui['search-results'].hidden = true; ui['result-search'].setAttribute('aria-expanded', 'false'); }
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || anchor.classList.contains('st-permanent')) return;
+  const state = anchor === ui.brand ? {} : inside(anchor.href);
+  if (!state) return;
+  event.preventDefault(); go(state);
 });
-let repository = null;
-const initial = new URL(location.href);
-const initialSlug = initial.searchParams.get('paper');
-setReadingView(initial.searchParams.get('view') === 'reading');
-/** The name of the repository, its address and its papers are in repository.json. */
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !ui.work.hidden && !event.target.closest('input, textarea, select')) { event.preventDefault(); ui.search.focus(); }
+});
+addEventListener('popstate', () => show(stateOf(new URL(location.href))));
+new ResizeObserver(() => { if (paper) drawArrows(); }).observe(ui.graph);
+
 async function start() {
-  repository = await (await fetch('repository.json')).json();
-  document.querySelectorAll('[data-repository]').forEach(link => { link.href = repository.repository + link.dataset.repository; });
-  document.querySelector('.brand').textContent = repository.name;
-  const slugs = Object.keys(repository.papers);
-  ui['paper-select'].append(...slugs.map(slug => new Option(repository.papers[slug].title, slug)));
-  loadPaper(slugs.includes(initialSlug) ? initialSlug : slugs[0], initial.searchParams.get('result'));
+  const read = async file => { const response = await fetch(file); if (!response.ok) throw new Error(`${file} could not be loaded.`); return response.json(); };
+  [repository, papers] = await Promise.all([read('repository.json'), read('graphs/papers.json')]);
+  ui.brand.textContent = repository.name;
+  document.querySelectorAll('[data-repository]').forEach(node => { node.href = repository.repository + node.dataset.repository; });
+  ui['paper-select'].append(new Option('Choose a paper', ''), ...papers.map(({ slug, title }) => new Option(title, slug)));
+  await show(stateOf(new URL(location.href)));
 }
-start().catch(error => { ui['graph-error'].hidden = false; ui['graph-error'].textContent = error.message; });
+start().catch(error => { ui.problem.hidden = false; ui.problem.textContent = error.message; });

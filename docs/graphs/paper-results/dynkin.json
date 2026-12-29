@@ -4,22 +4,35 @@
   "authors": [
     "E. B. Dynkin"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "Let $\\mathcal P$ be a family of probability measures on a common measurable space, and write $\\operatorname{Ext}(\\mathcal P)$ for its extreme points. Dynkin’s central question is when each $P\\in\\mathcal P$ has a unique mixture representation\n$$\nP=\\int_{\\operatorname{Ext}(\\mathcal P)} Q\\,\\kappa_P(dQ).\n$$\nA B-space is a measurable space with a support system for probability laws. An H-sufficient field is a sub-sigma-field admitting a common conditional-probability kernel whose rows belong to $\\mathcal P$ almost surely under each law in the family. Under separability, it yields a measurable set of extreme laws and the unique decomposition above; extremality is characterized by triviality of the field under the law.\n\nThe paper applies this principle to Gibbs measures, to invariant measures of shifts, and to stationary Markov processes."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 3.1](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-3.1&view=reading). Each law in a separable class with an H-sufficient field is a unique mixture of extreme laws, and extremality means triviality on that field.\n- [Theorem 5.1](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-5.1&view=reading). The tail field of a specification is H-sufficient, and each Gibbs law is a unique mixture of extreme Gibbs laws.\n- [Lemma 6.1 and its corollary](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=lemma-6.1-and-its-corollary&view=reading). The ergodic decomposition of the invariant laws of a measurable shift.\n- [Theorem 12.1](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin&result=theorem-12.1-and-12.2&view=reading). Stationary Markov laws, in discrete and in continuous time, are unique mixtures of extreme ones."
+    },
+    {
+      "title": "Scope",
+      "text": "General composition and intersection results for sufficient fields (§3.5 and Lemma 4.2), the general group theorem (§6), and the symmetric and stochastic-field applications (§§7–8) remain open in Lean. The Markov results cover the stated countable-time and stationary settings. Weighted shifts, entrance and exit laws, and excessive measures and functions (§§6.2–6.3, 10–11 and 12.3) are outside the formalization."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/dynkin.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/dynkin.md",
   "clusters": [
     {
       "id": "section-2",
-      "title": "Convex measurable spaces",
+      "title": "2. Convex measurable spaces",
       "members": [
         "2.1-2.4"
       ]
     },
     {
       "id": "section-3",
-      "title": "H-sufficiency",
+      "title": "3. H-sufficiency",
       "members": [
         "theorem-3.1",
         "theorem-3.2",
@@ -31,7 +44,7 @@
     },
     {
       "id": "section-4",
-      "title": "Limits of kernels",
+      "title": "4. Limits of kernels",
       "members": [
         "4.1-4.4-and-lemma-4.1",
         "lemma-4.2-and-its-corollary"
@@ -39,14 +52,14 @@
     },
     {
       "id": "section-5",
-      "title": "Gibbs states",
+      "title": "5. Gibbs states",
       "members": [
         "theorem-5.1"
       ]
     },
     {
       "id": "section-6",
-      "title": "Shift laws",
+      "title": "6. Shift laws",
       "members": [
         "lemma-6.1-and-its-corollary",
         "theorem-6.1-and-the-group-remark",
@@ -55,7 +68,7 @@
     },
     {
       "id": "section-7",
-      "title": "Symmetric laws",
+      "title": "7. Symmetric laws",
       "members": [
         "7-and-theorem-7.1"
       ]
@@ -70,21 +83,21 @@
     },
     {
       "id": "section-9",
-      "title": "Markov laws",
+      "title": "9. Markov laws",
       "members": [
         "theorem-9.1"
       ]
     },
     {
       "id": "section-11",
-      "title": "Excessive measures",
+      "title": "11. Excessive measures",
       "members": [
         "11-and-theorem-11.1"
       ]
     },
     {
       "id": "section-12",
-      "title": "Stationary laws",
+      "title": "12. Stationary laws",
       "members": [
         "theorem-12.1-and-12.2",
         "12.3-and-theorems-12.2-12.3"
@@ -186,7 +199,7 @@
       "title": "Averaging H-sufficient statistics",
       "coverage": {
         "status": "restricted",
-        "scope": "The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class.",
+        "scope": "The forward direction assumes a nonempty class and one measurable set of full measure for every law on which the H-sufficient kernel has rows in that class. The paper assumes this almost surely under each law separately.",
         "links": [
           {
             "label": "Lean statement",
@@ -435,58 +448,47 @@
   "edges": [
     {
       "from": "theorem-3.1",
-      "to": "theorem-3.2",
-      "evidence": "Theorem 3.2, proof"
+      "to": "theorem-3.2"
     },
     {
       "from": "4.1-4.4-and-lemma-4.1",
-      "to": "theorem-5.1",
-      "evidence": "Theorem 5.1, proof"
+      "to": "theorem-5.1"
     },
     {
       "from": "theorem-3.4",
-      "to": "theorem-5.1",
-      "evidence": "Theorem 5.1, proof"
+      "to": "theorem-5.1"
     },
     {
       "from": "4.1-4.4-and-lemma-4.1",
-      "to": "lemma-6.1-and-its-corollary",
-      "evidence": "Lemma 6.1 and its corollary, proof"
+      "to": "lemma-6.1-and-its-corollary"
     },
     {
       "from": "theorem-3.4",
-      "to": "lemma-6.1-and-its-corollary",
-      "evidence": "Lemma 6.1 and its corollary, proof"
+      "to": "lemma-6.1-and-its-corollary"
     },
     {
       "from": "lemma-3.1",
-      "to": "lemma-6.1-and-its-corollary",
-      "evidence": "Lemma 6.1 and its corollary, proof"
+      "to": "lemma-6.1-and-its-corollary"
     },
     {
       "from": "lemma-6.1-and-its-corollary",
-      "to": "theorem-6.1-and-the-group-remark",
-      "evidence": "Theorem 6.1 and the group remark, proof"
+      "to": "theorem-6.1-and-the-group-remark"
     },
     {
       "from": "lemma-4.2-and-its-corollary",
-      "to": "theorem-6.1-and-the-group-remark",
-      "evidence": "Theorem 6.1 and the group remark, proof"
+      "to": "theorem-6.1-and-the-group-remark"
     },
     {
       "from": "theorem-5.1",
-      "to": "theorem-9.1",
-      "evidence": "Theorem 9.1, proof"
+      "to": "theorem-9.1"
     },
     {
       "from": "theorem-9.1",
-      "to": "theorem-12.1-and-12.2",
-      "evidence": "Theorem 12.1 and §12.2, proof"
+      "to": "theorem-12.1-and-12.2"
     },
     {
       "from": "lemma-6.1-and-its-corollary",
-      "to": "theorem-12.1-and-12.2",
-      "evidence": "Theorem 12.1 and §12.2, proof"
+      "to": "theorem-12.1-and-12.2"
     }
   ]
 }

@@ -5,22 +5,35 @@
     "Ivan Corwin",
     "Alan Hammond"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "For each $t>0$, the KPZ line ensemble $\\mathcal H^t=(\\mathcal H_n^t)_{n\\ge1}$ is a sequence of continuous curves whose first curve $\\mathcal H_1^t$ has the narrow-wedge KPZ height law at time $t$. The finite O’Connell–Yor polymer ensemble provides approximating curves. Its finite-rank resampling law is the exponential Brownian Gibbs property: conditional on the exterior, selected rows on an interval are Brownian bridges tilted by the Toda interaction across adjacent rows. The resulting infinite ensemble supports regularity and fluctuation estimates for the KPZ equation and polymer endpoints."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Proposition 3.2](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-kpz&result=proposition-3.2&view=reading). The O’Connell–Yor ensemble is a diffusion of Toda type, and its first curve is the logarithm of the polymer partition function.\n- [Proposition 3.4](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-kpz&result=proposition-3.4&view=reading). Given the exterior, any finite set of its curves on an interval is distributed as Brownian bridges, tilted by the Toda interaction with the adjacent curves.\n- [Proposition 3.7](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-kpz&result=proposition-3.7&view=reading). Convergence of the rescaled polymer to the stochastic heat kernel at fixed endpoints, in $L^2$ for a common noise."
+    },
+    {
+      "title": "Scope",
+      "text": "Lean treats the ensemble defined by the path transform. The paper defines all curves by ratios of partition functions of disjoint paths, and the identification of the two beyond the first curve remains open. Convergence as a process in space (Proposition 3.7) and the infinite ensemble (Theorem 2.15) are not formalized."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/corwin-hammond-kpz.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/corwin-hammond-kpz.md",
   "clusters": [
     {
       "id": "section-2",
-      "title": "KPZ line ensemble",
+      "title": "2. KPZ line ensemble",
       "members": [
         "theorem-2.15"
       ]
     },
     {
       "id": "section-3",
-      "title": "Semi-discrete approximation",
+      "title": "3. Semi-discrete approximation",
       "members": [
         "proposition-3.2",
         "proposition-3.4",
@@ -108,18 +121,15 @@
   "edges": [
     {
       "from": "proposition-3.2",
-      "to": "proposition-3.4",
-      "evidence": "3.4, proof"
+      "to": "proposition-3.4"
     },
     {
       "from": "proposition-3.4",
-      "to": "theorem-2.15",
-      "evidence": "2.15, proof"
+      "to": "theorem-2.15"
     },
     {
       "from": "proposition-3.7",
-      "to": "theorem-2.15",
-      "evidence": "2.15, proof"
+      "to": "theorem-2.15"
     }
   ]
 }

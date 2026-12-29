@@ -5,15 +5,28 @@
     "Alexander Dunlap",
     "Evan Sorensen"
   ],
-  "notes": [
-    "Lean snapshot 8436b87. The graph shows selected proof dependencies. The linked coverage table records the scope of each result."
+  "introduction": [
+    {
+      "title": "The paper",
+      "text": "Fix a slope $\\theta>0$. The heights $h_+$ and $h_-$ evolve under the same KPZ noise from profiles with asymptotic slopes $+\\theta$ and $-\\theta$. When the initial gap $h_+(0,\\cdot)-h_-(0,\\cdot)$ is strictly increasing, it remains so, and its unique zero is the shock location $b_t$. The associated V-profile is $V=\\log((e^{h_+}+e^{h_-})/2)$. The pinned stationary pair law is $\\nu_\\theta$; a density tilt of this law gives $\\hat\\nu_\\theta$, the law seen from the shock.\n\nThe paper proves tightness and pullback limits from V-shaped data, stationarity of the solution seen from the shock, and Gaussian or GOE limits for height differences and shock locations."
+    },
+    {
+      "title": "Main results",
+      "text": "- [Theorem 1.7](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=theorem-1.7&view=reading). On one event, V-shaped data converge along subsequences in the pullback sense to a weighted log-sum-exp of one stationary pair.\n- [Theorem 1.8](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=theorem-1.8&view=reading). Seen from the shock, the tilted law $\\hat\\nu_\\theta$ is stationary, and the crossing is unique at every time.\n- [Theorem 1.6](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=theorem-1.6&view=reading). Tightness of the recentred heights from V-shaped data, and invariance of the limits of the occupation law.\n- [Proposition 2.11](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=proposition-2.11&view=reading). One stationary pair attracts all data in its slope class."
+    },
+    {
+      "title": "Scope",
+      "text": "Open in Lean: that no invariant law lives on V-shaped profiles (Theorem 1.1) and the classification that follows (Corollary 1.2), the identification of the occupation limits as mixtures of two Brownian laws (Theorem 1.6(ii)), and the fluctuation limits (Theorems 1.3, 1.4 and 1.9). For the last, a [limit theorem for the zero of the height difference](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks&result=theorem-1.9&statement=PathLaws.KS.zero_tendstoInDistribution&view=reading) is proved under stated hypotheses."
+    }
   ],
-  "guide": "https://github.com/cjanjigi/KPZ/blob/main/docs/guides/kpz-shocks.md",
+  "notes": [
+    "Lean snapshot 8436b87. The graph shows selected dependencies between the printed proofs."
+  ],
   "coverage": "https://github.com/cjanjigi/KPZ/blob/main/docs/coverage/kpz-shocks.md",
   "clusters": [
     {
       "id": "section-1",
-      "title": "Main results",
+      "title": "1. Main results",
       "members": [
         "theorem-1.1",
         "corollary-1.2",
@@ -27,7 +40,7 @@
     },
     {
       "id": "section-2",
-      "title": "Evolution and shock geometry",
+      "title": "2. Evolution and shock geometry",
       "members": [
         "proposition-2.1",
         "proposition-2.2",
@@ -47,7 +60,7 @@
     },
     {
       "id": "section-3",
-      "title": "Flat height fluctuations",
+      "title": "3. Flat height fluctuations",
       "members": [
         "proposition-3.1",
         "lemma-3.2",
@@ -59,7 +72,7 @@
     },
     {
       "id": "section-4",
-      "title": "V-shaped solutions",
+      "title": "4. V-shaped solutions",
       "members": [
         "lemma-4.1",
         "lemma-4.2",
@@ -68,7 +81,7 @@
     },
     {
       "id": "section-5",
-      "title": "Shock-location fluctuations",
+      "title": "5. Shock-location fluctuations",
       "members": [
         "lemma-5.1",
         "lemma-5.2",
@@ -718,143 +731,115 @@
   "edges": [
     {
       "from": "proposition-4.3",
-      "to": "theorem-1.1",
-      "evidence": "1.1, proof"
+      "to": "theorem-1.1"
     },
     {
       "from": "theorem-1.1",
-      "to": "corollary-1.2",
-      "evidence": "1.2, proof"
+      "to": "corollary-1.2"
     },
     {
       "from": "lemma-3.2",
-      "to": "theorem-1.4",
-      "evidence": "1.4, proof"
+      "to": "theorem-1.4"
     },
     {
       "from": "lemma-3.3",
-      "to": "theorem-1.4",
-      "evidence": "1.4, proof"
+      "to": "theorem-1.4"
     },
     {
       "from": "corollary-3.5",
-      "to": "theorem-1.4",
-      "evidence": "1.4, proof"
+      "to": "theorem-1.4"
     },
     {
       "from": "corollary-1.2",
-      "to": "theorem-1.6",
-      "evidence": "1.6, proof"
+      "to": "theorem-1.6"
     },
     {
       "from": "proposition-2.1",
-      "to": "theorem-1.6",
-      "evidence": "1.6, proof"
+      "to": "theorem-1.6"
     },
     {
       "from": "proposition-2.11",
-      "to": "theorem-1.6",
-      "evidence": "1.6, proof"
+      "to": "theorem-1.6"
     },
     {
       "from": "lemma-4.2",
-      "to": "theorem-1.6",
-      "evidence": "1.6, proof"
+      "to": "theorem-1.6"
     },
     {
       "from": "proposition-2.11",
-      "to": "theorem-1.7",
-      "evidence": "1.7, proof"
+      "to": "theorem-1.7"
     },
     {
       "from": "lemma-4.1",
-      "to": "theorem-1.7",
-      "evidence": "1.7, proof"
+      "to": "theorem-1.7"
     },
     {
       "from": "lemma-2.13",
-      "to": "theorem-1.8",
-      "evidence": "1.8, proof"
+      "to": "theorem-1.8"
     },
     {
       "from": "lemma-2.14",
-      "to": "theorem-1.8",
-      "evidence": "1.8, proof"
+      "to": "theorem-1.8"
     },
     {
       "from": "lemma-2.15",
-      "to": "theorem-1.8",
-      "evidence": "1.8, proof"
+      "to": "theorem-1.8"
     },
     {
       "from": "lemma-2.16",
-      "to": "theorem-1.8",
-      "evidence": "1.8, proof"
+      "to": "theorem-1.8"
     },
     {
       "from": "theorem-1.3",
-      "to": "theorem-1.9",
-      "evidence": "1.9, proof"
+      "to": "theorem-1.9"
     },
     {
       "from": "theorem-1.4",
-      "to": "theorem-1.9",
-      "evidence": "1.9, proof"
+      "to": "theorem-1.9"
     },
     {
       "from": "lemma-5.1",
-      "to": "theorem-1.9",
-      "evidence": "1.9, proof"
+      "to": "theorem-1.9"
     },
     {
       "from": "lemma-5.5",
-      "to": "theorem-1.9",
-      "evidence": "1.9, proof"
+      "to": "theorem-1.9"
     },
     {
       "from": "proposition-3.1",
-      "to": "lemma-3.2",
-      "evidence": "3.2, proof"
+      "to": "lemma-3.2"
     },
     {
       "from": "lemma-3.4",
-      "to": "corollary-3.5",
-      "evidence": "3.5, proof"
+      "to": "corollary-3.5"
     },
     {
       "from": "proposition-2.1",
-      "to": "proposition-4.3",
-      "evidence": "4.3, proof"
+      "to": "proposition-4.3"
     },
     {
       "from": "proposition-2.11",
-      "to": "proposition-4.3",
-      "evidence": "4.3, proof"
+      "to": "proposition-4.3"
     },
     {
       "from": "theorem-1.3",
-      "to": "proposition-4.3",
-      "evidence": "4.3, proof"
+      "to": "proposition-4.3"
     },
     {
       "from": "lemma-5.2",
-      "to": "lemma-5.4",
-      "evidence": "5.4, proof"
+      "to": "lemma-5.4"
     },
     {
       "from": "lemma-5.3",
-      "to": "lemma-5.4",
-      "evidence": "5.4, proof"
+      "to": "lemma-5.4"
     },
     {
       "from": "lemma-a.1",
-      "to": "lemma-5.4",
-      "evidence": "5.4, proof"
+      "to": "lemma-5.4"
     },
     {
       "from": "lemma-5.4",
-      "to": "lemma-5.5",
-      "evidence": "5.5, proof"
+      "to": "lemma-5.5"
     }
   ]
 }

@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "directed-landscape",
+    "title": "The directed landscape",
+    "authors": [
+      "Duncan Dauvergne",
+      "Janosch Ortmann",
+      "Bálint Virág"
+    ],
+    "counts": {
+      "not_in_release": 11,
+      "certified": 46,
+      "restricted": 12,
+      "supporting": 3
+    }
+  },
+  {
+    "slug": "greens-cdrp",
+    "title": "The Green’s function of the parabolic Anderson model and the continuum directed polymer",
+    "authors": [
+      "Tom Alberts",
+      "Christopher Janjigian",
+      "Firas Rassoul-Agha",
+      "Timo Seppäläinen"
+    ],
+    "counts": {
+      "certified": 42,
+      "not_assessed": 4,
+      "supporting": 3,
+      "restricted": 3,
+      "not_in_release": 1
+    }
+  },
+  {
+    "slug": "kpz-ergodicity",
+    "title": "Ergodicity and synchronization of the Kardar–Parisi–Zhang equation",
+    "authors": [
+      "Christopher Janjigian",
+      "Firas Rassoul-Agha",
+      "Timo Seppäläinen"
+    ],
+    "counts": {
+      "supporting": 8,
+      "restricted": 5,
+      "certified": 82,
+      "not_assessed": 9
+    }
+  },
+  {
+    "slug": "kpz-horizon",
+    "title": "Jointly invariant measures for the Kardar–Parisi–Zhang equation",
+    "authors": [
+      "Sean Groathouse",
+      "Firas Rassoul-Agha",
+      "Timo Seppäläinen",
+      "Evan Sorensen"
+    ],
+    "counts": {
+      "certified": 36,
+      "restricted": 1,
+      "not_in_release": 6
+    }
+  },
+  {
+    "slug": "brownian-invariance",
+    "title": "Integration by parts and invariant measure for KPZ",
+    "authors": [
+      "Yu Gu",
+      "Jeremy Quastel"
+    ],
+    "counts": {
+      "certified": 2,
+      "supporting": 4,
+      "restricted": 4,
+      "not_assessed": 2
+    }
+  },
+  {
+    "slug": "dynkin",
+    "title": "Sufficient statistics and extreme points",
+    "authors": [
+      "E. B. Dynkin"
+    ],
+    "counts": {
+      "restricted": 4,
+      "certified": 7,
+      "not_in_release": 9
+    }
+  },
+  {
+    "slug": "corwin-hammond-airy",
+    "title": "Brownian Gibbs property for Airy line ensembles",
+    "authors": [
+      "Ivan Corwin",
+      "Alan Hammond"
+    ],
+    "counts": {
+      "restricted": 4,
+      "supporting": 2
+    }
+  },
+  {
+    "slug": "corwin-hammond-kpz",
+    "title": "KPZ line ensemble",
+    "authors": [
+      "Ivan Corwin",
+      "Alan Hammond"
+    ],
+    "counts": {
+      "not_in_release": 1,
+      "restricted": 2,
+      "supporting": 1
+    }
+  },
+  {
+    "slug": "oconnell-toda",
+    "title": "Directed polymers and the quantum Toda lattice",
+    "authors": [
+      "Neil O’Connell"
+    ],
+    "counts": {
+      "supporting": 5,
+      "certified": 3,
+      "restricted": 3,
+      "not_in_release": 1,
+      "not_assessed": 1
+    }
+  },
+  {
+    "slug": "kpz-shocks",
+    "title": "Viscous shock fluctuations in KPZ",
+    "authors": [
+      "Alexander Dunlap",
+      "Evan Sorensen"
+    ],
+    "counts": {
+      "unfinished": 13,
+      "restricted": 1,
+      "certified": 24
+    }
+  }
+]

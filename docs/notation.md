@@ -40,4 +40,4 @@ The ergodicity paper writes $Q^{Z,b}_{(t,y)}$ for a backward semi-infinite polym
 
 ## The directed landscape
 
-The Airy sheet is $\mathcal S(x,y)$. The directed landscape is $\mathcal L(x,r;y,t)$, with the space coordinate first and the time coordinate second in each pair. For $r<s<t$, it composes by maximizing the sum of the two values through $(z,s)$ over $z\in\mathbb R$. This is the last-passage analogue of the integral in the Green-function composition law. [Airy sheet and directed landscape](directed-landscape.md)
+The Airy sheet is $\mathcal S(x,y)$. The directed landscape is $\mathcal L(x,r;y,t)$, with the space coordinate first and the time coordinate second in each pair. For $r<s<t$, it composes by maximizing the sum of the two values through $(z,s)$ over $z\in\mathbb R$. This is the last-passage analogue of the integral in the Green-function composition law. [Airy sheet and directed landscape](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape)

@@ -1,9 +1,11 @@
 # Documentation scripts
 
-These scripts turn the compiled library and the coverage tables into the interactive graph, the Lean statements and the Lean guides. None of them changes a Lean file. They need Node 20 or later and, except for `check-pages.mjs`, no other package.
+These scripts build the [interactive graph and Lean guide](../docs/README.md) from the compiled library and the Markdown sources in `docs/`. None of them changes a Lean file. They need Node 20 or later and, except for `check-pages.mjs`, no other package.
 
 ```
-docs/coverage/PAPER.md ──────► build-paper-maps ──► docs/graphs/paper-results/PAPER.json, .md
+docs/guides/PAPER.md, docs/repository.json
+        ▼
+docs/coverage/PAPER.md ──────► build-paper-maps ──► docs/graphs/paper-results/PAPER.json, papers.json
         │ links to declarations                                   │
         ▼                                                         ▼
 compiled library ──► export-statements.lean ──► build-statements ──► docs/graphs/statements/PAPER.json
@@ -15,16 +17,31 @@ compiled library ──► export-statements.lean ──► build-statements ─
 
 | Command | Purpose | Needs Lean |
 | --- | --- | --- |
-| `node scripts/build-paper-maps.mjs` | Maps and static tables from `docs/coverage/` and `docs/repository.json` | no |
+| `node scripts/build-paper-maps.mjs` | List of papers, introductions, results and arrows, from `docs/guides/`, `docs/coverage/` and `docs/repository.json` | no |
 | `node scripts/build-import-map.mjs` | Graph of module imports | no |
 | `node scripts/build-statements.mjs` | Statements, guides and definitions. Run `lake build` first. `--save FILE` keeps the export. | yes |
 | `node scripts/build-statements.mjs --export FILE` | The same from an earlier export, after a change of wording only | no |
 | `node scripts/check-statements.mjs` | Consistency of the generated data | no |
+| `node scripts/check-docs.mjs [--write]` | Links of the Markdown files. A link to a theorem has to lead to its Lean guide. `--write` corrects links. | no |
 | `node scripts/update-links.mjs REF [--write]` | Corrects the line numbers in links after a change of Lean files. `REF` is a revision with correct links. | no |
 | `node scripts/compare-results.mjs REF` | Results, labels and declarations that differ from an earlier revision | no |
 | `node scripts/reading-gaps.mjs [PAPER]` | Definitions without a name, meaning or notation, most used first | no |
-| `node scripts/check-pages.mjs` | Opens every result in a browser and looks for errors. Needs Playwright. | no |
+| `node scripts/check-pages.mjs` | Opens every page of the graph and Lean guide in a browser and looks for errors. Needs Playwright. | no |
 | `node scripts/serve-docs.mjs` | Local preview | no |
+
+After a change of a Markdown source, run `build-paper-maps`, `build-statements` and `check-docs`.
+
+## Addresses
+
+| Address | Page |
+| --- | --- |
+| `docs/` | List of papers |
+| `docs/?paper=PAPER` | Introduction to a paper beside the graph of its results |
+| `docs/?paper=PAPER&result=ID` | A result beside the graph |
+| `docs/?paper=PAPER&result=ID&view=reading` | The same in the reader view, where the text has the whole window |
+| `…&statement=LEAN.NAME` | One Lean statement of the result, opened |
+
+`ID` is the label of the result in small letters, with a hyphen for each space or bracket: `theorem-1.6`. Links in Markdown files use the reader view.
 
 ## How a Lean guide is made
 
@@ -78,17 +95,18 @@ Metadata has no effect on proofs. A change of docstrings does change the source 
 Copy `scripts/`, `docs/assets/`, `docs/paper-map.html`, `docs/import-map.html` and `docs/index.html` without changes. They contain nothing about a particular library. Then write
 
 - `docs/repository.json`, with the settings below;
+- `docs/guides/PAPER.md` for each paper, the introduction. Each section that begins with `## ` is shown;
 - `docs/coverage/PAPER.md` for each paper, with links to the declarations.
 
-This is enough for maps and Lean guides. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
+This is enough for the graph and the Lean guides. `check-docs.mjs --write` adds the links of the coverage tables to the site. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
 
 | Setting | Content |
 | --- | --- |
 | `name`, `repository`, `site` | Name, address on GitHub, address of `docs/` on the web |
 | `snapshot` | Commit of the Lean development that is published |
 | `startModule` | Module at which the import map opens. Optional. |
-| `papers` | For each paper, under its short name: `title`, `authors`, `guide` (path of the summary), `columns`, `sections` (titles in order), `dependencies`, and optionally `version` and `groupBySection` |
+| `papers` | For each paper, under its short name: `title`, `authors`, `guide` (path of the introduction), `columns`, `sections` (titles in order), `dependencies`, and optionally `version` and `groupBySection` |
 
-`columns` names the columns of the coverage table in order, without the title, which is always the second column. The first is `label`, then come `topic` (a description, optional), `scope` (label and scope) and `links` (optional, if the links stand in the scope). The header row of the table begins with `Paper` or `Source`. `dependencies` maps the number of a result to the numbers of the results that its printed proof uses, separated by spaces.
+`columns` names the columns of the coverage table in order, without the title, which is always the second column. The first is `label`, then come `topic` (a description, optional), `scope` (label and scope) and `links` (optional, if the links stand in the scope). The header row of the table begins with `Paper` or `Source`. `dependencies` maps the number of a result to the numbers of the results that its printed proof uses, separated by spaces, or as a list if a label contains a space.
 
 The libraries are read from `lakefile.lean` or `lakefile.toml`. The namespaces whose notation is used in the Lean text are listed in `openNamespaces` at the top of `export-statements.lean`.

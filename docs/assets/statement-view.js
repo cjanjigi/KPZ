@@ -425,19 +425,21 @@ window.LeanStatements = (() => {
       if (entry['compared with the paper']) text.append(el('h4', '', 'Compared with the paper'), prose(entry['compared with the paper']));
       body.append(text);
     } else {
-      if (record.doc) text.append(prose(record.doc));
-      body.append(text);
+      if (record.doc) { text.append(prose(record.doc)); body.append(text); }
     }
     lean.append(el('h4', '', 'Lean'));
     lean.append(el('p', 'st-note', 'Select a name or symbol to see its definition and what each of its arguments stands for. Square brackets give the σ-algebra or topology in use when it is not the usual one.'), leanText(record), syntaxGuide());
     const footer = el('p', 'st-source'), a = el('a', '', 'Lean source');
     a.href = sourceUrl(record); a.target = '_blank'; a.rel = 'noopener noreferrer'; footer.append(a);
+    const permanent = el('a', 'st-permanent', 'Address of this statement'), address = new URL(location.href);
+    address.searchParams.set('statement', name); address.searchParams.set('view', 'reading');
+    permanent.href = address.href; footer.append(' · ', permanent);
     if (record.axioms) footer.append(` · The proof uses only the axioms ${record.axioms.map(axiom => axiom).join(', ') || '(none)'}.`);
     lean.append(footer); body.append(lean);
     if (window.ReadingGuide && record.guide) {
       const holder = entry.statement ? el('details', 'st-list rg-holder') : el('div', 'rg-holder');
       const fill = () => { if (holder.querySelector('.rg-guide')) return; holder.append(window.ReadingGuide.statement(name)); typeset(holder); };
-      if (entry.statement) { holder.append(el('summary', '', 'Lean guide: compare the Lean statement with the paper')); holder.addEventListener('toggle', () => { if (holder.open) fill(); }); } else fill();
+      if (entry.statement) { holder.append(el('summary', '', 'Lean guide: compare the Lean statement with the paper')); holder.addEventListener('toggle', () => { if (holder.open) fill(); }); holder.open = document.body.classList.contains('reader-view'); } else fill();
       body.append(holder);
     }
     return body;
