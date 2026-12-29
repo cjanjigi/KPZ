@@ -83,7 +83,7 @@
 .st-tip { position: fixed; z-index: 40; max-width: min(430px, calc(100vw - 16px)); background: #22302c; color: #f5f8f6; border-radius: 6px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; pointer-events: none; }
 .st-tip code { display: block; font-size: 11.5px; color: #bfe0d2; overflow-wrap: anywhere; }
 
-/* Reading guide: a bar that opens it, then words next to the Lean text that they describe. */
+/* Lean guide: a bar that opens it, then words next to the Lean text that they describe. */
 .rg-holder { margin-top: 14px; }
 .rg-holder > summary { background: #eaf4ee; border-radius: 6px; padding: 9px 13px; font-size: 14px; }
 .rg-section { margin: 0 0 18px; }

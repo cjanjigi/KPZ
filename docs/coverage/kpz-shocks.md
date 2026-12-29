@@ -1,6 +1,6 @@
 # Viscous shock fluctuations coverage
 
-[Formalization guide](../guides/kpz-shocks.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks)** · [Paper summary](../guides/kpz-shocks.md)
 
 The result numbers follow arXiv:2406.06502v3. The Lean declarations cover the V-shaped tightness and pullback limits, shock-frame stationarity and supporting results for the remaining fluctuation and classification statements.
 

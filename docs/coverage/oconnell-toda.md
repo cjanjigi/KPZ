@@ -1,6 +1,6 @@
 # Directed polymers and the quantum Toda lattice coverage
 
-[Formalization guide](../guides/oconnell-toda.md) · [Published paper](https://doi.org/10.1214/10-AOP632)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=oconnell-toda)** · [Paper summary](../guides/oconnell-toda.md) · [Published paper](https://doi.org/10.1214/10-AOP632)
 
 | Source result | Result title | Mathematical topic | Coverage | Lean source |
 | --- | --- | --- | --- | --- |

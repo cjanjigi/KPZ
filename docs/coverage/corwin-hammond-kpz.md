@@ -1,6 +1,6 @@
 # KPZ line ensemble coverage
 
-[Formalization guide](../guides/corwin-hammond-kpz.md) · [Paper](https://arxiv.org/pdf/1312.2600v3)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-kpz)** · [Paper summary](../guides/corwin-hammond-kpz.md) · [Paper](https://arxiv.org/pdf/1312.2600v3)
 
 | Source result | Result title | Mathematical topic | Coverage | Lean source |
 | --- | --- | --- | --- | --- |

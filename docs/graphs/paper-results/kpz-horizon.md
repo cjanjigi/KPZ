@@ -1,6 +1,6 @@
 # Dependence map for Jointly invariant measures for the Kardar–Parisi–Zhang equation
 
-[Formalization guide](../../guides/kpz-horizon.md) · [Coverage table](../../coverage/kpz-horizon.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon)
+[Paper summary](../../guides/kpz-horizon.md) · [Coverage table](../../coverage/kpz-horizon.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon)**
 
 An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.
 

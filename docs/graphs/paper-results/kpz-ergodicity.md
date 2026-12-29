@@ -1,6 +1,6 @@
 # Dependence map for Ergodicity and synchronization of the Kardar–Parisi–Zhang equation
 
-[Formalization guide](../../guides/kpz-ergodicity.md) · [Coverage table](../../coverage/kpz-ergodicity.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity)
+[Paper summary](../../guides/kpz-ergodicity.md) · [Coverage table](../../coverage/kpz-ergodicity.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity)**
 
 An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.
 

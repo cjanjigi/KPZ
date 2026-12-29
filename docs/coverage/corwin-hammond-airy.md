@@ -1,6 +1,6 @@
 # Brownian Gibbs property for Airy line ensembles coverage
 
-[Formalization guide](../guides/corwin-hammond-airy.md) · [Paper](https://arxiv.org/html/1108.2291v2)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy)** · [Paper summary](../guides/corwin-hammond-airy.md) · [Paper](https://arxiv.org/html/1108.2291v2)
 
 | Source result | Result title | Mathematical topic | Coverage | Lean source |
 | --- | --- | --- | --- | --- |

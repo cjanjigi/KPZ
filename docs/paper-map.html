@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paper dependence map</title>
+  <title>Interactive graph and Lean guide</title>
   <link rel="stylesheet" href="assets/paper-map.css">
   <link rel="stylesheet" href="assets/statement-view.css">
   <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
@@ -20,12 +20,12 @@
       <a class="brand" data-repository=""></a>
       <a href="import-map.html">Lean import map</a>
       <a data-repository="/blob/main/docs/dependencies.md">Dependencies between papers</a>
-      <a id="guide-link" data-repository="#readme">Formalization guide</a>
+      <a id="guide-link" data-repository="#readme">Paper summary</a>
     </div>
     <label class="paper-picker" for="paper-select">Paper
       <select id="paper-select"></select>
     </label>
-    <h1 id="paper-title">Paper dependence map</h1>
+    <h1 id="paper-title">Interactive graph and Lean guide</h1>
     <p id="paper-authors" class="authors"></p>
   </header>
 
@@ -58,12 +58,12 @@
       <section class="graph-region" aria-labelledby="graph-heading">
         <div class="graph-caption">
           <h2 id="graph-heading">Dependence map<sup class="design-credit-ref"><a href="#graph-design-footnote" id="graph-design-reference" aria-label="Read graph design credit">1</a></sup></h2>
-          <p>Click a group to open it. Drag to move; use + and − to zoom. Select a result to trace its arrows.</p>
+          <p>Click a group to open it. Drag to move; use + and − to zoom. Select a result to read its Lean statement with a guide.</p>
         </div>
         <div id="graph" role="img" aria-label="Interactive dependence graph. Results can also be selected through search or the all-results list."></div>
         <p id="graph-error" class="notice" hidden></p>
         <div class="graph-bottom">
-          <p id="graph-summary" role="status" aria-live="polite">Loading the paper map…</p>
+          <p id="graph-summary" role="status" aria-live="polite">Loading the graph…</p>
           <div class="zoom-controls" aria-label="Graph zoom">
             <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
             <button id="zoom-in" type="button" aria-label="Zoom in">+</button>

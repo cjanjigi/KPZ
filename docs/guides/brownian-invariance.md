@@ -2,7 +2,7 @@
 
 Yu Gu and Jeremy Quastel. [arXiv:2409.08465v2](https://arxiv.org/html/2409.08465v2)
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=brownian-invariance) · [Static dependence map](../graphs/paper-results/brownian-invariance.md) · [Paper coverage](../coverage/brownian-invariance.md) · [Notation](../notation.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=brownian-invariance)** · [Static dependence map](../graphs/paper-results/brownian-invariance.md) · [Paper coverage](../coverage/brownian-invariance.md) · [Notation](../notation.md)
 
 ## Paper in brief
 

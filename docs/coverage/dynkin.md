@@ -1,6 +1,6 @@
 # Sufficient statistics and extreme points coverage
 
-[Formalization guide](../guides/dynkin.md) · [Paper](https://www.stat.cmu.edu/~cshalizi/754/2006/dynkin-on-sufficiency-and-extremes.pdf)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=dynkin)** · [Paper summary](../guides/dynkin.md) · [Paper](https://www.stat.cmu.edu/~cshalizi/754/2006/dynkin-on-sufficiency-and-extremes.pdf)
 
 | Paper result | Result title | Coverage |
 | --- | --- | --- |

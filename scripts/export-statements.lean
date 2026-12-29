@@ -17,7 +17,7 @@ each parameter of the definition stands for at that place.
 
 For the declarations of the project the program also records the structure of each statement: its
 objects, hypotheses, quantifiers and conclusions as a tree, the definitions behind the types of its
-objects, and every formula as a term. scripts/reading/ turns this into the reading guides.
+objects, and every formula as a term. scripts/reading/ turns this into the Lean guides.
 
 Usage: `lake env lean --run scripts/export-statements.lean ROOTS OUTPUT MODULE...`
 where `OUTPUT` receives one JSON object per line and each line of `ROOTS` names a declaration in one of

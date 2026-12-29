@@ -1,6 +1,6 @@
 # Dependence map for The directed landscape
 
-[Formalization guide](../../directed-landscape.md) · [Coverage table](../../coverage/directed-landscape.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape)
+[Paper summary](../../directed-landscape.md) · [Coverage table](../../coverage/directed-landscape.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape)**
 
 An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.
 

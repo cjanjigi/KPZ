@@ -1,6 +1,6 @@
 # Proof connections between papers
 
-These are selected connections between results from different papers. Follow the links to the relevant Lean declaration or to the numbered result in the interactive map. Numbers for *Ergodicity and synchronization* follow the May 2026 resubmission. The [paper maps](graphs/README.md) trace proofs within each paper, and the [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) shows module dependencies.
+These are selected connections between results from different papers. Follow the links to the relevant Lean declaration or to the numbered result in the [interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/). Numbers for *Ergodicity and synchronization* follow the May 2026 resubmission. The graphs trace proofs within each paper, and the [Lean import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) shows module dependencies.
 
 ## Results used in Lean proofs
 

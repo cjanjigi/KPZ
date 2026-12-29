@@ -1,6 +1,6 @@
 # Dependence map for Brownian Gibbs property for Airy line ensembles
 
-[Formalization guide](../../guides/corwin-hammond-airy.md) · [Coverage table](../../coverage/corwin-hammond-airy.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy)
+[Paper summary](../../guides/corwin-hammond-airy.md) · [Coverage table](../../coverage/corwin-hammond-airy.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy)**
 
 An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.
 

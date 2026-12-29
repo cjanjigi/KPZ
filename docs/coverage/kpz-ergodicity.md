@@ -1,6 +1,6 @@
 # Ergodicity and synchronization coverage
 
-[Formalization guide](../guides/kpz-ergodicity.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity)** · [Paper summary](../guides/kpz-ergodicity.md)
 
 Numbers follow the 12 May 2026 resubmission used in the formalization. The arXiv edition has different numbering and statements. The table links selected Lean declarations for each assessed result. Canonical Busemann results involving an original-noise family also assume the canonical white noise and a normalized Green field driven by it. Realization-transfer results specify when the family must be reconstructed from the Green field.
 

@@ -437,7 +437,7 @@ window.LeanStatements = (() => {
     if (window.ReadingGuide && record.guide) {
       const holder = entry.statement ? el('details', 'st-list rg-holder') : el('div', 'rg-holder');
       const fill = () => { if (holder.querySelector('.rg-guide')) return; holder.append(window.ReadingGuide.statement(name)); typeset(holder); };
-      if (entry.statement) { holder.append(el('summary', '', 'Reading guide: compare the Lean statement with the paper')); holder.addEventListener('toggle', () => { if (holder.open) fill(); }); } else fill();
+      if (entry.statement) { holder.append(el('summary', '', 'Lean guide: compare the Lean statement with the paper')); holder.addEventListener('toggle', () => { if (holder.open) fill(); }); } else fill();
       body.append(holder);
     }
     return body;

@@ -2,7 +2,7 @@
 
 Christopher Janjigian, Firas Rassoul-Agha, and Timo Seppäläinen. The theorem numbers below follow the **12 May 2026 resubmission**. The public preprint has different numbering and statements. [Public preprint](https://arxiv.org/abs/2211.06779)
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity) · [Static dependence map](../graphs/paper-results/kpz-ergodicity.md) · [Paper coverage](../coverage/kpz-ergodicity.md) · [Notation](../notation.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-ergodicity)** · [Static dependence map](../graphs/paper-results/kpz-ergodicity.md) · [Paper coverage](../coverage/kpz-ergodicity.md) · [Notation](../notation.md)
 
 ## Paper in brief
 

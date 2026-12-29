@@ -1,4 +1,4 @@
-/* Reading guides: from the structure of a Lean statement to the steps in which a reader compares it with
+/* Lean guides: from the structure of a Lean statement to the steps in which a reader compares it with
    the paper.
 
    Input: the records written by scripts/export-statements.lean. Output, for every statement:

@@ -1,4 +1,4 @@
-/* Build the data behind the statements in the paper maps and behind the reading guides.
+/* Build the data behind the statements in the paper maps and behind the Lean guides.
 
    Inputs
    - docs/graphs/paper-results/PAPER.json  results and their Lean links (build-paper-maps.mjs)

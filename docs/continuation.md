@@ -1,6 +1,6 @@
 # Continuing the formalization
 
-Start with the [paper catalogue](../README.md#paper-catalogue) and the guide for the result you want. The [paper maps](graphs/README.md) show selected dependencies in the written proofs, and the [import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) shows which modules to inspect and rebuild.
+Start with the [paper catalogue](../README.md#paper-catalogue) and the guide for the result you want. The [interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/) shows selected dependencies in the written proofs, and the [import map](https://cjanjigi.github.io/KPZ/docs/import-map.html) shows which modules to inspect and rebuild.
 
 ## Open work by paper
 

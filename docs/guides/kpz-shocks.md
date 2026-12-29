@@ -2,7 +2,7 @@
 
 Alexander Dunlap and Evan Sorensen. [arXiv:2406.06502v3](https://arxiv.org/abs/2406.06502v3)
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks) · [Static dependence map](../graphs/paper-results/kpz-shocks.md) · [Paper coverage](../coverage/kpz-shocks.md) · [Notation](../notation.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-shocks)** · [Static dependence map](../graphs/paper-results/kpz-shocks.md) · [Paper coverage](../coverage/kpz-shocks.md) · [Notation](../notation.md)
 
 ## Paper in brief
 

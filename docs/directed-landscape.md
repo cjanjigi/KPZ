@@ -2,7 +2,7 @@
 
 Duncan Dauvergne, Janosch Ortmann, and Bálint Virág, *The directed landscape*, Acta Mathematica 229 (2022), 201–285. The formalization proves existence and uniqueness in law of the Airy sheet and the directed landscape, as well as metric composition of independent Airy sheets. [Paper](https://arxiv.org/abs/1812.00309v7)
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape) · [Static dependence map](graphs/paper-results/directed-landscape.md) · [Paper coverage](coverage/directed-landscape.md) · [Dependency map](coverage/directed-landscape-dependencies.md) · [Continuation in another checkout](continuation.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape)** · [Static dependence map](graphs/paper-results/directed-landscape.md) · [Paper coverage](coverage/directed-landscape.md) · [Dependency map](coverage/directed-landscape-dependencies.md) · [Continuation in another checkout](continuation.md)
 
 ## Paper in brief
 

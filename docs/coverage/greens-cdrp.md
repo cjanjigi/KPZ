@@ -1,6 +1,6 @@
 # Coverage of the CDRP Green’s function paper
 
-[Formalization guide](../guides/greens-cdrp.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)** · [Paper summary](../guides/greens-cdrp.md)
 
 The table uses the numbering of [arXiv:2208.11255v3](https://arxiv.org/html/2208.11255v3). The coverage column records the scope of the current Lean declarations. Results marked "erratum" are formalized with the corrected statement given in the [errata](../errata.md). See the guide for the exact scope of the main entries and the newer estimates.
 

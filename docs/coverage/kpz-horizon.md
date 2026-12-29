@@ -1,6 +1,6 @@
 # KPZ horizon coverage
 
-[Formalization guide](../guides/kpz-horizon.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=kpz-horizon)** · [Paper summary](../guides/kpz-horizon.md)
 
 The result numbers follow [arXiv:2309.17276v3](https://arxiv.org/abs/2309.17276v3). The table links to the current Lean statements and describes their scope.
 

@@ -1,6 +1,6 @@
 # What is formalized
 
-[Paper catalogue](../README.md#paper-catalogue) · [Notation](notation.md) · [Errata](errata.md) · [Interactive maps](graphs/README.md) · [Dependencies between papers](dependencies.md)
+[Paper catalogue](../README.md#paper-catalogue) · [Notation](notation.md) · [Errata](errata.md) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/)** · [Dependencies between papers](dependencies.md)
 
 This overview describes the published Lean sources from snapshot `8436b871f`. The numbered coverage tables give the scope of individual paper results, with links to the relevant Lean declarations. The [paper catalogue](../README.md#paper-catalogue) links directly to the main theorem statements.
 

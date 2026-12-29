@@ -52,7 +52,7 @@ function staticMap(data, guide, coverage) {
   const resultLink = id => `[${resultIndex.get(id).label}](#result-${id})`;
   const lines = [
     `# Dependence map for ${title}`, '',
-    `[Formalization guide](../../${guide}) · [Coverage table](../../${coverage}) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](${site}?paper=${slug})`, '',
+    `[Paper summary](../../${guide}) · [Coverage table](../../${coverage}) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](${site}?paper=${slug})**`, '',
     'An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.', '',
     '```mermaid', 'flowchart LR',
     ...clusters.map((group, index) => `    S${index}["${diagramText(group.title)}"]`),

@@ -296,10 +296,10 @@ function drawGraph({ fit = true } = {}) {
   cy.resize();
   if (fit) {
     cy.fit(undefined, 32);
-    if (cy.zoom() < .7) {
+    if (cy.zoom() < .6) {
       const bounds = cy.elements().boundingBox();
-      cy.zoom(.7);
-      cy.pan({ x: 24 - bounds.x1 * .7, y: 24 - bounds.y1 * .7 });
+      cy.zoom(.6);
+      cy.pan({ x: 24 - bounds.x1 * .6, y: 24 - bounds.y1 * .6 });
     }
   }
   graphHighlight();
@@ -352,12 +352,12 @@ function renderAllResults() {
 
 function showIntroduction() {
   const detail = ui['result-detail']; detail.replaceChildren();
-  detail.append(element('p', 'intro-kicker', 'Explore the paper'), element('h2', '', 'Results and their dependencies'));
+  detail.append(element('p', 'intro-kicker', 'Explore the paper'), element('h2', '', 'Interactive graph and Lean guide'));
   detail.append(element('p', '', 'Open a group to see its individual results. Select a result to read its statement, trace the results it uses, and inspect its formalization status.'));
   const list = element('ul', 'intro-list');
-  for (const text of ['Expand all reveals every result in the paper map.', 'A green check marks a formalized result in the stated scope. For restricted and supporting results, read the scope before using the linked Lean declarations.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
+  for (const text of ['Every result with a Lean statement has a Lean guide: its objects, hypotheses and conclusion in words next to the Lean text, and the definitions below it. Every name can be opened, down to Mathlib and core Lean.', 'Expand all reveals every result in the graph.', 'A green check marks a formalized result in the stated scope. For restricted and supporting results, read the scope before using the linked Lean declarations.', 'Search and the complete result list provide the same navigation as the graph.']) list.append(element('li', '', text));
   detail.append(list);
-  const guide = element('p'); addLink(guide, 'Read the formalization guide for exact statements and limits', paper.guide); detail.append(guide);
+  const guide = element('p'); addLink(guide, 'Summary of the paper and of what is formalized', paper.guide); detail.append(guide);
   if (paper.notes?.length) {
     const notes = element('details', 'source-notes'); notes.append(element('summary', '', 'Scope of this map'));
     for (const note of paper.notes) notes.append(element('p', '', typeof note === 'string' ? note : note.text || note.note || JSON.stringify(note)));
@@ -590,14 +590,14 @@ function searchResults() {
 async function loadPaper(slug, initialResult) {
   const number = ++loadNumber;
   document.documentElement.dataset.paperMapReady = 'loading';
-  ui['graph-summary'].textContent = 'Loading the paper map…';
+  ui['graph-summary'].textContent = 'Loading the graph…';
   ui['graph-error'].hidden = true;
   try {
     const response = await fetch(`graphs/paper-results/${encodeURIComponent(slug)}.json`, { cache: 'no-store' });
     if (!response.ok) throw new Error('The paper data could not be loaded.');
     const data = await response.json();
     if (number !== loadNumber) return;
-    if (!Array.isArray(data.results) || !Array.isArray(data.clusters)) throw new Error('This paper map is not available yet.');
+    if (!Array.isArray(data.results) || !Array.isArray(data.clusters)) throw new Error('The graph of this paper is not available yet.');
     paper = { ...data, slug };
     results = new Map(paper.results.map(r => [r.id, r]));
     externals = new Map((paper.external_inputs || []).map(r => [r.id, r]));
@@ -615,7 +615,7 @@ async function loadPaper(slug, initialResult) {
     ui['paper-authors'].textContent = (paper.authors || []).join(', ');
     ui['show-external'].closest('label').hidden = !externals.size;
     ui['guide-link'].href = paper.guide || `${repository.repository}#readme`;
-    document.title = `${paper.title} · Dependence map · ${repository.name}`;
+    document.title = `${paper.title} · Interactive graph and Lean guide · ${repository.name}`;
     ui['result-search'].value = ''; ui['search-results'].hidden = true;
     ui['result-search'].setAttribute('aria-expanded', 'false');
     ui['focus-result'].disabled = true;
@@ -624,7 +624,7 @@ async function loadPaper(slug, initialResult) {
   } catch (error) {
     ui['graph-error'].hidden = false;
     ui['graph-error'].textContent = error.message;
-    ui['graph-summary'].textContent = 'Paper map unavailable.';
+    ui['graph-summary'].textContent = 'The graph is unavailable.';
     document.documentElement.dataset.paperMapReady = 'error';
   }
 }

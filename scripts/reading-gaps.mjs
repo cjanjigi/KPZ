@@ -1,4 +1,4 @@
-/* What is missing for the reading guides, for those who write the Lean files.
+/* What is missing for the Lean guides, for those who write the Lean files.
 
      node scripts/reading-gaps.mjs            a summary for every paper
      node scripts/reading-gaps.mjs PAPER      the list for one paper, in Markdown
@@ -51,5 +51,5 @@ if (!chosen) {
     console.log(`- ${count} · \`${name}\` (${record.module.replaceAll('.', '/')}.lean${record.lines ? `#L${record.lines[0]}` : ''}). Missing: ${missing.join(', ')}.${args.length ? ` Arguments: ${args.join(' ')}` : ''}`);
   }
   if (gaps.undescribed.length) console.log(`\n## Theorems without a docstring\n\n${gaps.undescribed.map(name => `- \`${name}\``).join('\n')}`);
-  if (gaps.internal.length) console.log(`\n## Docstrings with internal labels\n\nThe reading guides leave out the sentences with labels of a LaTeX source, line numbers and references to private lists. Use the number in the paper in their place.\n\n${gaps.internal.map(name => `- \`${name}\``).join('\n')}`);
+  if (gaps.internal.length) console.log(`\n## Docstrings with internal labels\n\nThe Lean guides leave out the sentences with labels of a LaTeX source, line numbers and references to private lists. Use the number in the paper in their place.\n\n${gaps.internal.map(name => `- \`${name}\``).join('\n')}`);
 }

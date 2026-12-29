@@ -1,5 +1,7 @@
 # Statements: the Green's function and the continuum directed polymer
 
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)** shows these statements beside the Lean text.
+
 Alberts, Janjigian, Rassoul-Agha and Seppäläinen, *The Green's function of the parabolic Anderson model and the continuum directed polymer*, arXiv:2208.11255v3. Result numbers are those of the arXiv version.
 
 Throughout, $\rho(t,x)=(2\pi t)^{-1/2}e^{-x^2/(2t)}$ for $t > 0$ and $\rho(t,x)=0$ for $t \le 0$. A path starts at $(s,y)$ and ends at $(t,x)$. $\mathcal Z_\beta(t,x\mid s,y)$ is the normalized Green field, defined for $s \le t$, and $Z_\beta(t,x\mid s,y)=\rho(t-s,x-y)\mathcal Z_\beta(t,x\mid s,y)$ is the Green's function, defined for $s < t$. Superposition is written

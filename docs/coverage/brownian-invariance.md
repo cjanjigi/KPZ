@@ -1,6 +1,6 @@
 # Brownian invariance coverage
 
-[Formalization guide](../guides/brownian-invariance.md) · [Paper](https://arxiv.org/html/2409.08465v2)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=brownian-invariance)** · [Paper summary](../guides/brownian-invariance.md) · [Paper](https://arxiv.org/html/2409.08465v2)
 
 | Source result | Result title | Lean scope and remaining comparison |
 | --- | --- | --- |

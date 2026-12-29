@@ -1,6 +1,6 @@
 # Documentation scripts
 
-These scripts turn the compiled library and the coverage tables into the interactive maps, the Lean statements and the reading guides. None of them changes a Lean file. They need Node 20 or later and, except for `check-pages.mjs`, no other package.
+These scripts turn the compiled library and the coverage tables into the interactive graph, the Lean statements and the Lean guides. None of them changes a Lean file. They need Node 20 or later and, except for `check-pages.mjs`, no other package.
 
 ```
 docs/coverage/PAPER.md ──────► build-paper-maps ──► docs/graphs/paper-results/PAPER.json, .md
@@ -26,7 +26,7 @@ compiled library ──► export-statements.lean ──► build-statements ─
 | `node scripts/check-pages.mjs` | Opens every result in a browser and looks for errors. Needs Playwright. | no |
 | `node scripts/serve-docs.mjs` | Local preview | no |
 
-## How a reading guide is made
+## How a Lean guide is made
 
 1. **Which declarations.** Every link to a Lean file in a coverage table is resolved to the declaration at its line. A link to a whole file is resolved only if the file has one declaration. The guide and the map follow the coverage table, so nothing has to be listed twice.
 2. **Structure.** `export-statements.lean` reads each statement as Lean has elaborated it: the quantifiers in their order, the hypotheses, the connectives, and every formula as a term with its arguments. For each type it records the definitions of the project behind it.
@@ -80,7 +80,7 @@ Copy `scripts/`, `docs/assets/`, `docs/paper-map.html`, `docs/import-map.html` a
 - `docs/repository.json`, with the settings below;
 - `docs/coverage/PAPER.md` for each paper, with links to the declarations.
 
-This is enough for maps and reading guides. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
+This is enough for maps and Lean guides. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
 
 | Setting | Content |
 | --- | --- |

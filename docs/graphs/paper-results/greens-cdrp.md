@@ -1,6 +1,6 @@
 # Dependence map for The Green’s function of the parabolic Anderson model and the continuum directed polymer
 
-[Formalization guide](../../guides/greens-cdrp.md) · [Coverage table](../../coverage/greens-cdrp.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · [Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)
+[Paper summary](../../guides/greens-cdrp.md) · [Coverage table](../../coverage/greens-cdrp.md) · [Coverage labels](../../status.md#reading-the-coverage-labels) · **[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=greens-cdrp)**
 
 An arrow means that a result in the first section is used in the second. The result lists give the selected source dependencies behind the diagram.
 

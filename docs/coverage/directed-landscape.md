@@ -1,6 +1,6 @@
 # Directed landscape coverage
 
-[Formalization guide](../directed-landscape.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=directed-landscape)** · [Paper summary](../directed-landscape.md)
 
 The result numbers follow [arXiv:1812.00309v7](https://arxiv.org/html/1812.00309v7). The Lean column identifies the corresponding proof or the available component. “Not assessed” marks items for which the precise Lean correspondence is still open.
 

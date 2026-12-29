@@ -5,7 +5,7 @@
       the exported text shows it. Lean's printer leaves such arguments out, and with them part of the
       mathematical content, so scripts/export-statements.lean adds them back.
    3. Every parameter marked in the text of a definition is one of its recorded parameters.
-   4. Every linked declaration and every definition below it has a reading guide, and every coverage link
+   4. Every linked declaration and every definition below it has a Lean guide, and every coverage link
       to a Lean file leads to one declaration. */
 
 import { readFileSync, readdirSync } from 'node:fs';
@@ -69,7 +69,7 @@ for (const file of readdirSync(at('docs/graphs/statements'))) {
   statements += Object.keys(data.theorems).length;
   for (const [name, entry] of Object.entries(data.theorems)) {
     const { guide, kind } = data.declarations[name];
-    if (!guide || kind === 'theorem' && (!guide.conclusion || !guide.objects)) problems.push(`${name} has no reading guide`);
+    if (!guide || kind === 'theorem' && (!guide.conclusion || !guide.objects)) problems.push(`${name} has no Lean guide`);
     for (const other of entry.definitions) if (!data.declarations[other]?.guide) problems.push(`${other}, used by ${name}, has no guide`);
   }
   for (const id of Object.keys(data.files)) problems.push(`${file}: ${id} links to a whole file (${data.files[id].join(', ')}). Link to the declaration.`);

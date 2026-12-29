@@ -2,7 +2,7 @@
 
 Ivan Corwin and Alan Hammond. [arXiv:1108.2291v2](https://arxiv.org/html/1108.2291v2)
 
-[Interactive map](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy) · [Static dependence map](../graphs/paper-results/corwin-hammond-airy.md) · [Coverage](../coverage/corwin-hammond-airy.md)
+**[Interactive graph and Lean guide](https://cjanjigi.github.io/KPZ/docs/?paper=corwin-hammond-airy)** · [Static dependence map](../graphs/paper-results/corwin-hammond-airy.md) · [Coverage](../coverage/corwin-hammond-airy.md)
 
 ## Paper in brief
 
