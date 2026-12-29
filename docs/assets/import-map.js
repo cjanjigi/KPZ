@@ -12,9 +12,9 @@ const searchPageSize = 12;
 const neighborPageSize = 8;
 const count = new Intl.NumberFormat();
 const svg = 'http://www.w3.org/2000/svg';
-const defaultModule = 'PathLaws.LastPassage.ContinuumLandscapeLawUniqueness';
 
 let modules;
+let startModule;
 let sourceBase;
 let externalModules;
 let idsByName;
@@ -194,7 +194,7 @@ function selectFromLocation(focus) {
   const requested = new URLSearchParams(location.search).get('module');
   const id = idsByName.get(requested);
   ui['selection-message'].hidden = !requested || id !== undefined;
-  select(id ?? idsByName.get(defaultModule) ?? 0, focus);
+  select(id ?? startModule, focus);
 }
 
 async function load() {
@@ -202,6 +202,7 @@ async function load() {
   if (!response.ok) throw new Error('Could not open module data (HTTP ' + response.status + ').');
   const data = await response.json();
   if (data.version !== 1 || !data.modules.length) throw new Error('Unknown module data format.');
+  startModule = data.start;
   sourceBase = data.sourceBase;
   externalModules = data.externalModules;
   modules = data.modules.map(([name, path, imports, externalImports], id) => {

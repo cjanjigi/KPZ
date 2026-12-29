@@ -334,15 +334,15 @@ window.LeanStatements = (() => {
     const header = el('div', 'st-card-header');
     const heading = el('div');
     heading.append(el('span', 'st-kind', `${kinds[record.kind] ?? 'Declaration'} · ${isProject(record.name) ? 'this project' : record.module.split('.')[0] === 'Mathlib' ? 'Mathlib' : 'Lean library'}`));
-    const title = el('h4'); inline(title, meaning?.name ?? ''); if (!meaning) title.append(el('code', '', cleanName(record.name)));
+    const title = el('h4'); inline(title, meaning?.name ?? ''); if (!meaning?.name) title.append(el('code', '', cleanName(record.name)));
     heading.append(title);
     const close = el('button', 'st-close', 'Close'); close.type = 'button';
     close.setAttribute('aria-label', `Close ${shortName(record.name)}`);
     header.append(heading, close); card.append(header);
     if (field) { const p = el('p', 'st-note'); p.append(el('code', '', field), ` is a component of ${shortName(record.name)}.`); card.append(p); }
     const local = localMeaning(link, symbol); if (local) card.append(local);
-    if (meaning) card.append(prose(meaning.meaning));
-    else if (record.doc) card.append(prose(record.doc));
+    const words = meaning?.meaning ?? record.doc;
+    if (words) card.append(prose(words));
     const reading = argumentTable(selected, link.a, data.meanings[selected.name]?.arguments, place);
     if (reading) card.append(reading);
     const guide = isProject(record.name) ? window.ReadingGuide?.definition(record) : null;

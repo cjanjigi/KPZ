@@ -23,6 +23,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { availableParallelism, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { projectLibraries } from './lake.mjs';
 import { conventions, createGuides } from './reading/guide.mjs';
 import { collectMetadata } from './reading/metadata.mjs';
 
@@ -165,8 +166,8 @@ async function exportFromLean(papers) {
 /* ---------- Output ---------- */
 
 const allowedAxioms = new Set(['propext', 'Classical.choice', 'Quot.sound']);
-const projectLibraries = new Set(readFileSync(at('lakefile.lean'), 'utf8').match(/(?<=lean_lib «)[^»]+/g));
-const isProject = record => projectLibraries.has(record.module?.split('.')[0]);
+const libraries = new Set(projectLibraries(new URL('../', import.meta.url)));
+const isProject = record => libraries.has(record.module?.split('.')[0]);
 
 /** FNV-1a hash. docs/assets/statement-view.js uses the same function to find a definition. */
 function shardOf(name) {

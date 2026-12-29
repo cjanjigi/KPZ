@@ -563,7 +563,7 @@ partial def forOwnParts (e : Expr) (visit : Expr → M Unit) : M Unit := do
   | _ => return
 
 /-- The definitions of the project behind a type, each with what it stands for there. For example
-`GreenField Ω` stands for `Ω → GreenRatio`, and `GreenRatio` for a space of continuous functions. -/
+`RandomPath Ω` stands for `Ω → Path`, and `Path` for a space of continuous functions. -/
 def typeParts (type : Expr) : M (Array Json) := do
   let env ← getEnv
   let seen ← IO.mkRef (∅ : Std.HashSet String)

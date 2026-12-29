@@ -42,13 +42,13 @@ The wording is generated from the formal statement and cannot differ from it by 
 The metadata of a definition is written once and used in every guide. It is part of the docstring:
 
 ```lean
-/-- The normalized Green's function as a function of its end points.
+/-- The mass that `μ` gives to the numbers of absolute value above `r`.
 
-Name: normalized Green field $\mathcal Z_\beta(t,x\mid s,y)$
-Notation: {z:90}_{ {β} }({t},{x}\mid {s},{y})
+Name: tail $T_\mu(r)$
+Notation: T_{ {μ} }({r})
 Arguments:
-- `z`: a realization of the normalized Green field -/
-def normalizedGreen (z : GreenRatio) (β s y t x : ℝ) (h : s ≤ t) : ℝ := …
+- `r`: the level, included in the complement -/
+def tail (μ : Measure ℝ) (r : ℝ) : ℝ≥0∞ := μ {x | r < |x|}
 ```
 
 | Field | For | Content |
@@ -56,7 +56,7 @@ def normalizedGreen (z : GreenRatio) (β s y t x : ℝ) (h : s ≤ t) : ℝ := �
 | description | every definition | One to three sentences in words, before the fields. This is the *Meaning*. |
 | `Name:` | every definition | A noun phrase with the symbol of the paper, without a full stop |
 | `Notation:` | functions, sets, types | The TeX of the object, with `{x}` for the argument `x` |
-| `Reads:` | definitions that are statements (`Prop`) | A sentence without a full stop, with `{x}` for the argument `x`: `{W} is a space-time white noise under {P}` |
+| `Reads:` | definitions that are statements (`Prop`) | A sentence without a full stop, with `{x}` for the argument `x`: `{μ} is symmetric` |
 | `Arguments:` | arguments whose role is not clear from the letter | One line for each |
 | `Example:` | structures and hypotheses | The name of a theorem that says such an object exists |
 | `Paper:` | theorems | The number in the paper |
@@ -75,9 +75,20 @@ Metadata has no effect on proofs. A change of docstrings does change the source 
 
 ## Using the scripts in another repository
 
-Copy `scripts/`, `docs/assets/`, `docs/paper-map.html`, `docs/import-map.html` and `docs/index.html`, and write
+Copy `scripts/`, `docs/assets/`, `docs/paper-map.html`, `docs/import-map.html` and `docs/index.html` without changes. They contain nothing about a particular library. Then write
 
-- `docs/repository.json`: name, address, papers with their sections and dependencies;
+- `docs/repository.json`, with the settings below;
 - `docs/coverage/PAPER.md` for each paper, with links to the declarations.
 
 This is enough for maps and reading guides. Metadata and plain-text statements improve them and can be added over time, in the order that `reading-gaps.mjs` gives.
+
+| Setting | Content |
+| --- | --- |
+| `name`, `repository`, `site` | Name, address on GitHub, address of `docs/` on the web |
+| `snapshot` | Commit of the Lean development that is published |
+| `startModule` | Module at which the import map opens. Optional. |
+| `papers` | For each paper, under its short name: `title`, `authors`, `guide` (path of the summary), `columns`, `sections` (titles in order), `dependencies`, and optionally `version` and `groupBySection` |
+
+`columns` names the columns of the coverage table in order, without the title, which is always the second column. The first is `label`, then come `topic` (a description, optional), `scope` (label and scope) and `links` (optional, if the links stand in the scope). The header row of the table begins with `Paper` or `Source`. `dependencies` maps the number of a result to the numbers of the results that its printed proof uses, separated by spaces.
+
+The libraries are read from `lakefile.lean` or `lakefile.toml`. The namespaces whose notation is used in the Lean text are listed in `openNamespaces` at the top of `export-statements.lean`.

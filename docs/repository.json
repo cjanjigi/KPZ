@@ -3,6 +3,7 @@
   "repository": "https://github.com/cjanjigi/KPZ",
   "site": "https://cjanjigi.github.io/KPZ/docs/",
   "snapshot": "8436b871f",
+  "startModule": "PathLaws.LastPassage.ContinuumLandscapeLawUniqueness",
   "papers": {
     "directed-landscape": {
       "title": "The directed landscape",

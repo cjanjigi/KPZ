@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { projectLibraries } from './lake.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('docs/graphs/imports.json', root);
@@ -81,15 +83,11 @@ async function findModules(directory) {
   return files;
 }
 
-const lakefile = await readFile(new URL('lakefile.lean', root), 'utf8');
-const libraries = [...lakefile.matchAll(/^lean_lib\s+(?:«([^»]+)»|(\w+))/gm)]
-  .map(([, escaped, plainName]) => escaped ?? plainName).sort();
-if (!libraries.length) throw new Error('No lean_lib declarations found in lakefile.lean');
+const libraries = projectLibraries(root);
 
 const pathGroups = await Promise.all(libraries.map(async library => {
   const topLevel = library + '.lean';
-  await readFile(new URL(topLevel, root));
-  return [topLevel, ...await findModules(library)];
+  return [...(existsSync(new URL(topLevel, root)) ? [topLevel] : []), ...(existsSync(new URL(library, root)) ? await findModules(library) : [])];
 }));
 
 const modules = pathGroups.flat().map(path => ({
@@ -126,12 +124,16 @@ for (let start = 0; start < modules.length; start += 64) {
 const external = [...externalNames].sort();
 const externalIdByName = new Map(external.map((name, id) => [name, id]));
 
-const { repository } = JSON.parse(await readFile(new URL('../docs/repository.json', import.meta.url), 'utf8'));
+const { repository, startModule } = JSON.parse(await readFile(new URL('../docs/repository.json', import.meta.url), 'utf8'));
+// The page opens at `startModule` of docs/repository.json, or at the module with the most project imports.
+if (startModule && !idByName.has(startModule)) throw new Error('docs/repository.json: there is no module ' + startModule);
+const start = idByName.get(startModule) ?? modules.reduce((best, module, id) => module.imports.length > modules[best].imports.length ? id : best, 0);
 // IDs are row indices. Reverse imports are derived from these same direct edges in the browser.
 const lines = [
   '{',
   '  "version": 1,',
   `  "sourceBase": "${repository}/blob/main/",`,
+  '  "start": ' + start + ',',
   '  "libraries": ' + JSON.stringify(libraries) + ',',
   '  "columns": ["name","path","imports","externalImports"],',
   '  "modules": [',

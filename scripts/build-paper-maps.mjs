@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const docs = new URL('../docs/', import.meta.url);
 // Everything that belongs to this repository and not to the method is in docs/repository.json.
@@ -28,7 +28,7 @@ const statusKeys = new Map(Object.entries(statusLabels).map(([key, label]) => [l
 function parseCoverage(slug, label, cell, links) {
   const prefix = cell.match(/^\*\*([^*]+)\.\*\*\s+/);
   const status = statusKeys.get(prefix?.[1]);
-  if (!status) throw new Error(`${slug}: ${label} needs an explicit coverage status`);
+  if (!status) throw new Error(`${slug}: the scope of ${label} must begin with a coverage label in bold, followed by a sentence`);
   const scope = cell.slice(prefix[0].length);
   const leanLinks = linksIn(`${scope} ${links}`);
   if (['certified', 'restricted', 'supporting'].includes(status) && leanLinks.length === 0) {
@@ -82,7 +82,10 @@ async function writeMap(relativePath, content) {
   const output = new URL(relativePath, docs);
   if (process.argv.includes('--check')) {
     if (await readFile(output, 'utf8') !== content) throw new Error(`Regenerate ${relativePath}`);
-  } else await writeFile(output, content);
+  } else {
+    await mkdir(new URL('./', output), { recursive: true });
+    await writeFile(output, content);
+  }
 }
 
 for (const [slug, config] of Object.entries(papers)) {
